@@ -1,5 +1,15 @@
 # Bore411 changelog
 
+## 2026-12-01
+- Live check first (Dec 1, 2026, about 4:35 PM Manila / 3:35 AM ET, pinned to the GitHub Pages IP): home, bid, paid, county/desoto, `leads.json`, `common.js`, `county.js`, `sitemap.xml` and `CNAME` returned 200, and the live `common.js`, `county.js` and `paid.html` matched `main`; nothing broken.
+- County pages (all 14) get the site screening report that bid pages got on Nov 26, plus job-site coordinates and the NWS weather card. All in `county.js`; the county HTML files were not regenerated.
+  - Point picker: new "Enter job-site coordinates" option with latitude/longitude boxes and a "Check this point" button (Enter works too). A positive longitude is flipped to west; points outside Florida (lat 24–31.1, lon -87.7 to -79.8) get a message instead of lookups.
+  - New "Weather & rain-out check (NWS)" card after the rail card: active alerts, 7-day forecast, "likely rain-out" days (Bore411 shortcut for 50%+ chance of rain) and thunderstorm periods, from api.weather.gov (no key), same as bid pages.
+  - New "Site screening report" card at the top of Ground screening: county lines read from the page itself (county seat, FDOT price area, state roads, county ROW permit, before you dig), open leads naming the county today with the next due date, then one line set per lookup card (soil, sinkholes, geology, flood/wetlands, contamination, electric/pipelines, rail, road owner, weather) with bold warnings as FLAG lines. It says when the point is a town or county center rather than a job site. Print summary / print with all cards (print CSS injected), copy, download `.txt` with every card's text and sources, and share link (`?lat=&lon=` in the URL, restored on load).
+- Tested locally in headless Chrome (normal Chrome UA): DeSoto county center, Charlotte and Lee with `?lat=&lon=` job-site links (390 px and 500 px, no sideways scroll), Hardee with typed coordinates (out-of-state 40.7/-74 rejected; 27.5/81.8 flipped to -81.8). All 9 lookups finished in each run; no page errors (only the Cloudflare analytics beacon fails on localhost). Print-to-PDF: summary only 2 pages, all cards 9 pages. `scripts/check_forms.py` passes.
+- Files: `county.js`, `README.md`, `sitemap.xml` (county pages lastmod), `CHANGELOG.md`. No forms, analytics, CNAME, bid page or `leads.json` changed.
+- Not done: the Jan 1, 2027 F.S. 55.03 judgment interest rate was not yet posted on the CFO page when checked Dec 1, 2026 (latest listed: Oct 1, 2026, 7.87%), so `paid.html` was left alone. Still open: Formspree's free plan (50 submissions a month) needs a login to replace or upgrade; image recompression needs binary uploads.
+
 ## 2026-11-30
 - Live check first (Nov 30, 2026, about 4:35 PM Manila / 3:35 AM ET, pinned to the GitHub Pages IP): home, bid, bids, site, paid, calc, permits, licenses, subs, crews, benchmarks, county pages, `leads.json`, `common.js`, `county.js`, `style.css`, `sitemap.xml` and `CNAME` all returned 200 and matched `main`; nothing broken.
 - `paid.html`: filled in the two items left open on Nov 29.
