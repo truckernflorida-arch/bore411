@@ -1,5 +1,16 @@
 # Bore411 changelog
 
+## 2026-12-02
+- Live check first (Dec 2, 2026, about 4:35 PM Manila / 3:35 AM ET, pinned to the GitHub Pages IP): home, bid, bids, site, paid, calc, permits, licenses, benchmarks, subs, crews, county/desoto, `leads.json`, `common.js`, `county.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200 and matched `main`; nothing broken.
+- `benchmarks.html`: refreshed to FDOT's newest reports and filled in both "Coming next" items.
+  - All price tables and the bid sheet's `I` array now use the FDOT Item Average Unit Cost reports run 11/23/2026 (lettings 2025/11/01 to 2026/10/31): statewide 12 months and market areas 09, 10 and 08. The statewide table had still shown lettings 2025/09/01 to 2026/08/31. Statewide 0630 2 12 directional bore is now $34.57/LF (171 contracts); Area 09 is $54.80/LF from only 3 contracts (was $43.69 from 4), so the thin-data note now says so.
+  - New "Price trend" section (`#trend`): statewide averages for the 8 conduit, fiber and pull-box items from FDOT's calendar-year 2024 and 2025 reports and the last two 12-month runs (10/26/2026 and 11/23/2026), with the 2024→2025 change (Bore411 arithmetic). Example: 0630 2 12 was $41.76 (2024, 213 contracts) and $41.81 (2025, 194 contracts).
+  - New "HDPE utility pipe" section (`#hdpe`): every FDOT 1050 HDPE water/sewer (1"–20") and casing/conduit (6"–36") item awarded in the latest 12 months, 2025 or 2024, with statewide, Area 09/10/08 and annual prices, contracts and footage. All are 1–3 contracts and flagged thin; the page says the item name does not say whether pipe was trenched or bored.
+  - Sources list links the new report versions and the 2024 and 2025 annual Excel files; meta description and jump links updated.
+- Tested locally in headless Chrome (390 px and 1280 px, no sideways scroll): heading order h1 → h2 → h3; bid sheet with Area 09 ($3,000/day, 400 ft/day, $1.50/ft, 2,000 LF, $3,000 mob, 20%) gives $9.00/ft cost, $12.60/ft all in, 77% below $54.80; takeoff 2,000 LF 0630 2 12 + 4 EA 0635 2 11 = $114,016.84 (checked by hand). No page errors (only the Cloudflare beacon fails on localhost).
+- Files: `benchmarks.html`, `README.md`, `sitemap.xml` (benchmarks lastmod), `CHANGELOG.md`. No forms, analytics, CNAME or `leads.json` changed.
+- Still open: Formspree's free plan (50 submissions a month) needs a login to replace or upgrade; image recompression needs binary uploads; `paid.html` still needs the Jan 1, 2027 F.S. 55.03 rate (not re-checked tonight).
+
 ## 2026-12-01
 - Live check first (Dec 1, 2026, about 4:35 PM Manila / 3:35 AM ET, pinned to the GitHub Pages IP): home, bid, paid, county/desoto, `leads.json`, `common.js`, `county.js`, `sitemap.xml` and `CNAME` returned 200, and the live `common.js`, `county.js` and `paid.html` matched `main`; nothing broken.
 - County pages (all 14) get the site screening report that bid pages got on Nov 26, plus job-site coordinates and the NWS weather card. All in `county.js`; the county HTML files were not regenerated.
