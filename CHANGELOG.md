@@ -1,5 +1,18 @@
 # Bore411 changelog
 
+## 2026-12-03
+- Live check first (Dec 3, 2026, about 4:35 PM Manila / 3:35 AM ET, pinned to the GitHub Pages IP): home, bid, bids, site, paid, calc, permits, licenses, benchmarks, subs, crews, county/desoto, `leads.json`, `common.js`, `county.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200 and matched `main`; nothing broken.
+- New `quote.html` "Bore quote builder" for subs pricing a job for a prime, utility or owner. Every price is the user's; Bore411 fills in none.
+  - Price lines with presets (directional bore, conduit, pull box, pothole, rock adder, mobilization, standby, blank). Any line can be tied to one of the 8 FDOT pay items on the benchmarks page to show FDOT's average for the job county's market area (Area 08/09/10, else statewide), the thin-data flag and how far above or below it the user's price is. Same FDOT figures as `benchmarks.html` (lettings 2025/11/01–2026/10/31, run 11/23/2026), labeled reference only.
+  - Included / excluded / by-others checklist (18 common bore scope items such as 811 ticket, private locates, permits, MOT, restoration, frac-out cleanup, spoils disposal, wire pulling), assumption checkboxes (rock by change order, footage billed as installed, access, standby) and free notes.
+  - Payment terms and retainage, with notes by job owner quoted from F.S. 218.735(8)–(9) and 255.078(1), (2), (6) (2026 Florida Statutes, read Dec 3, 2026) and FDOT Spec 9-5.1/9-5.6 (as on Get paid). Entering over 5% on a local or state job shows that the statutory cap is about what the agency holds from the prime.
+  - Pick a lead (or follow "Build a quote" on any bid page) to fill in the agency, job, location and bid number. Quote shows company, license # (DBPR search link on the page), dates and price good-through date; print / save PDF prints only the quote, plus copy as text and .txt download. Draft stays in the browser (localStorage); nothing is sent to Bore411.
+  - Page warns: quote only work your own license covers (F.S. 489.129(1)(e)); not legal advice.
+- Home bid-desk list and bid pages' sub card link the new page. Not in the top nav.
+- Tested locally in headless Chrome (390 px and 1280 px, no sideways scroll): DeSoto, 2,000 LF bore at $18.50 + 4 pull boxes at $650 + $2,500 mobilization = $42,100.00 (checked by hand); bore 66% below Area 09 $54.80 (thin), pull box 41% below $1,104.21; Dec 3 + 30 days = good through Jan 2, 2027; draft survives reload; removing a line updates the total; print PDF is the quote only (2 pages); heading order h1 → h2 → h3 → h4; every field has a label; no page errors (only the Cloudflare beacon fails on localhost). Fixed before push: a lead in "Tampa Bay" was matched to Bay County, so county now needs an explicit "<Name> County".
+- Files: `quote.html` (new), `index.html`, `bid.html`, `README.md`, `sitemap.xml` (new URL, home lastmod), `CHANGELOG.md`. No forms, analytics, CNAME or `leads.json` changed.
+- Still open: Formspree's free plan (50 submissions a month) needs a login to replace or upgrade; image recompression needs binary uploads; `paid.html` still needs the Jan 1, 2027 F.S. 55.03 rate (CFO page checked Dec 3, 2026: latest listed is still Oct 1, 2026, 7.87%).
+
 ## 2026-12-02
 - Live check first (Dec 2, 2026, about 4:35 PM Manila / 3:35 AM ET, pinned to the GitHub Pages IP): home, bid, bids, site, paid, calc, permits, licenses, benchmarks, subs, crews, county/desoto, `leads.json`, `common.js`, `county.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200 and matched `main`; nothing broken.
 - `benchmarks.html`: refreshed to FDOT's newest reports and filled in both "Coming next" items.
