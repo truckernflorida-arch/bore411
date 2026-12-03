@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bore quote builder: printable HDD &amp; underground quote — Bore411</title><meta name="description" content="Free bore quote builder for Florida HDD and underground subs: price lines with FDOT average cost reference, included/excluded scope checklist, retainage notes from the Florida Statutes, and a quote you can print, save as PDF or copy. Stays in your browser.">
+<link rel="canonical" href="https://bore411.com/quote.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Bore quote builder: printable HDD &amp; underground quote — Bore411"><meta property="og:description" content="Free bore quote builder for Florida HDD and underground subs: price lines with FDOT average cost reference, included/excluded scope checklist, retainage notes from the Florida Statutes, and a quote you can print, save as PDF or copy. Stays in your browser."><meta property="og:url" content="https://bore411.com/quote.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><style>.qrow td{padding:6px 4px}.qrow input,.qrow select{padding:8px;font-size:.95rem}.qrow .d{min-width:180px}.qrow .n{max-width:100px}.qrow .u{max-width:84px}.ref{font-size:.8rem}.cl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.cl select{width:auto;padding:8px;font-size:.9rem}.pre button{margin:0 6px 6px 0;padding:8px 12px;font-size:.85rem}
+#qdoc{background:#fff;color:#111;border-radius:10px;padding:22px;margin-top:14px}#qdoc h3{margin:0 0 4px;font-size:1.3rem}#qdoc table{color:#111}#qdoc th{color:#444}#qdoc th,#qdoc td{border-bottom:1px solid #ccc}#qdoc .mut{color:#555}#qdoc a{color:#b34700}#qdoc .tot td{font-weight:800;border-bottom:2px solid #111}#qdoc ul{margin:4px 0 10px;padding-left:20px}#qdoc h4{margin:14px 0 4px}
+@media(max-width:640px){.qrow td{display:block;width:auto!important;border-bottom:0;padding:4px 0}.qrow{display:block;border-bottom:1px solid var(--line);padding:6px 0}#lines thead{display:none}.qrow .n,.qrow .u{max-width:none}.qrow td[data-l]:before{content:attr(data-l);display:block;font-size:.8rem;color:var(--mut)}.cl{grid-template-columns:1fr}}
+@media print{.apwa,header.top,footer,.wrap>section>:not(#qsec),#qsec>:not(#qdoc){display:none!important}.wrap{max-width:none;padding:0}section{padding:0;border:0}#qdoc{margin:0;padding:0;border-radius:0}tr{break-inside:avoid}h4{break-after:avoid}}</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header></div>
+<div class="wrap"><section style="border-top:0"><h1>Bore quote builder</h1>
+<p class="mut">For Florida HDD and underground subs pricing a job for a prime, a utility or a property owner. Fill in your lines and scope, check your unit prices against FDOT's averages, and get a clean quote to print, save as PDF or paste into an email. Pick a lead from the board to fill in the job.</p>
+<div class="warn"><b>Your quote stays on this device.</b> Nothing you type here is sent to Bore411; the draft is saved in this browser only (clear it with the button at the bottom). Bore411 does not bid work, see your price or take a percentage of any job. Quote only work your own license covers: letting someone else work under your license is a disciplinary violation (<a href="https://www.flsenate.gov/Laws/Statutes/2025/489.129" target="_blank" rel="noopener">F.S. 489.129</a>(1)(e); see <a href="/licenses.html">Licensing</a>). Informational tool, not legal advice: have your own contract terms reviewed.</div>
+
+<section><h2>1. Who and what</h2>
+<div class="grid two">
+<div class="card"><h3>From (your company)</h3><form onsubmit="return false">
+<label for="fCo">Company name</label><input id="fCo" autocomplete="organization">
+<label for="fLic">Florida license # (shown on the quote)</label><input id="fLic" placeholder="e.g. CUC1234567">
+<p class="mut" style="margin:0">The other side can check it on <a href="https://www.myfloridalicense.com/wl11.asp" target="_blank" rel="noopener">DBPR license search</a>.</p>
+<label for="fCt">Your contact line (shown on your quote only)</label><input id="fCt" placeholder="Name, phone or email for this quote">
+</form></div>
+<div class="card"><h3>To &amp; job</h3><form onsubmit="return false">
+<label for="fLead">Fill from a Bore411 lead (optional)</label><select id="fLead"><option value="">Loading open leads…</option></select><p id="leadNote" class="mut" style="margin:0"></p>
+<label for="fTo">Quote to (prime, utility or owner)</label><input id="fTo">
+<label for="fJob">Job / project name</label><input id="fJob">
+<label for="fLoc">Location</label><input id="fLoc">
+<label for="fCty">County (sets the FDOT price reference)</label><select id="fCty"><option value="">Pick a county</option></select>
+<label for="fBid">Owner's bid / project #</label><input id="fBid">
+</form></div>
+<div class="card"><h3>Quote details</h3><form onsubmit="return false">
+<label for="fNo">Quote #</label><input id="fNo">
+<label for="fDate">Quote date</label><input id="fDate" type="date">
+<label for="fVal">Price good for (days)</label><input id="fVal" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 30">
+<p id="valOut" class="mut" style="margin:0"></p>
+</form></div>
+<div class="card"><h3>Who owns the job</h3><form onsubmit="return false">
+<label for="fOwn">Job owner</label><select id="fOwn"><option value="">Pick one</option><option value="priv">Private (developer, business, homeowner)</option><option value="local">County, city or local authority</option><option value="state">State agency (not FDOT)</option><option value="fdot">FDOT</option><option value="fed">Federal</option></select>
+<p class="mut" style="margin:0">Used only for the retainage and payment notes in step 4.</p>
+</form></div>
+</div></section>
+
+<section><h2>2. Price lines</h2>
+<p class="mut">Add a line for each thing you are pricing. Bore411 fills in no prices: every number is yours. Tie a line to an FDOT pay item to see FDOT's average awarded unit price beside it (reference only: it is what primes bid FDOT, with the conduit furnished, so a labor-only sub price often sits below it).</p>
+<div class="pre" aria-label="Add a common line"><span class="mut">Add a common line: </span><button type="button" class="btn s" data-p="Directional bore|LF|0">Directional bore</button><button type="button" class="btn s" data-p="Conduit / pipe furnished|LF|">Conduit / pipe</button><button type="button" class="btn s" data-p="Pull box set|EA|4">Pull box</button><button type="button" class="btn s" data-p="Pothole / test hole|EA|">Pothole</button><button type="button" class="btn s" data-p="Rock or hard-ground adder (if encountered)|LF|">Rock adder</button><button type="button" class="btn s" data-p="Mobilization|LS|">Mobilization</button><button type="button" class="btn s" data-p="Standby / delay caused by others|HR|">Standby</button><button type="button" class="btn s" data-p="||">Blank line</button></div>
+<div class="tbl"><table id="lines"><thead><tr><th>Description</th><th>Qty</th><th>Unit</th><th>Unit price ($)</th><th>FDOT reference</th><th>Line total</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="lb"></tbody></table></div>
+<div class="card" style="margin-top:12px"><label class="mut"><input type="checkbox" id="fOpt" style="width:auto"> Mark lines with a quantity but no price as "Included"</label><div id="totOut" class="big" aria-live="polite"></div><p id="refNote" class="mut" style="margin:0"></p></div>
+</section>
+
+<section><h2>3. Included, excluded, by others</h2>
+<p class="mut">Most bore disputes start with who was supposed to do what. Set each item; anything left on "Don't show" stays off the quote.</p>
+<div class="grid two"><div class="card" id="clA"></div><div class="card" id="clB"></div></div>
+<div class="card" style="margin-top:14px"><h3>Assumptions</h3><div id="asm"></div>
+<label for="fNotes" style="display:block;margin-top:10px">Other notes, clarifications or assumptions</label><textarea id="fNotes" rows="3"></textarea></div>
+</section>
+
+<section><h2>4. Payment terms</h2>
+<div class="grid two"><div class="card"><form onsubmit="return false">
+<label for="fPay">Payment terms (as you want them written)</label><input id="fPay" placeholder="e.g. Progress billing monthly, due 30 days from invoice">
+<label for="fRet">Retainage you will accept (%)</label><input id="fRet" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="e.g. 5">
+</form></div>
+<div class="card"><h3>What the law says about retainage and payment</h3><div id="lawOut" class="mut"><p>Pick who owns the job in step 1.</p></div></div></div>
+</section>
+
+<section id="qsec"><h2>5. Your quote</h2>
+<p class="noprint"><button type="button" class="btn p" id="bPrint">Print / save PDF</button><button type="button" class="btn s" id="bCopy">Copy as text</button><button type="button" class="btn s" id="bTxt">Download .txt</button><button type="button" class="btn s" id="bClear">Clear this quote</button> <span id="msg" class="mut" aria-live="polite"></span></p>
+<div id="qdoc"></div>
+<p class="mut">Printing shows only the quote, not this page. The quote carries your company name, not Bore411's.</p>
+</section>
+
+<section><h2>Sources</h2><ul>
+<li>FDOT reference prices: <a href="/benchmarks.html">Bore411 price benchmarks</a>, from FDOT Item Average Unit Cost reports (12-month market area and statewide, lettings 2025/11/01–2026/10/31, run 11/23/2026), <a href="https://www.fdot.gov/fpo/fpc/reports/historicalitemaveragecost" target="_blank" rel="noopener">FDOT Historical Item Average Cost</a>. Counties mapped to market areas from the FDOT Market Areas page.</li>
+<li>Retainage: <a href="https://www.flsenate.gov/Laws/Statutes/2026/218.735" target="_blank" rel="noopener">F.S. 218.735</a>(8) (local government) and <a href="https://www.flsenate.gov/Laws/Statutes/2026/255.078" target="_blank" rel="noopener">F.S. 255.078</a> (state public entities), 2026 Florida Statutes, read December 3, 2026. FDOT retainage and sub pay: FDOT Standard Specifications 9-5.1 and 9-5.6, as summarized on <a href="/paid.html">Get paid</a>.</li>
+<li>811: each excavator, including each sub, should pull its own ticket (Sunshine 811 FAQ; <a href="/tools.html">811 calculator</a>). Pulling wire or cable is not in the underground utility scope (F.S. 489.105(3)(n); <a href="/licenses.html">Licensing</a>).</li></ul></section>
+</section></div>
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+<script src="/common.js"></script><script>
+(function(){
+const B=B411,{esc}=B,$=i=>document.getElementById(i),KEY='b411quote';
+// FDOT Item Average Unit Cost, 12-month market area and statewide reports, lettings 2025/11/01-2026/10/31, run 11/23/2026 (same figures as benchmarks.html). [price, thin(<5 contracts)]; null = no awards.
+const I=[
+['0630 2 12',"Conduit, directional bore",'LF',{a09:[54.80,1],a10:[33.15,0],a08:[37.75,0],sw:[34.57,0]}],
+['0630 2 11',"Conduit, open trench",'LF',{a09:[14.72,1],a10:[15.86,0],a08:[18.56,0],sw:[17.21,0]}],
+['0630 2 14',"Conduit, aboveground",'LF',{a09:null,a10:[34.31,1],a08:[54.10,0],sw:[42.51,0]}],
+['0633 1121',"Fiber optic cable, underground, 2-12 fibers",'LF',{a09:null,a10:[5.45,0],a08:[4.06,0],sw:[4.38,0]}],
+['0635 2 11',"Pull & splice box, 13\" x 24\"",'EA',{a09:[1104.21,1],a10:[1420.26,0],a08:[1614.31,0],sw:[1430.96,0]}],
+['0635 2 14',"Pull & splice box, 17\" x 30\"",'EA',{a09:null,a10:[1781.07,0],a08:[1890.13,0],sw:[1763.94,0]}],
+['0635 2 12',"Pull & splice box, 24\" x 36\"",'EA',{a09:null,a10:[2907.80,0],a08:[2604.25,0],sw:[2733.97,0]}],
+['0635 2 13',"Pull & splice box, 30\" x 60\" / 36\" round",'EA',{a09:null,a10:[5583.10,1],a08:[5667.53,0],sw:[5683.80,0]}]];
+const SRC='FDOT Item Average Unit Cost, lettings 2025/11/01-2026/10/31, run 11/23/2026';
+const M={"Bay":"01","Escambia":"01","Okaloosa":"01","Santa Rosa":"01","Walton":"01","Calhoun":"02","Franklin":"02","Gulf":"02","Holmes":"02","Jackson":"02","Liberty":"02","Washington":"02","Gadsden":"03","Jefferson":"03","Leon":"03","Wakulla":"03","Baker":"04","Bradford":"04","Columbia":"04","Dixie":"04","Gilchrist":"04","Hamilton":"04","Lafayette":"04","Levy":"04","Madison":"04","Putnam":"04","Suwannee":"04","Taylor":"04","Union":"04","Clay":"05","Duval":"05","Nassau":"05","St. Johns":"05","Alachua":"06","Marion":"06","Volusia":"06","Lake":"07","Pasco":"07","Hernando":"07","Citrus":"07","Sumter":"07","Flagler":"07","Osceola":"08","Polk":"08","Brevard":"08","Hillsborough":"08","Orange":"08","Pinellas":"08","Seminole":"08","DeSoto":"09","Glades":"09","Hardee":"09","Hendry":"09","Highlands":"09","Okeechobee":"09","Charlotte":"10","Collier":"10","Lee":"10","Manatee":"10","Sarasota":"10","Indian River":"11","Martin":"11","St. Lucie":"11","Broward":"12","Palm Beach":"12","Miami-Dade":"13","Monroe":"14"};
+const AN={a09:'FDOT Area 09',a10:'FDOT Area 10',a08:'FDOT Area 08',sw:'FDOT statewide'};
+const CL=[['l811','Sunshine 811 locate ticket for our own work','inc'],['lpriv','Locating private utilities not marked through 811','oth'],['phole','Potholing to verify existing utility crossings','inc'],['perm','Right-of-way and utility permits and permit fees','oth'],['mot','Maintenance of traffic (MOT) plan, signs and flaggers','oth'],['eng','Engineering, survey, staking and bore profile design','oth'],['mat','Conduit / pipe material','oth'],['trw','Tracer / locate wire with the conduit','inc'],['wat','Water for drilling fluid','inc'],['disp','Drilling fluid and spoils haul-off and disposal','inc'],['frac','Inadvertent-return (frac-out) containment and on-site cleanup','inc'],['rest','Surface restoration (sod, seed, asphalt, concrete, driveways)','oth'],['dew','Dewatering and pit shoring','exc'],['log','Rod-by-rod bore log / as-built depths','inc'],['mand','Mandrel or proof test of installed conduit','no'],['wire','Pulling wire or cable, terminations, connecting to energized systems','exc'],['coi','Certificate of insurance','inc'],['bond','Payment and performance bond','exc']];
+const CS={inc:'Included',exc:'Excluded',oth:'By others',no:"Don't show"};
+const AS=[['a1','Price assumes soils that can be drilled with standard tooling. Rock, cobble or buried obstructions are billed at the rock adder line or by written change order.',1],['a2','Quantities are estimates. Unit-price lines are billed on actual footage and counts installed.',1],['a3','Clear, dry access for the drill, fluid unit and support truck at both ends of each bore.',1],['a4','Utilities are marked by their owners before we mobilize.',0],['a5','Standby or return trips caused by others are billed at the standby line rate.',1],['a6','Work days lost to weather extend the schedule; no liquidated damages unless agreed in writing.',0]];
+let rows=[];
+// counties
+const cs=$('fCty');Object.keys(M).sort().forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;cs.appendChild(o)});
+const area=()=>{const a=M[cs.value];return a&&('a'+a) in AN?'a'+a:'sw'};
+// clauses
+const half=Math.ceil(CL.length/2);[[0,half,'clA'],[half,CL.length,'clB']].forEach(([a,b,id])=>{$(id).innerHTML=CL.slice(a,b).map(c=>`<div class="cl"><label for="c_${c[0]}">${esc(c[1])}</label><select id="c_${c[0]}">${Object.keys(CS).map(k=>`<option value="${k}"${k===c[2]?' selected':''}>${CS[k]}</option>`).join('')}</select></div>`).join('')});
+$('asm').innerHTML=AS.map(a=>`<label style="display:block;padding:6px 0"><input type="checkbox" id="${a[0]}" style="width:auto"${a[2]?' checked':''}> ${esc(a[1])}</label>`).join('');
+const F=['fCo','fLic','fCt','fTo','fJob','fLoc','fCty','fBid','fNo','fDate','fVal','fOwn','fPay','fRet','fNotes'];
+const m=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=x=>{const v=parseFloat(x);return isFinite(v)&&v>=0?v:null};
+function addRow(d,u,ref,q,p){rows.push({d:d||'',u:u||'LF',ref:ref===''||ref==null?'':String(ref),q:q==null?'':q,p:p==null?'':p});drawRows()}
+function drawRows(){const tb=$('lb');tb.innerHTML=rows.map((r,i)=>`<tr class="qrow"><td data-l="Description"><input class="d" aria-label="Line ${i+1} description" data-i="${i}" data-k="d" value="${esc(r.d)}"></td><td data-l="Qty"><input class="n" type="number" min="0" step="any" inputmode="decimal" aria-label="Line ${i+1} quantity" data-i="${i}" data-k="q" value="${esc(r.q)}"></td><td data-l="Unit"><select class="u" aria-label="Line ${i+1} unit" data-i="${i}" data-k="u">${['LF','EA','LS','HR','DAY','CY','TON'].map(u=>`<option${u===r.u?' selected':''}>${u}</option>`).join('')}</select></td><td data-l="Unit price ($)"><input class="n" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Line ${i+1} unit price" data-i="${i}" data-k="p" value="${esc(r.p)}"></td><td data-l="FDOT reference (optional)"><select aria-label="Line ${i+1} FDOT reference item" data-i="${i}" data-k="ref" style="max-width:190px;padding:8px;font-size:.85rem"><option value="">None</option>${I.map((x,j)=>`<option value="${j}"${String(j)===r.ref?' selected':''}>${x[0]} ${esc(x[1])}</option>`).join('')}</select><div class="ref" id="rf${i}"></div></td><td id="lt${i}" style="font-weight:800"></td><td><button type="button" class="btn s" data-x="${i}" aria-label="Remove line ${i+1}" style="padding:6px 10px;margin:0">✕</button></td></tr>`).join('')||'<tr><td colspan="7" class="mut">No lines yet. Add a common line above.</td></tr>';run()}
+$('lb').addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(i==null)return;rows[i][t.dataset.k]=t.value;if(t.dataset.k==='ref'&&t.value!==''&&!rows[i].d){rows[i].d=I[t.value][1];rows[i].u=I[t.value][2];drawRows();return}run()});
+$('lb').addEventListener('click',e=>{const x=e.target.dataset.x;if(x!=null){rows.splice(+x,1);drawRows()}});
+document.querySelectorAll('.pre button').forEach(b=>b.addEventListener('click',()=>{const[p,u,r]=b.dataset.p.split('|');addRow(p,u||'LF',r)}));
+function refOf(r){if(r.ref==='')return null;const it=I[+r.ref],a=area(),v=it[3][a];return v?{it,p:v[0],thin:v[1],lab:AN[a]}:{it,p:it[3].sw[0],thin:it[3].sw[1],lab:AN.sw+(a==='sw'?'':' (no '+AN[a].replace('FDOT ','')+' awards)')}}
+function law(o,ret){const L={
+local:['Local government job: the agency may hold at most <b>5 percent</b> of each progress payment to the prime as retainage (F.S. 218.735(8)(a)). The cap does not apply when the whole contract is $200,000 or less (218.735(8)(f)) or to federally funded work whose grant rules conflict (218.735(8)(e)).','When the agency pays retainage for your work, the prime must pay it to you on time (218.735(8)(b)). Late payments under this section bear 2 percent a month interest, or the contract rate if higher (218.735(9)).'],
+state:['State public entity job: the entity may hold at most <b>5 percent</b> of each progress payment to the prime (F.S. 255.078(1)), not on contracts of $200,000 or less in total (255.078(6)).','When the entity pays retainage for your work, the prime must pay it to you on time (255.078(2)).'],
+fdot:['FDOT job: no retainage until more than 75 percent of Contract Time is used; then FDOT can hold 10 percent of the current estimate when time used runs more than 15 points ahead of the amount earned (FDOT Spec 9-5.1).','Retainage a prime held from a sub must go back within 30 days after the sub\'s work is satisfactorily complete as FDOT determines (Spec 9-5.6).'],
+priv:['Private job: retainage is set by your contract. Prompt-payment rules for private jobs are in F.S. 715.12; notice-to-owner and lien deadlines are on Get paid.'],
+fed:['Federal job: payment bond (Miller Act) notice deadlines are on Get paid. Retainage is set by the prime contract and your subcontract.']};
+if(!L[o])return '<p>Pick who owns the job in step 1.</p>';let h=L[o].map(x=>'<p>'+x+'</p>').join('');
+if(ret!=null&&(o==='local'||o==='state')&&ret>5)h+=`<p class="soon">You entered ${ret}% retainage. The 5 percent cap quoted above is about what the agency holds from the prime. Check your subcontract for what the prime can hold from you.</p>`;
+return h+'<p><a href="/paid.html">Open Get paid: notice, lien &amp; bond deadlines →</a></p>'}
+function val(id){return $(id).value.trim()}
+let txt='';
+function run(){const a=area();let tot=0,lines=[],refs=0;
+rows.forEach((r,i)=>{const q=num(r.q),p=num(r.p),lt=q!=null&&p!=null?q*p:null;if(lt!=null)tot+=lt;const ce=$('lt'+i);if(ce)ce.textContent=lt!=null?m(lt):'';
+const rf=refOf(r),re=$('rf'+i);if(re){if(rf){refs++;let s=`${rf.lab}: ${m(rf.p)}/${rf.it[2]}${rf.thin?' <span class="soon">thin: &lt;5 contracts</span>':''}`;if(p!=null&&p>0){const d=(p-rf.p)/rf.p*100;s+=` · yours ${Math.abs(d).toFixed(0)}% ${d>=0?'above':'below'}`}re.innerHTML=s}else re.innerHTML=''}
+lines.push({r,q,p,lt})});
+$('totOut').innerHTML=rows.length?'Quote total (priced lines): '+m(tot):'';
+$('refNote').innerHTML=refs?'FDOT reference: '+SRC+'. Estimates of what FDOT paid primes, not a price for your job. <a href="/benchmarks.html">See benchmarks</a>.':'';
+// validity
+const dt=val('fDate'),vd=num(val('fVal'));let vu='';if(dt&&vd!=null){const d=new Date(dt+'T12:00:00');d.setDate(d.getDate()+Math.round(vd));vu=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+$('valOut').textContent=vu?'Price good through '+vu+'.':'';
+const ret=num(val('fRet'));$('lawOut').innerHTML=law(val('fOwn'),ret);
+// doc
+const fd=d=>d?new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+const by=k=>CL.filter(c=>$('c_'+c[0]).value===k).map(c=>c[1]);
+const asm=AS.filter(x=>$(x[0]).checked).map(x=>x[1]);const notes=val('fNotes');
+const H=[],T=[];
+H.push(`<h3>${esc(val('fCo')||'Your company')}</h3>`+(val('fLic')?`<div>Florida license # ${esc(val('fLic'))}</div>`:'')+(val('fCt')?`<div class="mut">${esc(val('fCt'))}</div>`:''));
+T.push((val('fCo')||'Your company')+(val('fLic')?' | Florida license # '+val('fLic'):'')+(val('fCt')?' | '+val('fCt'):''));
+T.push('QUOTE'+(val('fNo')?' #'+val('fNo'):'')+(dt?' | '+fd(dt):'')+(vu?' | Price good through '+vu:''));
+const meta=[['Quote',val('fNo')?'#'+val('fNo'):''],['Date',fd(dt)],['Good through',vu],['To',val('fTo')],['Job',val('fJob')],['Location',[val('fLoc'),val('fCty')?val('fCty')+' County':''].filter(Boolean).join(', ')],['Owner bid / project #',val('fBid')]].filter(x=>x[1]);
+H.push('<table>'+meta.map(x=>`<tr><th style="width:30%">${x[0]}</th><td>${esc(x[1])}</td></tr>`).join('')+'</table>');
+meta.slice(3).forEach(x=>T.push(x[0]+': '+x[1]));
+if(rows.length){H.push('<h4>Pricing</h4><div class="tbl"><table><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Unit price</th><th>Total</th></tr>'+lines.map(({r,q,p,lt})=>`<tr><td>${esc(r.d||'(no description)')}</td><td>${q!=null?q.toLocaleString('en-US'):''}</td><td>${esc(r.u)}</td><td>${p!=null?m(p):($('fOpt').checked&&q!=null?'Included':'')}</td><td>${lt!=null?m(lt):''}</td></tr>`).join('')+`<tr class="tot"><td colspan="4">Total</td><td>${m(tot)}</td></tr></table></div>`);
+T.push('','PRICING');lines.forEach(({r,q,p,lt})=>T.push('- '+(r.d||'(no description)')+': '+(q!=null?q.toLocaleString('en-US')+' '+r.u:r.u)+(p!=null?' x '+m(p)+(lt!=null?' = '+m(lt):''):($('fOpt').checked&&q!=null?' (included)':''))));T.push('TOTAL: '+m(tot))}
+[['inc','Included'],['exc','Excluded'],['oth','By others (not in this quote)']].forEach(([k,lab])=>{const l=by(k);if(l.length){H.push(`<h4>${lab}</h4><ul>${l.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>`);T.push('',lab.toUpperCase());l.forEach(x=>T.push('- '+x))}});
+if(asm.length||notes){H.push('<h4>Assumptions &amp; clarifications</h4><ul>'+asm.map(x=>'<li>'+esc(x)+'</li>').join('')+(notes?'<li>'+esc(notes).replace(/\n/g,'<br>')+'</li>':'')+'</ul>');T.push('','ASSUMPTIONS & CLARIFICATIONS');asm.forEach(x=>T.push('- '+x));if(notes)T.push('- '+notes)}
+const pay=val('fPay');if(pay||ret!=null){H.push('<h4>Payment</h4><ul>'+(pay?'<li>'+esc(pay)+'</li>':'')+(ret!=null?'<li>Retainage: '+ret+'%</li>':'')+'</ul>');T.push('','PAYMENT');if(pay)T.push('- '+pay);if(ret!=null)T.push('- Retainage: '+ret+'%')}
+H.push('<p class="mut" style="margin-top:18px">Accepted by: ______________________ &nbsp; Date: __________</p>');T.push('','Accepted by: ______________________  Date: __________');
+$('qdoc').innerHTML=H.join('');txt=T.join('\n');save()}
+function save(){try{const o={rows};F.forEach(f=>o[f]=$(f).value);CL.forEach(c=>o['c_'+c[0]]=$('c_'+c[0]).value);AS.forEach(a=>o[a[0]]=$(a[0]).checked);o.fOpt=$('fOpt').checked;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return false;F.forEach(f=>{if(o[f]!=null)$(f).value=o[f]});CL.forEach(c=>{if(o['c_'+c[0]])$('c_'+c[0]).value=o['c_'+c[0]]});AS.forEach(a=>{if(o[a[0]]!=null)$(a[0]).checked=o[a[0]]});$('fOpt').checked=!!o.fOpt;rows=Array.isArray(o.rows)?o.rows:[];return true}catch(e){return false}}
+document.querySelectorAll('section input, section select, section textarea').forEach(e=>{if(e.closest('#lb')||e.id==='fLead')return;e.addEventListener('input',run);e.addEventListener('change',run)});
+const today=new Date(),ts=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+if(!load()){$('fDate').value=ts;addRow('Directional bore','LF','0')}
+drawRows();
+// leads
+const ctyIn=t=>Object.keys(M).find(c=>new RegExp('\\b'+c.replace('.','\\.')+' County\\b','i').test(t||''));
+let LEADS=[];
+function fillLead(l){if(!l)return;$('fTo').value=l.agency||'';$('fJob').value=l.title||'';$('fLoc').value=(l.location||'').replace(/\s*\([^)]*\)/g,'').trim();$('fBid').value=l.bid||'';const c=ctyIn($('fLoc').value+' '+(l.title||'')+' '+(l.agency||''));$('fCty').value=c||'';const d=B.dueOf(l);
+$('leadNote').innerHTML=(d?'Due '+esc(B.fmtET(new Date(d)))+'. ':'')+`<a href="/bid.html?id=${encodeURIComponent(B.leadId(l))}">Bid package</a> · <a href="${esc(l.url)}" target="_blank" rel="noopener">original posting ↗</a>. Follow the agency's own bid form: this quote does not replace it.`;run()}
+fetch('/leads.json',{cache:'no-store'}).then(r=>r.json()).then(L=>{const now=Date.now();LEADS=L.filter(l=>{const d=B.dueOf(l);return !d||new Date(d).getTime()>now});
+const s=$('fLead');s.innerHTML='<option value="">None (type the job in)</option>'+LEADS.map(l=>`<option value="${esc(B.leadId(l))}">${esc(l.title)}${l.agency?' — '+esc(l.agency):''}</option>`).join('');
+const q=new URLSearchParams(location.search).get('lead');if(q){const l=L.find(x=>B.leadId(x)===q);if(l){if(LEADS.includes(l))s.value=q;fillLead(l)}else $('leadNote').textContent='That lead is no longer on the board.'}}).catch(()=>{$('fLead').innerHTML='<option value="">Leads could not load</option>'});
+$('fLead').addEventListener('change',e=>fillLead(LEADS.find(l=>B.leadId(l)===e.target.value)));
+$('bPrint').addEventListener('click',()=>window.print());
+$('bCopy').addEventListener('click',()=>{if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>$('msg').textContent='Copied.',()=>$('msg').textContent='Copy failed; select the quote and copy by hand.');else $('msg').textContent='Copy not supported in this browser.'});
+$('bTxt').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='quote'+(val('fNo')?'-'+val('fNo').replace(/[^\w-]/g,''):'')+'.txt';document.body.appendChild(a);a.click();a.remove()});
+$('bClear').addEventListener('click',()=>{if(!confirm('Clear this quote from this browser?'))return;try{localStorage.removeItem(KEY)}catch(e){}location.href='/quote.html'});
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
