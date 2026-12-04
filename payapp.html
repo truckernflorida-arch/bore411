@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pay request builder: HDD &amp; underground progress billing with retainage — Bore411</title><meta name="description" content="Free pay request (pay application) builder for Florida HDD and underground subs: schedule of values, quantities this period, retainage, amount due, roll to next month, and the F.S. 713.20 progress-payment lien waiver form. Stays in your browser.">
+<link rel="canonical" href="https://bore411.com/payapp.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Pay request builder: HDD &amp; underground progress billing with retainage — Bore411"><meta property="og:description" content="Free pay request (pay application) builder for Florida HDD and underground subs: schedule of values, quantities this period, retainage, amount due, roll to next month, and the F.S. 713.20 progress-payment lien waiver form. Stays in your browser."><meta property="og:url" content="https://bore411.com/payapp.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><style>.qrow td{padding:6px 4px}.qrow input,.qrow select{padding:8px;font-size:.95rem}.qrow .d{min-width:180px}.qrow .n{max-width:100px}.qrow .u{max-width:84px}.ref{font-size:.8rem;color:var(--mut)}#sum th{font-weight:600}
+#qdoc{background:#fff;color:#111;border-radius:10px;padding:22px;margin-top:14px}#qdoc h3{margin:0 0 4px;font-size:1.3rem}#qdoc table{color:#111}#qdoc th{color:#444}#qdoc th,#qdoc td{border-bottom:1px solid #ccc}#qdoc .mut{color:#555}#qdoc .tot td{font-weight:800;border-bottom:2px solid #111}#qdoc h4{margin:14px 0 4px}#qdoc table{font-size:.88rem}
+@media(max-width:640px){.qrow td{display:block;width:auto!important;border-bottom:0;padding:4px 0}.qrow{display:block;border-bottom:1px solid var(--line);padding:6px 0}#lines thead{display:none}.qrow .n,.qrow .u{max-width:none}.qrow td[data-l]:before{content:attr(data-l);display:block;font-size:.8rem;color:var(--mut)}}
+@media print{.apwa,header.top,footer,.wrap>section>:not(#qsec),#qsec>:not(#qdoc){display:none!important}.wrap{max-width:none;padding:0}section{padding:0;border:0}#qdoc{margin:0;padding:0;border-radius:0}#qdoc .tbl{overflow:visible}tr{break-inside:avoid}h4{break-after:avoid}}</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header></div>
+<main class="wrap"><section style="border-top:0"><h1>Pay request builder</h1>
+<p class="mut">For Florida HDD and underground subs billing a prime, a utility or an owner for work done. List your lines once, enter what you installed this period, and get a clean pay request with retainage, amount due and balance to finish. Next month, roll it forward and only enter the new footage. Start from your saved <a href="/quote.html">quote</a> or type the lines in.</p>
+<div class="warn"><b>Your pay request stays on this device.</b> Nothing you type here is sent to Bore411; the draft is saved in this browser only (clear it with the button at the bottom). Bore411 does not see your numbers or take a percentage of any job. The math is a calculator, not an accounting or legal service: use the form and terms your contract requires, and check every figure before you send it.</div>
+
+<section><h2>1. Who and what</h2>
+<p class="noprint"><button type="button" class="btn s" id="bFromQ">Fill from my saved quote</button> <span id="qMsg" class="mut" aria-live="polite"></span></p>
+<div class="grid two">
+<div class="card"><h3>From (your company)</h3><form onsubmit="return false">
+<label for="fCo">Company name</label><input id="fCo" autocomplete="organization">
+<label for="fLic">Florida license # (shown on the request)</label><input id="fLic" placeholder="e.g. CUC1234567">
+<label for="fCt">Your contact line (shown on your request only)</label><input id="fCt" placeholder="Name, phone or email for billing">
+</form></div>
+<div class="card"><h3>To &amp; job</h3><form onsubmit="return false">
+<label for="fTo">Bill to (prime, utility or owner)</label><input id="fTo">
+<label for="fJob">Job / project name</label><input id="fJob">
+<label for="fLoc">Location</label><input id="fLoc">
+<label for="fBid">Owner's project # / your subcontract or PO #</label><input id="fBid">
+<label for="fOwn">Job owner</label><select id="fOwn"><option value="">Pick one</option><option value="priv">Private (developer, business, homeowner)</option><option value="local">County, city or local authority</option><option value="state">State agency (not FDOT)</option><option value="fdot">FDOT</option><option value="fed">Federal</option></select>
+</form></div>
+<div class="card"><h3>This request</h3><form onsubmit="return false">
+<label for="fNo">Pay request #</label><input id="fNo" type="number" min="1" step="1" inputmode="numeric">
+<label for="fThru">Work through (period end)</label><input id="fThru" type="date">
+<label for="fDate">Date of request</label><input id="fDate" type="date">
+<label for="fTerm">Payment terms (as your contract says)</label><input id="fTerm" placeholder="e.g. Net 30 / paid within 10 days of prime's receipt">
+</form></div>
+<div class="card"><h3>Retainage</h3><form onsubmit="return false">
+<label for="fRet">Retainage held on work completed (%)</label><input id="fRet" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="e.g. 5">
+<label for="fRel">Retainage released this request ($, optional)</label><input id="fRel" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Only if the payer agreed to release it">
+<label for="fPrev">Previous requests, total less retainage ($, optional)</label><input id="fPrev" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Blank = figured from the previous quantities">
+<p class="mut" style="margin:0">Leave the last box blank and the builder figures it from the "previous" column at your retainage rate. Type the real figure if earlier requests were billed differently.</p>
+</form></div>
+</div></section>
+
+<section><h2>2. Schedule of values</h2>
+<p class="mut">One line per item in your subcontract or quote. <b>Contract qty</b> × <b>unit price</b> is the scheduled value. Enter what was billed before and what you installed this period. A lump-sum line (LS) is qty 1: bill part of it as a decimal (0.5 = half). Bore411 fills in no prices.</p>
+<p class="noprint"><button type="button" class="btn s" id="bAdd">Add a line</button><button type="button" class="btn s" id="bAddCO">Add an approved change order</button></p>
+<div class="tbl"><table id="lines"><thead><tr><th>Description</th><th>Unit</th><th>Contract qty</th><th>Unit price ($)</th><th>Previous qty</th><th>This period qty</th><th>To date</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="lb"></tbody></table></div>
+<p id="ovr" class="soon" aria-live="polite"></p>
+</section>
+
+<section><h2>3. Amount due</h2>
+<div class="grid two"><div class="card"><h3>Summary</h3><div class="tbl"><table id="sum"></table></div><div id="dueOut" class="big" aria-live="polite"></div></div>
+<div class="card"><h3>When it has to be paid</h3><div id="lawOut" class="mut"><p>Pick who owns the job in step 1.</p></div></div></div>
+</section>
+
+<section><h2>4. Lien waiver for this payment (private jobs)</h2>
+<div class="grid two"><div class="card"><form onsubmit="return false">
+<label><input type="checkbox" id="fW" style="width:auto"> Add a "Waiver and release of lien upon progress payment" page</label>
+<label for="fWOwn">Property owner's name</label><input id="fWOwn">
+<label for="fWProp">Property description (address or legal description)</label><input id="fWProp">
+<label><input type="checkbox" id="fWChk" style="width:auto" checked> Condition the waiver on the check clearing</label>
+</form></div>
+<div class="card"><h3>What the law says</h3><div class="mut" id="wLaw"><p>On a private job, when you must sign a waiver to get a progress payment, it may be in the statutory form, and no one may require a different form (<a href="https://www.flsenate.gov/Laws/Statutes/2026/713.20" target="_blank" rel="noopener">F.S. 713.20</a>(4), (6)). A lien right can only be waived for work already furnished; a waiver signed in advance is unenforceable (713.20(2)). If you are paid by check, you may condition the waiver on payment of the check (713.20(7)).</p><p>The statutory form does not cover retention or work after the date in it (713.20(4)). The amount and date filled in here are this request's amount due and "work through" date: change them if your payer pays a different amount.</p><p>Public jobs (county, city, state, FDOT, federal): there is no lien on public property; your protection is the payment bond (see <a href="/paid.html">Get paid</a>). Any release form there is set by your subcontract.</p></div></div></div>
+</section>
+
+<section id="qsec"><h2>5. Your pay request</h2>
+<p class="noprint"><button type="button" class="btn p" id="bPrint">Print / save PDF</button><button type="button" class="btn s" id="bCopy">Copy as text</button><button type="button" class="btn s" id="bTxt">Download .txt</button><button type="button" class="btn s" id="bNext">Start next pay request</button><button type="button" class="btn s" id="bClear">Clear</button> <span id="msg" class="mut" aria-live="polite"></span></p>
+<div id="qdoc"></div>
+<p class="mut">Printing shows only the pay request (and the waiver page if added), not this page. It carries your company name, not Bore411's. "Start next pay request" moves this period's quantities into "previous", clears this period and adds 1 to the request number.</p>
+</section>
+
+<section><h2>Sources</h2><ul>
+<li>Pay clocks and retainage caps: <a href="https://www.flsenate.gov/Laws/Statutes/2026/218.735" target="_blank" rel="noopener">F.S. 218.735</a> (local government), <a href="https://www.flsenate.gov/Laws/Statutes/2026/255.073" target="_blank" rel="noopener">255.073</a> and <a href="https://www.flsenate.gov/Laws/Statutes/2026/255.078" target="_blank" rel="noopener">255.078</a> (state public entities), <a href="https://www.flsenate.gov/Laws/Statutes/2026/715.12" target="_blank" rel="noopener">715.12</a> (private), 2026 Florida Statutes, read Nov 29 and Dec 3, 2026; FDOT Standard Specifications 9-5.1 and 9-5.6, as summarized on <a href="/paid.html">Get paid</a>.</li>
+<li>Lien waiver form: <a href="https://www.flsenate.gov/Laws/Statutes/2026/713.20" target="_blank" rel="noopener">F.S. 713.20</a>(2), (4), (6), (7), 2026 Florida Statutes, read December 4, 2026. The waiver page uses the subsection (4) wording.</li>
+<li>Layout: the summary follows the usual progress-billing order (work completed to date, less retainage, less previous requests, amount due, balance to finish). It is not an AIA form; if your contract requires AIA G702/G703 or the owner's own form, use that.</li></ul></section>
+</section></main>
+
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+<script src="/common.js"></script><script>
+(function(){
+/* Pay request builder (Dec 4, 2026). All math in the browser; nothing is sent anywhere. Statute notes as on paid.html (read Nov 29-30, 2026) and quote.html (Dec 3, 2026); F.S. 713.20 read Dec 4, 2026. */
+const B=B411,{esc}=B,$=i=>document.getElementById(i),KEY='b411payapp',QKEY='b411quote';
+const F=['fCo','fLic','fCt','fTo','fJob','fLoc','fBid','fOwn','fNo','fThru','fDate','fTerm','fRet','fRel','fPrev','fWOwn','fWProp'],CB=['fW','fWChk'];
+const U=['LF','EA','LS','HR','DAY','CY','TON'];
+let rows=[];
+const c=x=>Math.round(x*100)/100;
+const m=x=>(x<0?'-':'')+'$'+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=x=>{const v=parseFloat(x);return isFinite(v)&&v>=0?v:null};
+const nq=x=>num(x)||0;
+const fd=d=>d?new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+const val=id=>$(id).value.trim();
+function addRow(o){rows.push(Object.assign({d:'',u:'LF',cq:'',p:'',pq:'',tq:'',co:false},o||{}));drawRows()}
+function drawRows(){$('lb').innerHTML=rows.map((r,i)=>{const n=i+1,inp=(k,l,st)=>`<td data-l="${l}"><input class="n" type="number" min="0" step="${st}" inputmode="decimal" aria-label="Line ${n} ${l.toLowerCase()}" data-i="${i}" data-k="${k}" value="${esc(r[k])}"></td>`;
+return `<tr class="qrow"><td data-l="Description${r.co?' (change order)':''}"><input class="d" aria-label="Line ${n} description" data-i="${i}" data-k="d" value="${esc(r.d)}">${r.co?'<div class="ref">Change order</div>':''}</td><td data-l="Unit"><select class="u" aria-label="Line ${n} unit" data-i="${i}" data-k="u">${U.map(u=>`<option${u===r.u?' selected':''}>${u}</option>`).join('')}</select></td>${inp('cq','Contract qty','any')}${inp('p','Unit price ($)','0.01')}${inp('pq','Previous qty','any')}${inp('tq','This period qty','any')}<td data-l="To date" id="lt${i}"></td><td><button type="button" class="btn s" data-x="${i}" aria-label="Remove line ${n}" style="padding:6px 10px;margin:0">✕</button></td></tr>`}).join('')||'<tr><td colspan="8" class="mut">No lines yet. Add a line or fill from your saved quote.</td></tr>';run()}
+$('lb').addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(i==null)return;rows[i][t.dataset.k]=t.value;run()});
+$('lb').addEventListener('change',e=>{const t=e.target,i=t.dataset.i;if(i==null)return;rows[i][t.dataset.k]=t.value;run()});
+$('lb').addEventListener('click',e=>{const x=e.target.dataset.x;if(x!=null){rows.splice(+x,1);drawRows()}});
+$('bAdd').addEventListener('click',()=>addRow());
+$('bAddCO').addEventListener('click',()=>addRow({d:'Change order #: ',co:true}));
+const LAW={
+local:['County, city or local job: the agency pays the prime 20 business days after the pay request is stamped received, or 25 business days if an agent such as the engineer must approve it first (F.S. 218.735(1)).','Once the prime is paid for your work, it must pay you within <b>10 days</b>; a sub paid for its sub-subs\' and suppliers\' work must pay them within 7 days (218.735(6)). Late payments bear 2 percent a month interest, or the contract rate if higher (218.735(9)).','Retainage: the agency may hold at most 5 percent of each progress payment to the prime (218.735(8)(a)); the cap does not apply when the whole contract is $200,000 or less (218.735(8)(f)).'],
+state:['State agency job: once the prime is paid for your work, it must pay you within <b>10 days</b>; a sub must pay its subs and suppliers within 7 days (F.S. 255.073(3)). Late payments bear 2 percent a month interest (255.073(4)).','Retainage: the entity may hold at most 5 percent of each progress payment to the prime (255.078(1)), not on contracts of $200,000 or less in total (255.078(6)).'],
+fdot:['FDOT job: before FDOT makes another progress payment, the prime must have paid all subs for satisfactory work and must certify it (FDOT Spec 9-5.6).','Retainage a prime held from a sub must go back within 30 days after the sub\'s work is satisfactorily complete as FDOT determines (Spec 9-5.6).'],
+priv:['Private job: your payer must pay when the contract says you\'re due and you\'ve sent a written pay request, the payer (unless it\'s the owner) has been paid for your work, and you\'ve given the affidavits or waivers the owner needs (F.S. 715.12(4)).','An incomplete or wrong pay request must be returned to you within 14 days with the reasons in writing (715.12(5)(b)). Late money bears interest at the F.S. 55.03 rate plus 12 percent a year, starting the 14th day after payment is due (715.12(5)(a)). Applies to written contracts where a construction lien is allowed (715.12(2)).'],
+fed:['Federal job: pay timing and retainage are set by the prime contract and your subcontract. Payment bond (Miller Act) notice and suit deadlines are on Get paid.']};
+function law(o,ret){if(!LAW[o])return '<p>Pick who owns the job in step 1.</p>';let h=LAW[o].map(x=>'<p>'+x+'</p>').join('');
+if(ret!=null&&(o==='local'||o==='state')&&ret>5)h+=`<p class="soon">You entered ${ret}% retainage. The 5 percent cap above is about what the agency holds from the prime. Check your subcontract for what the prime can hold from you.</p>`;
+return h+'<p><a href="/paid.html">Deadlines, interest and bond claims: Get paid →</a></p>'}
+let txt='',S={};
+function run(){let sv=0,pv=0,tv=0,ov=[];const L=[];
+rows.forEach((r,i)=>{const p=nq(r.p),cq=nq(r.cq),pq=nq(r.pq),tq=nq(r.tq),a=c(cq*p),b=c(pq*p),t=c(tq*p),td=c(b+t),pct=a>0?td/a*100:null;sv+=a;pv+=b;tv+=t;
+if(cq>0&&pq+tq>cq+1e-9)ov.push(`line ${i+1}${r.d?' ('+r.d+')':''}: ${(pq+tq).toLocaleString('en-US')} ${r.u} to date vs ${cq.toLocaleString('en-US')} in the contract`);
+const ce=$('lt'+i);if(ce)ce.innerHTML=`<b>${m(td)}</b>${pct!=null?'<div class="ref">'+pct.toFixed(0)+'% of '+m(a)+'</div>':''}`;
+L.push({r,p,cq,pq,tq,a,b,t,td,pct})});
+sv=c(sv);pv=c(pv);tv=c(tv);const td=c(pv+tv),rp=num(val('fRet'))||0,rel=num(val('fRel'))||0;
+const retTot=c(td*rp/100),retHeld=c(Math.max(0,retTot-rel)),earned=c(td-retHeld),pin=num(val('fPrev')),prev=pin!=null?c(pin):c(pv-c(pv*rp/100)),due=c(earned-prev),bal=c(sv-td);
+S={sv,pv,tv,td,rp,rel,retTot,retHeld,earned,prev,due,bal};
+$('ovr').textContent=ov.length?'Over contract quantity on '+ov.join('; ')+'. Bill an overrun only if your contract pays actual quantities or a change order covers it.':'';
+const SR=[['Scheduled value (contract + change orders)',sv],['Work completed before this period',pv],['Work completed this period',tv],['Total completed to date'+(sv>0?' ('+(td/sv*100).toFixed(1)+'%)':''),td],['Retainage '+rp+'% of completed work',-retTot]];
+if(rel)SR.push(['Retainage released this request',rel]);
+SR.push(['Total earned less retainage',earned],['Less previous requests'+(pin!=null?' (as entered)':' (figured)'),-prev]);
+$('sum').innerHTML=SR.map(x=>`<tr><th style="width:62%">${esc(x[0])}</th><td style="text-align:right">${m(x[1])}</td></tr>`).join('')+`<tr><th>Balance to finish, plus retainage held</th><td style="text-align:right">${m(c(bal+retHeld))}</td></tr>`;
+$('dueOut').textContent='Amount due this request: '+m(due);
+$('lawOut').innerHTML=law(val('fOwn'),num(val('fRet')));
+// document
+const H=[],T=[],no=val('fNo'),thru=val('fThru'),dt=val('fDate');
+H.push(`<h3>${esc(val('fCo')||'Your company')}</h3>`+(val('fLic')?`<div>Florida license # ${esc(val('fLic'))}</div>`:'')+(val('fCt')?`<div class="mut">${esc(val('fCt'))}</div>`:''));
+T.push((val('fCo')||'Your company')+(val('fLic')?' | Florida license # '+val('fLic'):'')+(val('fCt')?' | '+val('fCt'):''));
+T.push('PAY REQUEST'+(no?' #'+no:'')+(thru?' | Work through '+fd(thru):'')+(dt?' | Dated '+fd(dt):''));
+const meta=[['Pay request',no?'#'+no:''],['Work through',fd(thru)],['Date',fd(dt)],['Bill to',val('fTo')],['Job',val('fJob')],['Location',val('fLoc')],['Project / subcontract #',val('fBid')],['Payment terms',val('fTerm')]].filter(x=>x[1]);
+H.push('<table>'+meta.map(x=>`<tr><th style="width:30%">${x[0]}</th><td>${esc(x[1])}</td></tr>`).join('')+'</table>');meta.slice(3).forEach(x=>T.push(x[0]+': '+x[1]));
+if(L.length){H.push('<h4>Schedule of values</h4><div class="tbl"><table><tr><th>Item</th><th>Contract</th><th>Unit price</th><th>Scheduled value</th><th>Previous</th><th>This period</th><th>To date</th><th>%</th><th>Balance</th></tr>'+L.map(x=>`<tr><td>${esc((x.r.co?'[CO] ':'')+(x.r.d||'(no description)'))}</td><td>${x.cq.toLocaleString('en-US')} ${esc(x.r.u)}</td><td>${m(x.p)}</td><td>${m(x.a)}</td><td>${x.pq.toLocaleString('en-US')} · ${m(x.b)}</td><td>${x.tq.toLocaleString('en-US')} · ${m(x.t)}</td><td>${m(x.td)}</td><td>${x.pct!=null?x.pct.toFixed(0)+'%':''}</td><td>${m(c(x.a-x.td))}</td></tr>`).join('')+`<tr class="tot"><td colspan="3">Totals</td><td>${m(sv)}</td><td>${m(pv)}</td><td>${m(tv)}</td><td>${m(td)}</td><td>${sv>0?(td/sv*100).toFixed(0)+'%':''}</td><td>${m(bal)}</td></tr></table></div>`);
+T.push('','SCHEDULE OF VALUES');L.forEach((x,i)=>T.push(`${i+1}. ${x.r.co?'[CO] ':''}${x.r.d||'(no description)'}: contract ${x.cq.toLocaleString('en-US')} ${x.r.u} x ${m(x.p)} = ${m(x.a)}; previous ${x.pq.toLocaleString('en-US')} (${m(x.b)}); this period ${x.tq.toLocaleString('en-US')} (${m(x.t)}); to date ${m(x.td)}${x.pct!=null?' ('+x.pct.toFixed(0)+'%)':''}`))}
+H.push('<h4>Summary</h4><table>'+SR.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:right">${m(x[1])}</td></tr>`).join('')+`<tr class="tot"><td>Amount due this request</td><td style="text-align:right">${m(due)}</td></tr><tr><td>Balance to finish, plus retainage held (${m(retHeld)})</td><td style="text-align:right">${m(c(bal+retHeld))}</td></tr></table>`);
+T.push('','SUMMARY');SR.forEach(x=>T.push(x[0]+': '+m(x[1])));T.push('AMOUNT DUE THIS REQUEST: '+m(due),'Balance to finish, plus retainage held ('+m(retHeld)+'): '+m(c(bal+retHeld)));
+H.push('<p class="mut" style="margin-top:18px">Submitted by: ______________________ &nbsp; Date: __________</p>');T.push('','Submitted by: ______________________  Date: __________');
+if($('fW').checked){const cust=val('fTo')||'(customer)',own=val('fWOwn')||'(owner)',prop=val('fWProp')||'(description of property)',chk=$('fWChk').checked;
+const w1=`The undersigned lienor, in consideration of the sum of ${m(due)}, hereby waives and releases its lien and right to claim a lien for labor, services, or materials furnished through ${thru?fd(thru):'(date)'} to ${cust} on the job of ${own} to the following property:`,w2='This waiver and release does not cover any retention or labor, services, or materials furnished after the date specified.',w3=chk?'If this payment is made by check, this waiver and release is conditioned on payment of the check.':'';
+H.push(`<div style="break-before:page;margin-top:24px"><h4 style="text-align:center">WAIVER AND RELEASE OF LIEN UPON PROGRESS PAYMENT</h4><p>${esc(w1)}</p><p style="text-align:center">${esc(prop)}</p><p>${esc(w2)}</p>${w3?'<p>'+esc(w3)+'</p>':''}<p>DATED on ______________, ______.<br><br>${esc(val('fCo')||'(Lienor)')}<br><br>By: ______________________</p><p class="mut" style="font-size:.8rem">Form from F.S. 713.20(4) (2026)${chk?'; check condition per 713.20(7)':''}.</p></div>`);
+T.push('','WAIVER AND RELEASE OF LIEN UPON PROGRESS PAYMENT',w1,prop,w2);if(w3)T.push(w3);T.push('DATED on ______________, ______.',val('fCo')||'(Lienor)','By: ______________________','(Form from F.S. 713.20(4))')}
+$('qdoc').innerHTML=H.join('');txt=T.join('\n');save()}
+function save(){try{const o={rows};F.forEach(f=>o[f]=$(f).value);CB.forEach(f=>o[f]=$(f).checked);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return false;F.forEach(f=>{if(o[f]!=null)$(f).value=o[f]});CB.forEach(f=>{if(o[f]!=null)$(f).checked=!!o[f]});rows=Array.isArray(o.rows)?o.rows:[];return true}catch(e){return false}}
+function fromQuote(){let q=null;try{q=JSON.parse(localStorage.getItem(QKEY)||'null')}catch(e){}
+if(!q){$('qMsg').innerHTML='No saved quote in this browser. Build one on the <a href="/quote.html">quote builder</a> or type the lines in.';return}
+if(rows.some(r=>nq(r.pq)||nq(r.tq))&&!confirm('Replace the lines on this pay request with the lines from your saved quote? Quantities entered here will be lost.'))return;
+[['fCo','fCo'],['fLic','fLic'],['fCt','fCt'],['fTo','fTo'],['fJob','fJob'],['fBid','fBid'],['fOwn','fOwn'],['fRet','fRet']].forEach(([a,b])=>{if(q[b]!=null&&q[b]!=='')$(a).value=q[b]});
+const loc=[q.fLoc,q.fCty?q.fCty+' County':''].filter(Boolean).join(', ');if(loc)$('fLoc').value=loc;
+const qr=(Array.isArray(q.rows)?q.rows:[]).filter(r=>(r.d||'').trim()||num(r.q)!=null||num(r.p)!=null);
+rows=qr.map(r=>({d:r.d||'',u:U.includes(r.u)?r.u:'LF',cq:r.u==='LS'&&num(r.q)==null?'1':(r.q==null?'':String(r.q)),p:r.p==null?'':String(r.p),pq:'',tq:'',co:false}));
+if(!val('fNo'))$('fNo').value='1';$('qMsg').textContent=`Filled ${rows.length} line${rows.length===1?'':'s'} and the job from your saved quote. Enter quantities installed.`;drawRows()}
+$('bFromQ').addEventListener('click',fromQuote);
+document.querySelectorAll('section input, section select').forEach(e=>{if(e.closest('#lb'))return;e.addEventListener('input',run);e.addEventListener('change',run)});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),ts=iso(new Date());
+if(!load()){$('fDate').value=ts;$('fNo').value='1';$('fW').checked=false}
+drawRows();
+$('bNext').addEventListener('click',()=>{if(!rows.length)return;if(!confirm('Start the next pay request? This period\'s quantities move to "previous" and this period is cleared. Print or save this one first.'))return;
+rows.forEach(r=>{const s=nq(r.pq)+nq(r.tq);r.pq=s?String(c(s*1e4)/1e4):'';r.tq=''});const n=parseInt(val('fNo'),10);$('fNo').value=isFinite(n)?n+1:'';$('fPrev').value='';$('fRel').value='';$('fThru').value='';$('fDate').value=ts;$('msg').textContent='Next request started. Check "Previous requests" if earlier requests were billed differently.';drawRows()});
+$('bPrint').addEventListener('click',()=>window.print());
+$('bCopy').addEventListener('click',()=>{if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>$('msg').textContent='Copied.',()=>$('msg').textContent='Copy failed; select the request and copy by hand.');else $('msg').textContent='Copy not supported in this browser.'});
+$('bTxt').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='pay-request'+(val('fNo')?'-'+val('fNo').replace(/[^\w-]/g,''):'')+'.txt';document.body.appendChild(a);a.click();a.remove()});
+$('bClear').addEventListener('click',()=>{if(!confirm('Clear this pay request from this browser?'))return;try{localStorage.removeItem(KEY)}catch(e){}location.href='/payapp.html'});
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
