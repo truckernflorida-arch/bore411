@@ -1,5 +1,20 @@
 # Bore411 changelog
 
+## 2026-12-04
+- Live check first (Dec 4, 2026, about 4:40 PM Manila / 3:40 AM ET, pinned to the GitHub Pages IP): home, bid, bids, site, paid, calc, permits, licenses, benchmarks, quote, subs, crews, county/desoto, `leads.json`, `common.js`, `county.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200 and matched `main`; nothing broken. Lighthouse (accessibility, best practices, SEO; local copy, 19 pages) found no new issues: accessibility 96–100, SEO 100 everywhere; the only flags were the Cloudflare beacon's CORS error on localhost and "no `<main>` landmark" on older pages (left for a later pass).
+- F.S. 55.03 rate for Jan 1, 2027 re-checked on the CFO judgment interest page Dec 4, 2026: still not listed (latest Oct 1, 2026, 7.87%), so `paid.html` is unchanged.
+- New `payapp.html` "Pay request builder" for subs billing a prime, utility or owner month by month. Every price and quantity is the user's; Bore411 fills in none.
+  - Schedule of values: contract qty × unit price, previous and this-period quantities, to date, % complete and balance per line; approved change-order lines; warning when quantity to date passes the contract quantity.
+  - Summary in the usual progress-billing order: completed to date, less retainage (user's %), optional retainage release, less previous requests (figured from the previous column, or typed in), amount due, balance to finish plus retainage held.
+  - "Fill from my saved quote" pulls the job and lines from the quote builder draft in the same browser; "Start next pay request" rolls this period into previous and bumps the request #.
+  - Pay-clock and retainage notes by job owner, same summaries as Get paid (F.S. 218.735, 255.073, 255.078, 715.12; FDOT Spec 9-5.1/9-5.6).
+  - Optional progress-payment lien waiver page in the F.S. 713.20(4) wording, with the 713.20(7) "conditioned on payment of the check" line as a checkbox; notes 713.20(2) (no advance waivers) and 713.20(6) (no one may require a different form), and that public jobs have no lien rights (bond instead). F.S. 713.20 (2026) read on flsenate.gov Dec 4, 2026.
+  - Print / save PDF shows only the request (waiver on its own page); copy as text and .txt download. Draft stays in the browser (localStorage `b411payapp`); nothing is sent to Bore411. Not legal or accounting advice; not an AIA form.
+- Quote builder, Get paid and the home bid-desk list link the new page. Not in the top nav.
+- Tested locally in headless Chrome (390 px and 1280 px, no sideways scroll): quote 2,000 LF bore at $18.50 + 4 pull boxes at $650 + $2,500 mobilization = $42,100.00; previous 800 LF + 1 box + mobilization = $17,950.00, this period 700 LF + 2 boxes = $14,250.00, to date $32,200.00 (76.5%), 5% retainage $1,610.00, previous requests $17,052.50, amount due $13,537.50, balance plus retainage $11,510.00 (all checked by hand); next request (500 LF + 1 box) = $9,405.00 due at 100%; over-quantity warning shows at 5 of 4 boxes; draft survives reload; print PDF is the request plus waiver page only; every field has a label; no page errors (only the Cloudflare beacon fails on localhost).
+- Files: `payapp.html` (new), `quote.html`, `paid.html`, `index.html`, `README.md`, `sitemap.xml` (new URL; home, quote, paid lastmod), `CHANGELOG.md`. No forms, analytics, CNAME or `leads.json` changed.
+- Still open: Formspree's free plan (50 submissions a month) needs a login to replace or upgrade; image recompression needs binary uploads; `paid.html` still needs the Jan 1, 2027 F.S. 55.03 rate once the CFO posts it; older pages could get a `<main>` landmark.
+
 ## 2026-12-03
 - Live check first (Dec 3, 2026, about 4:35 PM Manila / 3:35 AM ET, pinned to the GitHub Pages IP): home, bid, bids, site, paid, calc, permits, licenses, benchmarks, subs, crews, county/desoto, `leads.json`, `common.js`, `county.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200 and matched `main`; nothing broken.
 - New `quote.html` "Bore quote builder" for subs pricing a job for a prime, utility or owner. Every price is the user's; Bore411 fills in none.
