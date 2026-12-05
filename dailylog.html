@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily bore report &amp; delay log: HDD field log with FDOT notice deadlines — Bore411</title><meta name="description" content="Free daily field report for Florida HDD and underground crews: crew hours, footage by bore, mud and water, frac-outs, utilities hit, standby and rain-outs. Builds a running log, footage for billing, FDOT Section 555 and 5-12 delay-notice deadlines. Stays in your browser.">
+<link rel="canonical" href="https://bore411.com/dailylog.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Daily bore report &amp; delay log: HDD field log with FDOT notice deadlines — Bore411"><meta property="og:description" content="Free daily field report for Florida HDD and underground crews: crew hours, footage by bore, mud and water, frac-outs, utilities hit, standby and rain-outs, with FDOT delay-notice deadlines. Stays in your browser."><meta property="og:url" content="https://bore411.com/dailylog.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><style>.tbl{position:relative}.qrow td{padding:6px 4px}.qrow input,.qrow select{padding:8px;font-size:.95rem}.qrow .d{min-width:150px}.qrow .n{max-width:100px}.ref{font-size:.8rem;color:var(--mut)}
+#qdoc{background:#fff;color:#111;border-radius:10px;padding:22px;margin-top:14px}#qdoc h3{margin:0 0 4px;font-size:1.3rem}#qdoc h4{margin:14px 0 4px}#qdoc table{color:#111;font-size:.88rem}#qdoc th{color:#444}#qdoc th,#qdoc td{border-bottom:1px solid #ccc}#qdoc .mut{color:#555}#qdoc p{margin:4px 0}
+.ck label{display:block;margin:6px 0}.ck input[type=checkbox]{width:auto;margin-right:6px}.flag{color:#ffd100;font-weight:700}#qdoc .flag{color:#a33}.late{color:#ff6a6a;font-weight:700}
+@media(max-width:640px){.qrow td{display:block;width:auto!important;border-bottom:0;padding:4px 0}.qrow{display:block;border-bottom:1px solid var(--line);padding:6px 0}#bores thead{display:none}.qrow .n{max-width:none}.qrow td[data-l]:before{content:attr(data-l);display:block;font-size:.8rem;color:var(--mut)}}
+@media print{.apwa,header.top,footer,.wrap>section>:not(#qsec),#qsec>:not(#qdoc){display:none!important}.wrap{max-width:none;padding:0}section{padding:0;border:0}#qdoc{margin:0;padding:0;border-radius:0}#qdoc .tbl{overflow:visible}tr{break-inside:avoid}h4{break-after:avoid}}</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header></div>
+<main class="wrap"><section style="border-top:0"><h1>Daily bore report &amp; delay log</h1>
+<p class="mut">A field log for Florida HDD and underground crews. Fill it in at the end of each day: crew and hours, footage on each bore, mud and water, frac-outs, utilities you ran into, standby and rain-outs. It keeps a running log, adds up footage for your <a href="/payapp.html">pay request</a>, and shows the paperwork clocks that start from what happened on site: FDOT delay notices, slurry cleanup, Bore Path Report, as-builts and your 811 ticket.</p>
+<div class="warn"><b>Your log stays on this device.</b> Nothing you type here is sent to Bore411; it is saved in this browser only (export a CSV or print it to keep a copy, and clear it with the button at the bottom). A daily record made at the time is what backs up a delay notice, a weather day or a change order, but this page is a notebook, not legal advice: your contract, subcontract and permit set the real notice rules.</div>
+
+<section><h2>1. The job</h2>
+<div class="grid two">
+<div class="card"><h3>Your company &amp; job</h3><form onsubmit="return false">
+<label for="jCo">Company name</label><input id="jCo" autocomplete="organization">
+<label for="jLic">Florida license # (shown on the report)</label><input id="jLic" placeholder="e.g. CUC1234567">
+<label for="jJob">Job / project name</label><input id="jJob">
+<label for="jLoc">Location</label><input id="jLoc">
+<label for="jFor">Working for (prime, utility or owner)</label><input id="jFor">
+<label for="jNo">Project #, FDOT financial project # or permit #</label><input id="jNo">
+</form></div>
+<div class="card"><h3>Rules that apply</h3><form onsubmit="return false">
+<label for="jOwn">Job owner</label><select id="jOwn"><option value="">Pick one</option><option value="fdot">FDOT (Standard Specifications apply)</option><option value="local">County, city or utility</option><option value="priv">Private</option><option value="other">Other / not sure</option></select>
+<label for="jNtc">Delay notice days in your contract or subcontract (optional)</label><input id="jNtc" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 7">
+<label for="jDay">Normal work day (hours)</label><input id="jDay" type="number" min="1" max="24" step="0.5" inputmode="decimal" placeholder="e.g. 10">
+<label for="jTk">Sunshine 811 ticket #</label><input id="jTk">
+<label for="jTkD">Date the ticket was called in</label><input id="jTkD" type="date">
+<p class="mut" id="tkOut" aria-live="polite" style="margin:6px 0 0"></p>
+</form></div></div>
+</section>
+
+<section><h2>2. Today's report</h2>
+<p class="mut">One report per day. Saving a date that is already in the log replaces it. Leave out what does not apply.</p>
+<div class="grid two">
+<div class="card"><h3>Day, crew &amp; weather</h3><form onsubmit="return false">
+<label for="dDate">Date</label><input id="dDate" type="date">
+<label for="dCrew">Crew on site (names / roles)</label><input id="dCrew" placeholder="e.g. Operator, locator, labor x2">
+<label for="dN">Crew size</label><input id="dN" type="number" min="0" step="1" inputmode="numeric">
+<label for="dS">Start time</label><input id="dS" type="time">
+<label for="dE">Stop time</label><input id="dE" type="time">
+<label for="dRig">Rig and support equipment on site</label><input id="dRig" placeholder="e.g. 20k-lb rig, vac trailer, mixer">
+<label for="dWx">Weather</label><input id="dWx" placeholder="e.g. AM rain 1.2 in., PM clear, 88°F">
+<div class="ck"><label><input type="checkbox" id="dRain"> Rain, weather or wet ground kept us from working at least half of the normal work day</label></div>
+<label for="dWxH">Hours lost to weather (half your normal work day or more counts as a weather day)</label><input id="dWxH" type="number" min="0" step="0.5" inputmode="decimal">
+</form></div>
+<div class="card"><h3>Mud, water &amp; spoils</h3><form onsubmit="return false">
+<label for="dWat">Water source for drilling fluid</label><input id="dWat" placeholder="e.g. city hydrant meter #, potable">
+<label for="dPh">Mix water pH (if tested)</label><input id="dPh" type="number" min="0" max="14" step="0.1" inputmode="decimal">
+<label for="dBag">Bentonite used (bags)</label><input id="dBag" type="number" min="0" step="1" inputmode="numeric">
+<label for="dAdd">Additives / polymers used (name and amount)</label><input id="dAdd">
+<div class="ck"><label><input type="checkbox" id="dAddOk"> Engineer's written OK on file for the additives (FDOT jobs)</label></div>
+<label for="dHaul">Slurry / spoils hauled (loads or gallons) and where</label><input id="dHaul">
+</form></div>
+</div>
+
+<h3>Bores worked today</h3>
+<p class="mut">Feet are what you did today on that bore. Tick <b>Pullback done</b> on the day the product went in; that date starts the FDOT cleanup, Bore Path Report and as-built clocks.</p>
+<p class="noprint"><button type="button" class="btn s" id="bAddB">Add a bore</button></p>
+<div class="tbl"><table id="bores"><thead><tr><th>Bore / station</th><th>Product (size, type, count)</th><th>Step</th><th>Feet today</th><th>Rods</th><th>Pullback done</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="bb"></tbody></table></div>
+
+<div class="grid two" style="margin-top:12px">
+<div class="card"><h3>What happened</h3><form onsubmit="return false" class="ck">
+<label><input type="checkbox" id="dIR"> Inadvertent return (frac-out) today</label>
+<label for="dIRt" style="display:block">Where, about how much, how it was contained and cleaned up, who was told</label><input id="dIRt">
+<label for="dUt" style="display:block">Utilities or obstructions found (type, size, depth or top elevation, location, marked or not)</label><input id="dUt">
+<label><input type="checkbox" id="dCon"> Signs of contaminated soil or groundwater (odor, sheen, staining)</label>
+<label><input type="checkbox" id="dDam"> Damage to pavement, a utility or other property (heave, settlement, strike)</label>
+<label for="dDamT" style="display:block">Damage details and who was notified</label><input id="dDamT">
+<label for="dVis" style="display:block">Inspector / visitors on site</label><input id="dVis">
+</form></div>
+<div class="card"><h3>Standby &amp; delays</h3><form onsubmit="return false">
+<label for="dSbH">Standby hours today (crew could not work)</label><input id="dSbH" type="number" min="0" step="0.5" inputmode="decimal">
+<label for="dSbC">Cause</label><select id="dSbC"><option value="">None</option><option value="direct">Owner / engineer / prime direction or hold</option><option value="util">Utility conflict or relocation not done</option><option value="mark">Unmarked or mis-marked utility (811)</option><option value="site">Differing site conditions (rock, debris, contamination)</option><option value="plans">Plans or permit problem (waiting on answer, revision, permit)</option><option value="mat">Materials not delivered (by others)</option><option value="access">No access / other trades in the way</option><option value="wx">Weather</option><option value="own">Our own equipment breakdown or supply</option><option value="other">Other</option></select>
+<div class="ck"><label><input type="checkbox" id="dCtl"> It held up the critical (controlling) work on the job</label><label><input type="checkbox" id="dSbEnd"> This delay ended today</label></div>
+<label for="dIdle">Idle equipment and people</label><input id="dIdle" placeholder="e.g. rig, vac, 4 crew idle 6 hrs">
+<label for="dSbT">What happened and who you told (name, how, time)</label><input id="dSbT">
+</form></div></div>
+<div class="card"><form onsubmit="return false"><label for="dNote">Other notes</label><textarea id="dNote" rows="3" style="width:100%"></textarea>
+<label for="dBy">Report by (name and title)</label><input id="dBy"></form></div>
+<p class="noprint"><button type="button" class="btn p" id="bSave">Save this day to the log</button><button type="button" class="btn s" id="bNew">New day (clear form)</button><button type="button" class="btn s" id="bPDay">Print this day</button> <span id="sMsg" class="mut" aria-live="polite"></span></p>
+</section>
+
+<section><h2>3. The log</h2>
+<div class="tbl"><table id="log"><caption>Saved days (newest first)</caption><thead><tr><th>Date</th><th>Crew hrs</th><th>Feet</th><th>Pullbacks</th><th>Standby</th><th>Flags</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="lgb"></tbody></table></div>
+<div class="grid two" style="margin-top:12px">
+<div class="card"><h3>Job totals</h3><div id="tot" class="mut" aria-live="polite"></div></div>
+<div class="card"><h3>Footage for billing</h3><form onsubmit="return false"><label for="pF">From</label><input id="pF" type="date"><label for="pT">Through</label><input id="pT" type="date"></form><div id="per" aria-live="polite"></div></div>
+</div>
+<p class="noprint"><button type="button" class="btn s" id="bPLog">Print the log</button><button type="button" class="btn s" id="bCsv">Download CSV</button><button type="button" class="btn s" id="bCopy">Copy log as text</button></p>
+</section>
+
+<section><h2>4. Paperwork clocks</h2>
+<p class="mut">Worked out from the log and the rules in step 1. Calendar days, not moved off weekends or holidays. Dates are a reminder, not a ruling: read your contract.</p>
+<div class="grid two"><div class="card"><h3>Delays &amp; weather</h3><div id="dly"></div></div>
+<div class="card"><h3>Finished bores (FDOT Section 555)</h3><div id="fin"></div></div></div>
+<div class="card"><h3>Delay notice draft</h3><form onsubmit="return false"><label for="nSel">Delay</label><select id="nSel"></select></form><pre id="nTxt" style="white-space:pre-wrap;font-size:.88rem"></pre><p class="noprint"><button type="button" class="btn s" id="bNCopy">Copy notice text</button></p><p class="mut">A starting point built from your log. Put it on your letterhead, fix the facts, and send it the way your contract says (many require certified mail or the project's document system). Bore411 sends nothing.</p></div>
+</section>
+
+<section id="qsec"><h2>5. Printable report</h2>
+<div id="qdoc"></div>
+<p class="mut">Printing shows only this report, under your company name. "Print this day" shows the day in the form; "Print the log" shows every saved day and the totals.</p>
+<p class="noprint"><button type="button" class="btn s" id="bClr">Clear the whole log from this browser</button></p>
+</section>
+
+<section><h2>Sources</h2><ul>
+<li>FDOT delay notices: <a href="https://www.fdot.gov/specifications/standard-specification-library" target="_blank" rel="noopener">FDOT Standard Specifications for Road and Bridge Construction, FY 2026-27</a>, 5-12.2.2 (written notice of intent within 10 days after a delay to a controlling work item starts; preliminary time extension request within 10 calendar days; time extension request within 30 calendar days after the delay ends; late notice waives the claim), 5-12.3 (what a claim must show: dates, labor, equipment, days), 8-7.3.2 (weather days granted day for day when you could not work at least 50% of the normal work day on controlling items; no request needed; objections within 10 calendar days of the Engineer's notice; no money for weather). Read December 5, 2026.</li>
+<li>FDOT directional bore: same book, Section 555: 555-2.2 item 2 (clean excess slurry and spoils within 48 hours of completing the installation), 555-2.3 (frac-out and heave damage at the contractor's cost), 555-3.4 (bentonite or approved agent with potable water, minimum pH 6.0; no other chemicals without the Engineer's written consent; identify the water source), 555-4.1 (suspected contamination: contact the Engineer at once, do not keep drilling without approval), 555-5.1 (Bore Path Report within 7 days of completing each bore path; see the <a href="/fdot-bore.html">FDOT bore desk</a>), 555-5.2 (as-built plans of all bores, successful and failed, within 30 calendar days of completing the work). Read December 5, 2026.</li>
+<li>811 ticket life: F.S. 556.105, 30 calendar days, as on the <a href="/tools.html">811 calculator</a> (same date math).</li>
+<li>Non-FDOT jobs: there is no single Florida rule for delay notices; the notice days come from your contract or subcontract. A subcontract often asks for notice sooner than the owner's clock so the prime can pass it on (Bore411's reading, not a rule).</li>
+</ul></section></main>
+
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+<script src="/common.js"></script><script src="/dailylog.js"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
