@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bore pit &amp; trench safety: OSHA sloping calculator and Florida Trench Safety Act bid items — Bore411</title><meta name="description" content="Free planning tool for Florida HDD and underground crews: OSHA Subpart P sloping for bore pits and trenches (top opening, spoil setback, dig volume), Florida Trench Safety Act (F.S. 553.63) bid line items, and a daily excavation inspection checklist.">
+<link rel="canonical" href="https://bore411.com/pits.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Bore pit &amp; trench safety: OSHA sloping calculator and Florida Trench Safety Act bid items — Bore411"><meta property="og:description" content="OSHA Subpart P sloping for bore pits and trenches, Florida Trench Safety Act bid line items and a daily excavation inspection checklist. Free, stays in your browser."><meta property="og:url" content="https://bore411.com/pits.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><style>.ck label{display:block;margin:6px 0}.ck input[type=checkbox]{width:auto;margin-right:6px}.flag{color:#ffd100;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}
+#tsOut,#inDoc{background:#fff;color:#111;border-radius:10px;padding:18px;margin-top:12px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+#inDoc{white-space:normal;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}#inDoc h3{margin:0 0 6px}#inDoc p{margin:4px 0}#inDoc ul{list-style:none;padding:0;margin:8px 0}#inDoc li{padding:6px 0;border-bottom:1px solid #ccc}#inDoc li:before{content:"\2610  "}#inDoc .mut{color:#555}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+@media print{.apwa,header.top,footer,main>section>:not(#insp),#insp>:not(#inDoc){display:none!important}.wrap{max-width:none;padding:0}section{padding:0;border:0}#inDoc{margin:0;padding:0}}</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header></div>
+<main class="wrap"><section style="border-top:0"><h1>Bore pit &amp; trench safety</h1>
+<p class="mut">Entry and exit pits, pull-box holes, potholes and open-cut runs are excavations, and Florida law makes the OSHA excavation rules (29 CFR 1926 Subpart P) the state standard (F.S. 553.62). This page works out how far back the walls have to lay at a given depth and soil type, how big the hole gets on top, where the spoil can go and how much dirt you move, then writes the trench safety line items Florida requires in a bid for trenches over 5 feet deep (F.S. 553.63–553.64) and a daily inspection checklist to print.</p>
+<div class="warn"><b>Planning aid, not an engineering design.</b> The numbers come straight from OSHA's sloping tables, but the <b>competent person on site</b> classifies the soil with at least one visual and one manual test and picks the protective system, and anything deeper than 20 feet or outside the tables needs a registered professional engineer. Figures are estimates for planning and pricing. Nothing you type here is saved or sent to Bore411.</div>
+
+<section><h2>1. Pit &amp; trench sloping calculator</h2>
+<div class="grid two">
+<div class="card"><h3>The hole</h3><form onsubmit="return false">
+<label for="pShape">What are you digging?</label><select id="pShape"><option value="pit">Pit or hole (all four sides sloped)</option><option value="trench">Trench run (two long sides sloped)</option></select>
+<label for="pD">Depth (ft)</label><input id="pD" type="number" min="0" step="0.5" inputmode="decimal" value="6">
+<label for="pL" id="pLl">Bottom length (ft)</label><input id="pL" type="number" min="0" step="0.5" inputmode="decimal" value="8">
+<label for="pW">Bottom width (ft)</label><input id="pW" type="number" min="0" step="0.5" inputmode="decimal" value="4">
+</form></div>
+<div class="card"><h3>The ground</h3><form onsubmit="return false">
+<label for="pSoil">Soil type (OSHA Appendix A, set by the competent person)</label><select id="pSoil">
+<option value="C">Type C: sand, loamy sand, gravel, or any soil that is submerged or freely seeping water</option>
+<option value="B">Type B: silt, silt loam, sandy loam, angular gravel, previously disturbed soil, or cohesive soil of 0.5 to 1.5 tsf</option>
+<option value="A">Type A: stiff clay or cemented soil (caliche, hardpan), not fissured, not disturbed, no vibration</option>
+<option value="R">Stable rock (stays intact with vertical sides)</option>
+<option value="U">Not classified yet (OSHA Option 1: treat as 1&frac12;:1)</option></select>
+<div class="ck"><label><input type="checkbox" id="pShort"> Open 24 hours or less (short term; changes Type A only)</label>
+<label><input type="checkbox" id="pDis"> Signs of distress (cracks at the edge, slumping, sloughing, bulging bottom, ravelling)</label>
+<label><input type="checkbox" id="pSur"> Spoil pile, rig, excavator, truck or traffic near the edge (surcharge)</label>
+<label><input type="checkbox" id="pWet"> Water in the hole or seeping from the walls</label></div>
+</form></div>
+</div>
+<div id="pOut" class="res card" aria-live="polite" style="margin-top:14px"></div>
+</section>
+
+<section id="tsa"><h2>2. Trench safety bid items (Florida Trench Safety Act)</h2>
+<p class="mut">On every contract for trench excavation deeper than 5 feet, the bid from the contractor doing the digging must include (F.S. 553.63(1)): a reference to the trench safety standards in effect, written assurance that you will comply, and a <b>separate item for the cost of compliance</b>. That item is priced by the <b>linear foot of trench</b>; any special shoring is a separate item by the <b>square foot of shoring</b>, and each item names the method and its cost (F.S. 553.64). You also have to consider any geotechnical information the owner or anyone else has (553.63(2)(c)). The prices are yours; Bore411 supplies none.</p>
+<div class="grid two">
+<div class="card"><h3>Trench safety item</h3><form onsubmit="return false">
+<label for="tCo">Your company name</label><input id="tCo" autocomplete="organization">
+<label for="tJob">Project / bid name</label><input id="tJob">
+<label for="tLf">Trench deeper than 5 ft (linear feet)</label><input id="tLf" type="number" min="0" step="1" inputmode="decimal">
+<label for="tM">Method of compliance</label><select id="tM"><option>Sloping per OSHA 29 CFR 1926 Subpart P, Appendix B</option><option>Trench box / shield per manufacturer's tabulated data</option><option>Aluminum hydraulic shoring per Subpart P Appendix D or manufacturer's tabulated data</option><option>Timber shoring per Subpart P Appendix C</option><option>Protective system designed by a registered professional engineer</option></select>
+<label for="tP">Your price per linear foot ($)</label><input id="tP" type="number" min="0" step="0.01" inputmode="decimal">
+</form></div>
+<div class="card"><h3>Special shoring item (only if required)</h3><form onsubmit="return false">
+<label for="sSf">Special shoring (square feet of shoring)</label><input id="sSf" type="number" min="0" step="1" inputmode="decimal">
+<label for="sM">Shoring method</label><input id="sM" placeholder="e.g. sheet piling at the canal crossing">
+<label for="sP">Your price per square foot ($)</label><input id="sP" type="number" min="0" step="0.01" inputmode="decimal">
+<p class="mut" style="margin:4px 0 0">Special shoring means shoring the state or a local government requires on that job (F.S. 553.63(2)(b)); leave it blank if there is none.</p>
+</form></div>
+</div>
+<div id="tsOut" aria-live="polite"></div>
+<div class="btns"><button type="button" id="tsCopy">Copy bid items</button><span id="tsMsg" class="mut" aria-live="polite"></span></div>
+<p class="mut">Put the total on your <a href="/quote.html">quote</a> as its own line. Applies to the digging contractor's bid; a bore with no trench over 5 feet does not trigger the Act, but your entry and exit pits still fall under OSHA Subpart P.</p>
+</section>
+
+<section id="insp"><h2>3. Daily excavation inspection checklist</h2>
+<p class="mut">A competent person inspects the excavation, the area around it and the protective system before work starts, as needed during the shift, and <b>after every rainstorm</b> or anything else that makes it more dangerous, whenever someone may go in (1926.651(k)). If they find signs of a cave-in, failing protection, bad air or other hazards, everyone comes out until it is fixed. Fill in the top and print it for the truck.</p>
+<div class="grid two"><div class="card"><h3>Inspection details</h3><form onsubmit="return false">
+<label for="iJob">Job / location</label><input id="iJob">
+<label for="iDate">Date</label><input id="iDate" type="date">
+<label for="iWho">Competent person</label><input id="iWho">
+<label for="iWhy">Inspection</label><select id="iWhy"><option>Before start of work</option><option>After rain / storm</option><option>During shift</option><option>After other hazard-increasing event</option></select>
+<label for="iDep">Excavation depth (ft) and soil type</label><input id="iDep" placeholder="e.g. 6 ft, Type C sand, wet">
+</form></div>
+<div class="card"><h3>Print or copy</h3><p class="mut">The checklist below fills in as you type. It is a starting point; add your company's own items.</p><div class="btns"><button type="button" id="iPrint">Print checklist</button><button type="button" id="iCopy">Copy as text</button></div><span id="iMsg" class="mut" aria-live="polite"></span></div></div>
+<div id="inDoc"></div>
+</section>
+
+<section><h2>4. Soil types at a glance</h2>
+<div class="tbl"><table><caption>OSHA soil classes and maximum allowable slopes (excavations under 20 ft deep)</caption>
+<thead><tr><th scope="col">Class</th><th scope="col">What it is (29 CFR 1926 Subpart P, Appendix A)</th><th scope="col">Max slope H:V (Table B-1)</th></tr></thead><tbody>
+<tr><td>Stable rock</td><td>Natural solid mineral material that can be dug with vertical sides and stays intact while exposed</td><td>Vertical (90°)</td></tr>
+<tr><td>Type A</td><td>Cohesive soil with unconfined compressive strength of 1.5 tsf or more (clay, silty clay, sandy clay, clay loam), or cemented soil like caliche and hardpan. Never Type A if fissured, previously disturbed, subject to vibration from heavy traffic or pile driving, or layered dipping into the hole at 4H:1V or steeper</td><td>&frac34;:1 (53°); &frac12;:1 (63°) if 12 ft or less and open 24 hours or less</td></tr>
+<tr><td>Type B</td><td>Cohesive soil from 0.5 to 1.5 tsf; granular cohesionless soil such as angular gravel, silt, silt loam, sandy loam; previously disturbed soil; Type A soil that is fissured or vibrated; dry rock that is not stable</td><td>1:1 (45°)</td></tr>
+<tr><td>Type C</td><td>Cohesive soil at 0.5 tsf or less; granular soil including gravel, sand and loamy sand; submerged soil or soil freely seeping water; submerged rock that is not stable; layers dipping into the hole at 4H:1V or steeper</td><td>1&frac12;:1 (34°)</td></tr>
+</tbody></table></div>
+<p class="mut">Much of Florida's near-surface ground is sand or loamy sand with a shallow water table, which Appendix A puts in Type C. To see the mapped soil texture and water table at a job before you price it, run the <a href="/site.html">Job site check</a> (USDA soil card, screening-level, not a geotechnical report). A map is not a soil classification: the competent person still tests the actual walls.</p>
+</section>
+
+<section><h2>Rules and formulas used</h2><ul class="mut">
+<li><b>Protective system needed</b> for every excavation except one made entirely in stable rock, or less than 5 ft deep where a competent person examines the ground and finds no sign of a possible cave-in (1926.652(a)(1)). Deeper than 20 ft: sloping or benching is designed by a registered professional engineer (Appendix B, Table B-1 note 3).</li>
+<li><b>Sloping</b>: Option 1 is 1&frac12;H:1V (34°) with no soil classification (1926.652(b)(1)); Option 2 uses the soil type and Table B-1 (1926.652(b)(2)). With signs of distress the slope is cut back at least another &frac12;H:1V (Appendix B (c)(3)(ii)); with surcharge loads the competent person decides how much flatter to go (Appendix B (c)(3)(iii)). Benching and vertically sided lower portions (Figure B-1) are not calculated here; Figure B-1 shows no benched configuration for Type C soil.</li>
+<li><b>Shields (trench boxes)</b>: used to the manufacturer's tabulated data, kept at the job (1926.652(c)(2)); digging up to 2 ft below the bottom of a shield only if it is rated for the full depth and no soil is lost from behind or below it (1926.652(g)(2)); nobody in the shield while it is installed, removed or moved vertically (1926.652(g)(1)(iv)).</li>
+<li><b>Egress</b>: a stairway, ladder, ramp or other safe way out in trenches 4 ft or deeper, no more than 25 ft of lateral travel away (1926.651(c)(2)). The ladder count is Bore411's arithmetic (one per 50 ft of trench, at least one), an estimate; placement is what counts.</li>
+<li><b>Spoil and equipment</b> at least 2 ft back from the edge, or held by retaining devices (1926.651(j)(2)). <b>Air</b> tested before entry in excavations deeper than 4 ft where low oxygen (under 19.5%) or a hazardous atmosphere could be expected, such as near landfills or stored hazardous substances (1926.651(g)(1)). <b>Water</b>: no work in accumulating water without adequate precautions (1926.651(h)).</li>
+<li><b>Size math</b> (Bore411, plain geometry, estimates): horizontal lay-back per side = slope (H) &times; depth. Pit top = (L + 2&middot;s&middot;D) &times; (W + 2&middot;s&middot;D); pit volume (prismoid) = D &times; (L&middot;W + s&middot;D&middot;(L + W) + 4/3&middot;s&sup2;&middot;D&sup2;). Trench volume = run length &times; D &times; (W + s&middot;D), with the ends left vertical. Bank cubic yards = cubic feet &divide; 27, before swell.</li>
+<li><b>Florida Trench Safety Act</b>: F.S. 553.60–553.64 (OSHA Subpart P adopted as the state standard by 553.62; bid requirements in 553.63 and 553.64).</li>
+<li>Sources, read Dec 6, 2026: <a href="https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-P" target="_blank" rel="noopener">29 CFR 1926 Subpart P on eCFR</a> (up to date as of Dec 3, 2026); <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926SubpartPAppB" target="_blank" rel="noopener">OSHA Appendix B, Table B-1</a>; <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926SubpartPAppA" target="_blank" rel="noopener">OSHA Appendix A</a>; <a href="https://www.flsenate.gov/Laws/Statutes/2026/553.62" target="_blank" rel="noopener">F.S. 553.62</a>, <a href="https://www.flsenate.gov/Laws/Statutes/2026/553.63" target="_blank" rel="noopener">553.63</a>, <a href="https://www.flsenate.gov/Laws/Statutes/2026/553.64" target="_blank" rel="noopener">553.64</a> (2026 Florida Statutes).</li>
+<li>Not legal or engineering advice. Your contract, the owner's specs and OSHA's full text govern.</li>
+</ul><p class="mut">More tools: <a href="/calc.html">bore calculators</a>, <a href="/marks.html">marks &amp; cover</a>, <a href="/tools.html">811 dig-date calculator</a>, <a href="/dailylog.html">daily bore report</a>.</p></section>
+</section></main>
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f1=x=>(Math.round(x*10)/10).toLocaleString('en-US',{maximumFractionDigits:1});
+const ftin=x=>{const t=Math.round(x*12),f=Math.floor(t/12),i=t%12;return f+' ft'+(i?' '+i+' in':'')};
+const rat=s=>{const m={0:'vertical',0.5:'½:1',0.75:'¾:1',1:'1:1',1.25:'1¼:1',1.5:'1½:1',1.75:'1¾:1',2:'2:1'};return m[s]||s+':1'};
+const ang=s=>s===0?'90°':Math.round(Math.atan(1/s)*180/Math.PI)+'°';
+const NAMES={A:'Type A',B:'Type B',C:'Type C',R:'stable rock',U:'not classified (Option 1)'};
+function calc(){
+ const shape=$('pShape').value,D=num('pD'),L=num('pL'),W=num('pW'),soil=$('pSoil').value,sh=$('pShort').checked,dis=$('pDis').checked,sur=$('pSur').checked,wet=$('pWet').checked;
+ $('pLl').textContent=shape==='trench'?'Trench run length (ft)':'Bottom length (ft)';
+ const o=[];
+ if(!(D>0)){$('pOut').innerHTML='<p class="mut">Enter a depth.</p>';return}
+ let s,basis,eff=soil;
+ if(wet&&(soil==='A'||soil==='B')){eff='C';o.push('<p class="flag">Soil that is submerged or freely seeping water is Type C (Appendix A), so this uses Type C. Water in the hole also needs its own precautions (1926.651(h)).</p>')}
+ if(wet&&soil==='R'){eff='C';o.push('<p class="flag">Submerged rock that is not stable is Type C; this uses Type C unless the competent person finds the rock stable.</p>')}
+ if(dis&&soil==='R'){eff='B';o.push('<p class="flag">Rock showing distress is not stable rock; dry unstable rock is Type B (Appendix A), so this uses Type B.</p>')}
+ if(eff==='R'){s=0;basis='Stable rock: vertical sides allowed (Table B-1).'}
+ else if(eff==='A'){if(sh&&D<=12){s=0.5;basis='Type A, short term (open 24 hours or less, 12 ft or less): ½:1 (Table B-1 note 2).'}else{s=0.75;basis='Type A: ¾:1 (Table B-1).'}}
+ else if(eff==='B'){s=1;basis='Type B: 1:1 (Table B-1).'}
+ else if(eff==='C'){s=1.5;basis='Type C: 1½:1 (Table B-1).'}
+ else{s=1.5;basis='No soil classification: OSHA Option 1, 1½:1 (34°) (1926.652(b)(1)).'}
+ if(dis&&s>0){s+=0.5;basis+=' Signs of distress: cut back at least another ½:1 (Appendix B (c)(3)(ii)).'}
+ if(D>20){o.push('<p class="big">Engineer design required</p><p>At '+f1(D)+' ft, sloping or benching must be designed by a registered professional engineer (Table B-1 note 3). Bore411 does not calculate slopes past 20 ft.</p>')}
+ else{
+  if(D<5&&eff!=='R')o.push('<p><b>Under 5 ft:</b> no protective system is required <i>only if</i> a competent person examines the ground and finds no sign of a possible cave-in (1926.652(a)(1)(ii)). If there is any sign, slope it as below or use a shield or shoring.</p>');
+  else if(eff==='R')o.push('<p><b>Stable rock:</b> no cave-in protection required if the excavation is entirely in stable rock (1926.652(a)(1)(i)).</p>');
+  else o.push('<p><b>'+f1(D)+' ft deep:</b> a protective system is required (sloping or benching, a shield/trench box, or shoring) (1926.652(a)).</p>');
+  const b=s*D;
+  o.push('<p>Maximum slope used: <span class="big">'+rat(s)+'</span> ('+ang(s)+' from horizontal). '+esc(basis)+'</p>');
+  if(s>0)o.push('<p>Each sloped wall lays back <b>'+ftin(b)+'</b> from the bottom edge to the top edge.</p>');
+  let topL,topW,V,Vv;
+  if(shape==='pit'){topL=L+2*b;topW=W+2*b;V=D*(L*W+s*D*(L+W)+4/3*s*s*D*D);Vv=L*W*D;
+   o.push('<p>Top opening: about <b>'+ftin(topL)+' &times; '+ftin(topW)+'</b> (bottom '+ftin(L)+' &times; '+ftin(W)+').</p>')}
+  else{topW=W+2*b;V=L*D*(W+s*D);Vv=L*W*D;
+   o.push('<p>Top width: about <b>'+ftin(topW)+'</b> (bottom '+ftin(W)+'), over '+f1(L)+' ft of run.</p>')}
+  o.push('<p>Spoil and equipment start at least 2 ft back from the top edge (1926.651(j)(2)), so keep the pile <b>'+ftin(b+2)+'</b> or more from the bottom edge of the wall'+(shape==='pit'?'':'s')+'.</p>');
+  if(L>0&&(W>0||s>0))o.push('<p>Dirt moved (estimate, bank measure, before swell): <b>'+f1(V/27)+' cu yd</b> sloped'+(s>0&&W>0?' vs. <b>'+f1(Vv/27)+' cu yd</b> with vertical walls in a shield or shoring':'')+'.</p>');
+  if(W>15)o.push('<p class="mut">Wider than 15 ft at the bottom: OSHA does not call it a trench (trench = narrow excavation, bottom width 15 ft or less), but the excavation rules still apply.</p>');
+ }
+ const li=[];
+ if(D>=4){
+  if(shape==='trench'&&L>0)li.push('Ladder, stairs or ramp within 25 ft of lateral travel (1926.651(c)(2)): about <b>'+Math.max(1,Math.ceil(L/50))+'</b> for '+f1(L)+' ft of trench (estimate: one per 50 ft).');
+  else li.push('Ladder, stairs or ramp within 25 ft of lateral travel for trenches 4 ft or deeper (1926.651(c)(2))'+(W>0&&W<=15&&D>W?'; at '+ftin(W)+' wide and '+ftin(D)+' deep this pit fits OSHA\'s trench definition (narrow, bottom width 15 ft or less, generally deeper than wide).':'.'));
+ }
+ if(D>4)li.push('Test the air before entry if low oxygen or a hazardous atmosphere could be expected, e.g. near a landfill, fuel tanks or a contamination site (1926.651(g)(1)). The <a href="/site.html">Job site check</a> lists FDEP cleanup sites near the job.');
+ if(sur)li.push('Surcharge from spoil, equipment or traffic: the competent person decides how much flatter than the maximum the slope must be (Appendix B (c)(3)(iii)). A slope from this page is the steepest allowed, not the right one for a loaded edge.');
+ if(wet&&!li.some(x=>x.includes('651(h)')))li.push('Water: no work in accumulating water unless adequate precautions are taken (shield or support, pumping watched by the competent person, or harness and lifeline) (1926.651(h)).');
+ if(D>5&&shape==='trench')li.push('Trench deeper than 5 ft on a contract: the Florida Trench Safety Act bid items apply (section 2 below).');
+ li.push('Daily inspection by a competent person before work and after every rain (1926.651(k)); walkways where people or equipment cross, with guardrails if 6 ft or more above the bottom (1926.651(l)).');
+ o.push('<h3 style="margin-top:12px">Also at this depth</h3><ul>'+li.map(x=>'<li>'+x+'</li>').join('')+'</ul>');
+ $('pOut').innerHTML=o.join('');
+ if(shape==='trench'&&D>5&&L>0&&!$('tLf').dataset.touched){$('tLf').value=Math.round(L);ts()}
+}
+const money=c=>'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const cents=id=>Math.round(num(id)*100);
+function ts(){
+ const co=$('tCo').value.trim(),job=$('tJob').value.trim(),lf=num('tLf'),p=cents('tP'),sf=num('sSf'),sp=cents('sP'),sm=$('sM').value.trim();
+ const a=Math.round(lf*p),b=Math.round(sf*sp);
+ const t=[];
+ t.push('TRENCH SAFETY (Florida Trench Safety Act, F.S. 553.63-553.64)'+(job?' - '+job:''));
+ t.push('');
+ t.push('Trench safety standards in effect: OSHA Excavations, 29 CFR 1926.650-1926.652 (Subpart P), adopted as the Florida state standard by F.S. 553.62.');
+ t.push('');
+ t.push('Item TS-1  Trench safety compliance');
+ t.push('  Method: '+$('tM').value);
+ t.push('  '+(lf?lf.toLocaleString('en-US'):'___')+' LF x '+(p?money(p):'$___')+' / LF = '+(lf&&p?money(a):'$___'));
+ if(sf||sp||sm){t.push('');t.push('Item TS-2  Special shoring');t.push('  Method: '+(sm||'___'));t.push('  '+(sf?sf.toLocaleString('en-US'):'___')+' SF x '+(sp?money(sp):'$___')+' / SF = '+(sf&&sp?money(b):'$___'))}
+ t.push('');
+ t.push('Total trench safety: '+((lf&&p)||(sf&&sp)?money(a+b):'$___'));
+ t.push('');
+ t.push('Written assurance: '+(co||'[Company]')+', the contractor performing the trench excavation, will comply with the applicable trench safety standards for the duration of the work, will adhere to any special shoring requirements of the state or other political subdivisions that apply, and will consider any available geotechnical information in designing the trench safety system.');
+ $('tsOut').textContent=t.join('\n');
+}
+const ITEMS=[
+ ['Utilities located and marked; 811 ticket current; exact location found by safe means when digging near them','1926.651(b)'],
+ ['Protective system in place and right for the depth and soil (slope, shield/trench box, or shoring); no damage or movement','1926.652'],
+ ['Soil classified (visual + manual test); no cracks, slumping, sloughing, bulging bottom or ravelling','App. A, App. B'],
+ ['Shield: tabulated data on site; dug no more than 2 ft below it; no one inside while it is moved','1926.652(c)(2), (g)'],
+ ['Spoil, pipe and equipment at least 2 ft back from the edge; loose rock or soil scaled or held back','1926.651(j)'],
+ ['Ladder, stairs or ramp within 25 ft of every worker in trenches 4 ft or deeper','1926.651(c)(2)'],
+ ['Water controlled; pumps watched; surface runoff kept out','1926.651(h)'],
+ ['Air tested before entry where low oxygen or fumes could be present (deeper than 4 ft)','1926.651(g)'],
+ ['Nearby buildings, walls, sidewalks and pavement supported or not undermined','1926.651(i)'],
+ ['Warning system (barricades, signals, stop logs) where equipment works near the edge without a clear view','1926.651(f)'],
+ ['High-visibility vests for anyone exposed to traffic; no one under loads or beside trucks being loaded','1926.651(d), (e)'],
+ ['Walkways where people or equipment cross; guardrails if 6 ft or more above the bottom','1926.651(l)'],
+ ['After rain: walls, water level and protective system re-checked before anyone goes back in','1926.651(k)']];
+function insp(){
+ const v=id=>esc($(id).value.trim()||'________');
+ $('inDoc').innerHTML='<h3>Daily excavation inspection</h3><p><b>Job:</b> '+v('iJob')+' &nbsp; <b>Date:</b> '+v('iDate')+'</p><p><b>Competent person:</b> '+v('iWho')+' &nbsp; <b>Inspection:</b> '+esc($('iWhy').value)+'</p><p><b>Depth / soil:</b> '+v('iDep')+'</p><ul>'+ITEMS.map(i=>'<li>'+esc(i[0])+' <span class="mut">('+i[1]+')</span></li>').join('')+'</ul><p><b>Problems found / action taken:</b> ______________________________________________</p><p><b>Crew cleared to enter:</b> Yes / No &nbsp; <b>Time:</b> ________ &nbsp; <b>Signed:</b> ____________________</p><p class="mut">OSHA 29 CFR 1926 Subpart P (Florida standard under F.S. 553.62). Checklist from Bore411.com; not a substitute for the full standard.</p>';
+}
+function inspText(){const v=id=>$(id).value.trim()||'________';return ['DAILY EXCAVATION INSPECTION','Job: '+v('iJob')+'   Date: '+v('iDate'),'Competent person: '+v('iWho')+'   Inspection: '+$('iWhy').value,'Depth / soil: '+v('iDep'),''].concat(ITEMS.map(i=>'[ ] '+i[0]+' ('+i[1]+')')).concat(['','Problems found / action taken:','Crew cleared to enter: Yes / No   Time:      Signed:']).join('\n')}
+function copy(txt,msg){const done=()=>{$(msg).textContent=' Copied.';setTimeout(()=>$(msg).textContent='',2500)};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,()=>{$(msg).textContent=' Copy failed; select the text instead.'});else{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}}
+['pShape','pD','pL','pW','pSoil','pShort','pDis','pSur','pWet'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+['tCo','tJob','tLf','tM','tP','sSf','sM','sP'].forEach(id=>{$(id).addEventListener('input',ts);$(id).addEventListener('change',ts)});
+$('tLf').addEventListener('input',()=>{$('tLf').dataset.touched='1'});
+['iJob','iDate','iWho','iWhy','iDep'].forEach(id=>{$(id).addEventListener('input',insp);$(id).addEventListener('change',insp)});
+$('tsCopy').addEventListener('click',()=>copy($('tsOut').textContent,'tsMsg'));
+$('iCopy').addEventListener('click',()=>copy(inspText(),'iMsg'));
+$('iPrint').addEventListener('click',()=>window.print());
+calc();ts();insp();
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
