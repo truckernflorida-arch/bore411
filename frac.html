@@ -1,0 +1,214 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frac-out plan &amp; response: HDD inadvertent return contingency plan builder for Florida — Bore411</title><meta name="description" content="Free tool for Florida HDD crews: frac-out (inadvertent return) risk checklist, containment volume estimate, a printable inadvertent return contingency plan, and a frac-out incident log with the Florida 29 NTU turbidity check. FDOT Section 555 and 2026 Nationwide Permit rules cited. Stays in your browser.">
+<link rel="canonical" href="https://bore411.com/frac.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Frac-out plan &amp; response: HDD inadvertent return contingency plan builder for Florida — Bore411"><meta property="og:description" content="Frac-out risk checklist, containment volume estimate, printable inadvertent return contingency plan and incident log with the Florida 29 NTU turbidity check. Free, stays in your browser."><meta property="og:url" content="https://bore411.com/frac.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><style>.ck label{display:block;margin:6px 0}.ck input[type=checkbox]{width:auto;margin-right:6px}.flag{color:#ffd100;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}
+#planDoc{background:#fff;color:#111;border-radius:10px;padding:18px;margin-top:12px;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-wrap:anywhere}#planDoc h3{margin:0 0 6px}#planDoc h4{margin:14px 0 4px;font-size:1rem}#planDoc p{margin:4px 0}#planDoc ul,#planDoc ol{margin:6px 0;padding-left:22px}#planDoc li{margin:3px 0}#planDoc .mut{color:#555}#planDoc table{border-collapse:collapse;width:100%}#planDoc td,#planDoc th{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+@media print{.apwa,header.top,footer,main>section>:not(#plan),#plan>:not(#planDoc){display:none!important}.wrap{max-width:none;padding:0}section{padding:0;border:0}#planDoc{margin:0;padding:0}}</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header></div>
+<main class="wrap"><section style="border-top:0"><h1>Frac-out plan &amp; response</h1>
+<p class="mut">A frac-out (inadvertent return) is drilling fluid coming up somewhere it should not: in a yard, a ditch, a wetland, a canal or through the pavement. On FDOT right of way the damage is yours to fix at no cost to the Department (FDOT Standard Specifications FY 2026-27, 555-2.3), and under water the Corps of Engineers' 2026 utility-line Nationwide Permits let district engineers require a remediation plan for inadvertent returns. This page helps you size up the risk on a shot, estimate how much mud you have to be ready to catch, write a one-page contingency plan to keep in the rig, and log any frac-out with the Florida turbidity check.</p>
+<div class="warn"><b>Planning aid, not an engineering design or legal advice.</b> Your contract, your FDOT, county, water management district, FDEP or Corps permit conditions and the Engineer's instructions come first; where they say more, do what they say. The risk checklist is Bore411's reading of common causes, not a model, and every volume here is an estimate. Nothing you type is sent anywhere: the plan and log stay in this browser.</div>
+</section>
+
+<section id="risk"><h2>1. Frac-out risk checklist</h2>
+<p class="mut">Tick what applies to this shot. The <a href="/site.html">job site check</a> runs USDA soil, FGS geology and sinkhole, FEMA flood and wetlands, and FDEP contamination lookups for any Florida point and fills in most of these.</p>
+<div class="grid two">
+<div class="card"><h3>Where the bore goes</h3><div class="ck">
+<label><input type="checkbox" id="rWater"> Crosses under a canal, ditch, creek, river, lake or bay</label>
+<label><input type="checkbox" id="rWet"> Crosses under or runs next to a wetland</label>
+<label><input type="checkbox" id="rRoad"> Crosses under pavement, a railroad or a structure</label>
+<label><input type="checkbox" id="rShallow"> Shallow cover anywhere along the path (under the water bottom, ditch or road)</label>
+<label><input type="checkbox" id="rLong"> Long shot or large reamer for your rig (more fluid, more time down hole)</label>
+<label><input type="checkbox" id="rOld"> Old bores, wells, piles, test holes or utility trenches near the path (easy paths to the surface)</label>
+</div></div>
+<div class="card"><h3>What it goes through</h3><div class="ck">
+<label><input type="checkbox" id="rSand"> Loose sand, shell or gravel</label>
+<label><input type="checkbox" id="rMuck"> Muck, peat or other organic soil</label>
+<label><input type="checkbox" id="rRock"> Limestone, voids, lost-circulation zones or sinkholes nearby</label>
+<label><input type="checkbox" id="rWt"> High water table or artesian water</label>
+<label><input type="checkbox" id="rContam"> Contamination site nearby (fluid may need testing before disposal, 555-4.1)</label>
+<label><input type="checkbox" id="rNoVac"> No vacuum truck on site for the whole operation</label>
+</div></div>
+</div>
+<div id="rOut" class="res card" aria-live="polite" style="margin-top:14px"></div>
+</section>
+
+<section id="vol"><h2>2. Containment volume estimate</h2>
+<p class="mut">Worst case: every gallon you pump comes up at the frac-out until the pump is stopped and the spot is boxed in. Use your own pump rate and your own honest response time.</p>
+<div class="grid two">
+<div class="card"><h3>Your numbers</h3><form onsubmit="return false">
+<label for="vGpm">Mud pump rate (gallons per minute)</label><input id="vGpm" type="number" min="0" step="1" inputmode="decimal" value="50">
+<label for="vMin">Minutes from spotting it to pump stopped and contained</label><input id="vMin" type="number" min="0" step="1" inputmode="decimal" value="10">
+<label for="vVac">Vacuum truck or trailer tank (gallons, from your unit's plate)</label><input id="vVac" type="number" min="0" step="10" inputmode="decimal" value="">
+<label for="vPit">Spare room in entry/exit pits and tanks (gallons)</label><input id="vPit" type="number" min="0" step="10" inputmode="decimal" value="">
+</form></div>
+<div id="vOut" class="res card" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="plan"><h2>3. Inadvertent return contingency plan</h2>
+<p class="mut">Fill in what you know; blanks print as lines to fill by hand. Saved in this browser only (Save button). Print it or copy it into your submittal.</p>
+<div class="grid two">
+<div class="card"><h3>Job &amp; permits</h3><form onsubmit="return false">
+<label for="pJob">Job / project</label><input id="pJob">
+<label for="pLoc">Location, station or crossing</label><input id="pLoc">
+<label for="pCo">Contractor</label><input id="pCo">
+<label for="pProd">Product and bore length</label><input id="pProd" placeholder="e.g. 2 x 2 in HDPE, 420 ft">
+<label for="pWater">Nearest water body or wetland and distance</label><input id="pWater">
+<label for="pPermits">Permits that cover this crossing (numbers)</label><input id="pPermits" placeholder="FDOT, county ROW, ERP, Corps NWP">
+<label for="pFluid">Drilling fluid and water source</label><input id="pFluid" placeholder="bentonite + potable water (city hydrant)">
+<label for="pAdd">Additives approved in writing by the Engineer (or none)</label><input id="pAdd">
+</form></div>
+<div class="card"><h3>People &amp; watch</h3><form onsubmit="return false">
+<label for="pSup">Person in charge on site (555-3.1)</label><input id="pSup">
+<label for="pMon">Who walks and watches the bore path</label><input id="pMon">
+<label for="pFreq">How often the path is checked</label><select id="pFreq"><option>Continuously while pumping</option><option>Every rod</option><option>Every 15 minutes</option><option>Every 30 minutes</option><option>As set by the permit</option></select>
+<label for="pNotify">Who must be told, in order (names and how to reach them, from your contract and permits)</label><textarea id="pNotify" rows="5" placeholder="1. Engineer / inspector&#10;2. Owner or permit holder&#10;3. Utility owner&#10;4. Agency named in the permit"></textarea>
+<label for="pDisp">Where recovered mud and cuttings go</label><input id="pDisp">
+</form></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Containment kit on site</h3><div class="ck" id="kit"></div>
+<label for="pKitX">Other kit</label><input id="pKitX"></div>
+<div class="btns"><button type="button" id="pSave">Save</button><button type="button" id="pPrint">Print plan</button><button type="button" id="pCopy">Copy as text</button><button type="button" id="pClear">Clear</button><span id="pMsg" class="mut" role="status"></span></div>
+<div id="planDoc"></div>
+</section>
+
+<section id="log"><h2>4. Frac-out incident log &amp; turbidity check</h2>
+<p class="mut">Write it down while it is happening. If it reached water and you have a turbidity meter, read upstream (natural background) and at the spot or downstream. Florida's surface water criterion for turbidity in every water class is <b>no more than 29 NTU above natural background</b> (Rule 62-302.530(70), F.A.C., table as amended Nov 25, 2025), outside any mixing zone your permit allows.</p>
+<div class="grid two">
+<div class="card"><h3>What happened</h3><form onsubmit="return false">
+<label for="lWhen">Date and time spotted</label><input id="lWhen" type="datetime-local">
+<label for="lWhere">Where (station, distance from entry, landmark)</label><input id="lWhere">
+<label for="lPhase">Phase</label><select id="lPhase"><option>Pilot bore</option><option>Reaming</option><option>Pullback</option><option>Swab / clean-out</option></select>
+<label for="lSurf">Came up in</label><select id="lSurf"><option>Upland (yard, shoulder, field)</option><option>Pavement or sidewalk</option><option>Ditch or swale (dry)</option><option>Ditch, canal or creek with water</option><option>Lake, river or bay</option><option>Wetland</option></select>
+<label for="lGal">Estimated gallons released</label><input id="lGal" type="number" min="0" step="1" inputmode="decimal">
+<label for="lStop">Minutes until pump stopped</label><input id="lStop" type="number" min="0" step="1" inputmode="decimal">
+</form></div>
+<div class="card"><h3>Readings &amp; actions</h3><form onsubmit="return false">
+<label for="lBg">Turbidity upstream / background (NTU)</label><input id="lBg" type="number" min="0" step="0.1" inputmode="decimal">
+<label for="lDn">Turbidity at the spot or downstream (NTU)</label><input id="lDn" type="number" min="0" step="0.1" inputmode="decimal">
+<label for="lAct">Containment and cleanup done</label><textarea id="lAct" rows="3"></textarea>
+<label for="lWho">Who was told and when</label><textarea id="lWho" rows="2"></textarea>
+<label for="lRe">Restart approved by / changes made</label><input id="lRe">
+</form>
+<div id="lTurb" class="res" aria-live="polite"></div></div>
+</div>
+<div class="btns"><button type="button" id="lAdd">Add to log</button><button type="button" id="lCsv">Download CSV</button><button type="button" id="lCopy">Copy log as text</button><span id="lMsg" class="mut" role="status"></span></div>
+<div class="tbl" style="margin-top:10px"><table class="lg"><caption class="mut" style="text-align:left">Frac-out log (this browser only)</caption><thead><tr><th>When</th><th>Where / phase</th><th>Came up in</th><th>Gal (est.)</th><th>Turbidity</th><th></th></tr></thead><tbody id="lBody"></tbody></table></div>
+</section>
+
+<section id="rules"><h2>The rules behind it</h2>
+<div class="grid two">
+<div class="card"><h3>FDOT Section 555 (directional bore)</h3><ul class="mut">
+<li>Confine free-flowing slurry or drilling fluid at the surface during pullback or drilling; remove residual slurry and restore the site (555-1.2).</li>
+<li>Sump pits are required to contain drilling fluids if vacuum devices are not run throughout the drilling operation, unless the Engineer approves (555-2.2 item 1). Clean excess slurry and spoils within 48 hours of finishing the installation (555-2.2 item 2).</li>
+<li>Restoration of damage from heaving, settlement, pavement separation or escaping drilling fluid (frac-out) is at no cost to the Department; detailed remediation plans when the Engineer requires, approved before work proceeds (555-2.3, 555-2.3.1).</li>
+<li>A knowledgeable representative on site for the entire installation and available for emergencies (555-3.1).</li>
+<li>Bentonite or another approved agent with potable water, pH 6.0 minimum; no other chemicals or polymer surfactants without the Engineer's written consent (555-3.4).</li>
+<li>Monitor pumping rate, pressures, viscosity and density during pilot, reaming and pullback; relief holes only where the Engineer approves; contain excess fluid at entry and exit; size pits for the expected returns; test fluid in suspected contaminated ground and stop if contamination shows up (555-4.1).</li>
+</ul><p class="mut">Use the <a href="/fdot-bore.html">FDOT directional bore desk</a> for 555 deadlines and the Bore Path Report.</p></div>
+<div class="card"><h3>Water crossings (federal and state)</h3><ul class="mut">
+<li><b>2026 Nationwide Permits 12, 57 and 58</b> (oil and gas; electric and telecom; water, sewer and other utility lines), effective March 15, 2026 to March 15, 2031 (Federal Register, Jan 8, 2026): each authorizes the temporary structures, fills and work needed to remediate inadvertent returns of drilling fluid to waters of the United States from HDD, says remediation must be done as soon as practicable to restore the waterbody, and lets district engineers add a special condition requiring a remediation plan.</li>
+<li><b>Turbidity</b>: no more than 29 NTU above natural background in any Florida surface water class (Rule 62-302.530(70), F.A.C.).</li>
+<li><b>Pollution</b>: it is prohibited to cause pollution that harms human health or welfare, animal, plant or aquatic life or property, or to violate a permit condition (F.S. 403.161(1)(a)-(b)).</li>
+<li>Your Environmental Resource Permit (Ch. 62-330, F.A.C.) or Corps permit may add its own notice, monitoring or plan conditions. Read them before mobilizing and copy them into the plan.</li>
+<li>Emergency contacts for pollution reports: <a href="https://floridadep.gov/oer" rel="noopener">FDEP Office of Emergency Response</a> and the <a href="https://www.floridadisaster.org/swo/" rel="noopener">State Watch Office</a>. Bore411 lists no phone numbers; get them from those pages or your permit.</li>
+</ul></div>
+</div>
+</section>
+
+<section><h2>Sources</h2><ul class="mut">
+<li>FDOT Standard Specifications for Road and Bridge Construction, FY 2026-27, Section 555 Directional Bore (555-1.2, 555-2.2, 555-2.3, 555-2.3.1, 555-3.1, 555-3.4, 555-4.1), <a href="https://www.fdot.gov/programmanagement/specs.shtm" rel="noopener">FDOT specifications page</a>, read Dec 10, 2026.</li>
+<li>U.S. Army Corps of Engineers, Reissuance and Modification of Nationwide Permits, <a href="https://www.federalregister.gov/documents/2026/01/08/2026-00121/reissuance-and-modification-of-nationwide-permits" rel="noopener">Federal Register, Jan 8, 2026 (doc. 2026-00121)</a>, NWPs 12, 57 and 58, read Dec 10, 2026.</li>
+<li>Rule 62-302.530, F.A.C., Table: Surface Water Quality Criteria, item (70) Turbidity (history: amended 11-25-25), <a href="https://www.flrules.org/gateway/ruleNo.asp?id=62-302.530" rel="noopener">flrules.org</a>, read Dec 10, 2026.</li>
+<li>Section 403.161, Florida Statutes (2026), <a href="https://www.flsenate.gov/Laws/Statutes/2026/403.161" rel="noopener">flsenate.gov</a>, read Dec 10, 2026.</li>
+<li>Volume conversions: 42 U.S. gallons per barrel; 1 cubic yard = 201.97 U.S. gallons (27 ft&sup3; &times; 7.4805 gal/ft&sup3;).</li>
+</ul></section>
+</main>
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+<script>
+(function(){
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n=(x,d=0)=>Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:null};
+const GAL_BBL=42,GAL_YD=201.97;
+// 1. risk
+const RISK=[['rWater','Water crossing','Spotter on the water side while pumping; turbidity curtain or boom staged before the pilot starts; know the Corps/ERP permit conditions.'],
+['rWet','Wetland','Mats or low-impact access staged; no heavy equipment into the wetland without the permit allowing it.'],
+['rRoad','Pavement, rail or structure','Watch for heave and cracks; FDOT 555-2.3 makes pavement damage yours to fix. Railroads set their own rules.'],
+['rShallow','Shallow cover','Shallow cover gives fluid a short path up: walk that stretch every rod and keep pressures down.'],
+['rLong','Long shot / big reamer','More fluid and more hours down hole: plan more containment and a second vac load.'],
+['rOld','Old bores, wells or trenches','Old holes and backfilled trenches are easy paths to the surface: mark them and watch them.'],
+['rSand','Loose sand or shell','Watch returns closely; loss of returns is often the first sign.'],
+['rMuck','Muck or organics','Soft ground can blow out or heave: keep pullback rate and pressures steady (555-4.1).'],
+['rRock','Limestone, voids, sinkholes','Lost circulation can show up far from the bore: widen the watch area and check nearby water.'],
+['rWt','High water table','Returns can come up in water you cannot see: watch ditches and ponds near the path.'],
+['rContam','Contamination nearby','Test the fluid before disposal; stop and tell the Engineer if contamination shows up (555-4.1).'],
+['rNoVac','No vac on site the whole time','FDOT requires sump pits to contain fluid if vacuum devices are not run throughout, unless the Engineer approves (555-2.2).']];
+function risk(){const on=RISK.filter(r=>$(r[0]).checked);let h='<p><b>'+on.length+' of '+RISK.length+' factors ticked</b> <span class="mut">(Bore411\'s checklist, not a risk score)</span></p>';
+if(!on.length)h+='<p class="mut">Nothing ticked. Still walk the path and keep a containment kit at the rig.</p>';
+else h+='<ul>'+on.map(r=>'<li><b>'+esc(r[1])+':</b> '+esc(r[2])+'</li>').join('')+'</ul>';
+if($('rWater').checked||$('rWet').checked)h+='<p class="flag">Water or wetland crossing: check your Corps Nationwide Permit or ERP for a required inadvertent return or remediation plan before you mobilize.</p>';
+$('rOut').innerHTML=h}
+// 2. volume
+function vol(gpm,min,vac,pit){const g=(gpm||0)*(min||0);const r={gal:g,bbl:g/GAL_BBL,yd:g/GAL_YD};if(vac>0)r.loads=Math.ceil(Math.max(0,g-(pit||0))/vac);return r}
+function volUI(){const gpm=num('vGpm'),min=num('vMin'),vac=num('vVac'),pit=num('vPit');let h;
+if(gpm===null||min===null){h='<p class="mut">Enter a pump rate and a response time.</p>'}else{const r=vol(gpm,min,vac,pit);
+h='<p class="big">'+n(r.gal)+' gal</p><p>could come up before the pump is stopped and the spot is contained (estimate: '+n(gpm)+' gpm &times; '+n(min)+' min).</p><p class="mut">= '+n(r.bbl,1)+' barrels = '+n(r.yd,1)+' cubic yards.</p>';
+if(pit>0)h+='<p>Pit and tank room: '+n(pit)+' gal. '+(pit>=r.gal?'Enough on paper for this estimate.':'Short by '+n(r.gal-pit)+' gal.')+'</p>';
+if(vac>0)h+='<p>Vac loads for the rest: <b>'+r.loads+'</b> at '+n(vac)+' gal a load.</p>';
+h+='<p class="mut">Cutting the response time cuts the volume: a spotter with a radio to the operator is the cheapest containment there is.</p>'}
+$('vOut').innerHTML=h}
+// 3. plan
+const KIT=['Vacuum truck or vac trailer on site','Sandbags','Silt fence and stakes','Straw or hay bales','Turbidity curtain or boom (water crossings)','Trash pump and hose','Plastic sheeting','Portable tank or frac tank','Shovels, squeegees and brooms','Radio or phone between spotter and operator','Turbidity meter (NTU)','Camera for photos'];
+$('kit').innerHTML=KIT.map((k,i)=>'<label><input type="checkbox" id="k'+i+'"> '+esc(k)+'</label>').join('');
+const PF=['pJob','pLoc','pCo','pProd','pWater','pPermits','pFluid','pAdd','pSup','pMon','pFreq','pNotify','pDisp','pKitX'];
+const STEPS=['Stop the mud pump and stop advancing; tell the operator by radio.','Contain it: sandbags, silt fence or bales around the spot; in water, set the curtain or boom.','Recover fluid with the vac truck or pump into tanks or pits; do not wash it into a ditch, drain or water body.','Tell the people on the notification list, in order, and write down who, when and what was said.','Look at the cause with the person in charge: pressures, returns, pullback rate, mix, path depth.','If it reached water: read turbidity upstream and downstream, take photos, follow the permit.','Restart only when the cause is fixed and the Engineer or permit holder agrees; keep a spotter on the spot.','Clean up and restore the site (FDOT: excess slurry and spoils within 48 hours of finishing the installation, 555-2.2).','Fill in the frac-out log and keep it with the daily report.'];
+function pv(id){return $(id).value.trim()}
+function planData(){const d={};PF.forEach(id=>d[id]=pv(id));d.kit=KIT.filter((k,i)=>$('k'+i).checked);return d}
+function line(v){return v?esc(v):'<span class="mut">______________________</span>'}
+function plan(){const d=planData();const kit=d.kit.concat(d.pKitX?[d.pKitX]:[]);
+$('planDoc').innerHTML='<h3>Inadvertent return (frac-out) contingency plan</h3><table><tr><th>Job</th><td>'+line(d.pJob)+'</td></tr><tr><th>Location</th><td>'+line(d.pLoc)+'</td></tr><tr><th>Contractor</th><td>'+line(d.pCo)+'</td></tr><tr><th>Product / length</th><td>'+line(d.pProd)+'</td></tr><tr><th>Nearest water / wetland</th><td>'+line(d.pWater)+'</td></tr><tr><th>Permits</th><td>'+line(d.pPermits)+'</td></tr><tr><th>Drilling fluid / water source</th><td>'+line(d.pFluid)+'</td></tr><tr><th>Approved additives</th><td>'+line(d.pAdd)+'</td></tr></table>'+
+'<h4>Watch</h4><p><b>Person in charge:</b> '+line(d.pSup)+'</p><p><b>Path spotter:</b> '+line(d.pMon)+' &nbsp; <b>Check:</b> '+esc(d.pFreq)+'</p><p>Monitor pump rate, pressures, viscosity and density during the pilot, reaming and pullback (FDOT 555-4.1). Loss of returns or a pressure drop: stop and walk the path.</p>'+
+'<h4>Containment kit on site</h4>'+(kit.length?'<ul>'+kit.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>':'<p class="mut">______________________</p>')+
+'<h4>If a frac-out happens</h4><ol>'+STEPS.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+
+'<h4>Notify, in order</h4>'+(d.pNotify?'<p style="white-space:pre-wrap">'+esc(d.pNotify)+'</p>':'<p class="mut">1. ____________ 2. ____________ 3. ____________</p>')+
+'<h4>Recovered mud and cuttings go to</h4><p>'+line(d.pDisp)+'</p><p class="mut">Template from bore411.com/frac.html. Permit and contract conditions govern. Prepared '+new Date().toLocaleDateString('en-US')+'.</p>'}
+function planText(){const d=planData();const kit=d.kit.concat(d.pKitX?[d.pKitX]:[]);const b=v=>v||'________';
+return ['INADVERTENT RETURN (FRAC-OUT) CONTINGENCY PLAN','Job: '+b(d.pJob),'Location: '+b(d.pLoc),'Contractor: '+b(d.pCo),'Product / length: '+b(d.pProd),'Nearest water / wetland: '+b(d.pWater),'Permits: '+b(d.pPermits),'Drilling fluid / water source: '+b(d.pFluid),'Approved additives: '+b(d.pAdd),'','WATCH','Person in charge: '+b(d.pSup),'Path spotter: '+b(d.pMon)+'   Check: '+d.pFreq,'Monitor pump rate, pressures, viscosity and density during pilot, reaming and pullback (FDOT 555-4.1).','','CONTAINMENT KIT ON SITE'].concat(kit.length?kit.map(k=>'- '+k):['________']).concat(['','IF A FRAC-OUT HAPPENS']).concat(STEPS.map((s,i)=>(i+1)+'. '+s)).concat(['','NOTIFY, IN ORDER',b(d.pNotify),'','Recovered mud and cuttings go to: '+b(d.pDisp),'','Template from bore411.com/frac.html. Permit and contract conditions govern.']).join('\n')}
+function msg(id,t){$(id).textContent=' '+t;setTimeout(()=>$(id).textContent='',2500)}
+function copy(txt,id){const ok=()=>msg(id,'Copied.');if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,()=>msg(id,'Copy failed; select the text instead.'));else{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){msg(id,'Copy failed.')}ta.remove()}}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function loadPlan(){const d=ls('b411.frac.plan');if(!d)return;PF.forEach(id=>{if(d[id]!=null)$(id).value=d[id]});KIT.forEach((k,i)=>$('k'+i).checked=(d.kit||[]).includes(k))}
+// 4. log
+function turb(bg,dn){if(bg==null||dn==null)return null;const inc=dn-bg;return {inc:inc,over:inc>29}}
+function turbUI(){const t=turb(num('lBg'),num('lDn'));$('lTurb').innerHTML=t?'<p>Increase over background: <b>'+n(t.inc,1)+' NTU</b>. '+(t.over?'<span class="flag">More than 29 NTU above background: over the Florida criterion (62-302.530(70)) outside any permitted mixing zone. Contain, follow your permit and make the notices.</span>':'Within 29 NTU of background at this reading. Keep reading until it is back to background.')+'</p>':'<p class="mut">Enter both readings for the turbidity check.</p>'}
+let LOG=ls('b411.frac.log')||[];
+function draw(){$('lBody').innerHTML=LOG.length?LOG.map((e,i)=>{const t=turb(e.bg,e.dn);return '<tr><td>'+esc((e.when||'').replace('T',' '))+'</td><td>'+esc(e.where)+'<br><span class="mut">'+esc(e.phase)+'</span></td><td>'+esc(e.surf)+'</td><td>'+(e.gal!=null?n(e.gal):'')+'</td><td>'+(t?n(e.bg,1)+' / '+n(e.dn,1)+' (+'+n(t.inc,1)+')'+(t.over?' <span class="flag">over 29</span>':''):'')+'</td><td><button type="button" data-del="'+i+'" aria-label="Delete entry">Delete</button></td></tr>'}).join(''):'<tr><td colspan="6" class="mut">No entries yet.</td></tr>'}
+function add(){const e={when:pv('lWhen'),where:pv('lWhere'),phase:$('lPhase').value,surf:$('lSurf').value,gal:num('lGal'),stop:num('lStop'),bg:num('lBg'),dn:num('lDn'),act:pv('lAct'),who:pv('lWho'),re:pv('lRe')};
+if(!e.when&&!e.where){msg('lMsg','Enter at least a time or a location.');return}LOG.push(e);ls('b411.frac.log',LOG);draw();msg('lMsg','Added.')}
+const COLS=['when','where','phase','surf','gal','stop','bg','dn','act','who','re'];
+function csv(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';return [['When','Where','Phase','Came up in','Gallons (est.)','Minutes to stop','Background NTU','Downstream NTU','Containment/cleanup','Who was told','Restart'].map(q).join(',')].concat(LOG.map(e=>COLS.map(c=>q(e[c])).join(','))).join('\r\n')}
+function logText(){return LOG.length?LOG.map(e=>{const t=turb(e.bg,e.dn);return ['FRAC-OUT '+(e.when||'').replace('T',' '),'Where: '+e.where+' ('+e.phase+'), came up in: '+e.surf,'Gallons (est.): '+(e.gal==null?'':e.gal)+'   Minutes to stop: '+(e.stop==null?'':e.stop),t?'Turbidity: background '+e.bg+' NTU, downstream '+e.dn+' NTU, +'+t.inc.toFixed(1)+(t.over?' (over 29 NTU criterion)':''):'Turbidity: not read','Containment/cleanup: '+e.act,'Who was told: '+e.who,'Restart: '+e.re].join('\n')}).join('\n\n'):'No entries.'}
+window.B411frac={vol:vol,turb:turb,planText:planText,csv:csv};
+RISK.forEach(r=>$(r[0]).addEventListener('change',risk));
+['vGpm','vMin','vVac','vPit'].forEach(id=>$(id).addEventListener('input',volUI));
+PF.forEach(id=>{$(id).addEventListener('input',plan);$(id).addEventListener('change',plan)});
+$('kit').addEventListener('change',plan);
+['lBg','lDn'].forEach(id=>$(id).addEventListener('input',turbUI));
+$('pSave').addEventListener('click',()=>{ls('b411.frac.plan',planData());msg('pMsg','Saved in this browser.')});
+$('pPrint').addEventListener('click',()=>window.print());
+$('pCopy').addEventListener('click',()=>copy(planText(),'pMsg'));
+$('pClear').addEventListener('click',()=>{PF.forEach(id=>{if(id!=='pFreq')$(id).value=''});KIT.forEach((k,i)=>$('k'+i).checked=false);try{localStorage.removeItem('b411.frac.plan')}catch(e){}plan();msg('pMsg','Cleared.')});
+$('lAdd').addEventListener('click',add);
+$('lBody').addEventListener('click',ev=>{const b=ev.target.closest('button[data-del]');if(!b)return;if(!confirm('Delete this entry?'))return;LOG.splice(+b.dataset.del,1);ls('b411.frac.log',LOG);draw()});
+$('lCsv').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='frac-out-log.csv';document.body.appendChild(a);a.click();a.remove()});
+$('lCopy').addEventListener('click',()=>copy(logText(),'lMsg'));
+loadPlan();risk();volUI();plan();turbUI();draw();
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
