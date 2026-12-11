@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work zone traffic control (MOT) for bore crews: FDOT setup picker and spacing calculator — Bore411</title><meta name="description" content="Free tool for Florida HDD and underground crews: pick the FDOT Standard Plans traffic control setup for where your rig, pits and trucks sit (beyond the shoulder, on the shoulder, in the lane, at an intersection), figure sign spacing, taper length, buffer and cone spacing, check bore-pit drop-offs, and print a setup sheet. From FDOT Standard Plans FY 2026-27 Index 102-600.">
+<link rel="canonical" href="https://bore411.com/mot.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Work zone traffic control (MOT) for bore crews — Bore411"><meta property="og:description" content="Pick the FDOT traffic control setup for your bore, figure sign spacing, taper, buffer and cone spacing, check pit drop-offs, and print a setup sheet."><meta property="og:url" content="https://bore411.com/mot.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><style>
+.flag{color:#ffd100;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}
+.big2{font-size:1.25rem;font-weight:900;color:var(--or);margin:4px 0}
+#sheet{background:#fff;color:#111;border-radius:10px;padding:18px;margin-top:12px;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-wrap:anywhere}#sheet h3{margin:0 0 6px}#sheet h4{margin:14px 0 4px;font-size:1rem}#sheet p{margin:4px 0}#sheet ul{margin:6px 0;padding-left:22px}#sheet li{margin:3px 0}#sheet .mut{color:#555}#sheet table{border-collapse:collapse;width:100%}#sheet td,#sheet th{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+label{display:block;font-size:.9rem;color:var(--mut);margin:8px 0 4px}
+.tbl{position:relative}
+@media print{.apwa,header.top,footer,main>section:not(#print),#print>:not(#sheet){display:none!important}.wrap{max-width:none;padding:0}section{padding:0;border:0}#sheet{margin:0;padding:0}}</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header></div>
+<main class="wrap"><section style="border-top:0"><h1>Work zone traffic control (MOT) for bore crews</h1>
+<p class="mut">A bore crew sets up on the roadside: the rig and mud unit on the shoulder or just off it, pits at the entry and exit, vac trucks and water trucks pulling in and out. Where that equipment sits decides which traffic control setup the road owner expects. On state roads that comes from the FDOT Standard Plans, 102 series. This page picks the typical setup for your spot, works out the sign spacing, taper, buffer and cone spacing from the work zone speed, checks open pits as drop-offs, and prints a one-page setup sheet for the crew.</p>
+<div class="warn"><b>Planning aid, not a traffic control plan.</b> The values are from FDOT Standard Plans FY 2026-27, Index 102-600 and the 102-series typical applications, written for the State Highway System. On county and city roads the local agency may use its own rules based on the MUTCD minimums (102-600 General Note 1). Your permit, the approved plans and the Engineer come first: device locations and numbers may be changed by the Worksite Traffic Supervisor with the Engineer's approval (General Note 2). Many counties and FDOT permits ask for MOT by someone with FDOT temporary traffic control (TTC) training. Nothing you type is sent anywhere.</div>
+</section>
+
+<section id="pick"><h2>1. Which setup fits your spot?</h2>
+<div class="grid two">
+<div class="card"><h3>Your road and work</h3>
+<label for="road">Road</label><select id="road"><option value="two">Two-lane, two-way</option><option value="multi">Multilane (divided or undivided)</option><option value="la">Limited access (Interstate, freeway)</option></select>
+<label for="own">Who owns the road</label><select id="own"><option value="state">FDOT state road</option><option value="local">County or city road</option><option value="unk">Not sure</option></select>
+<label for="where">Where the rig, pits, trucks or work sit</label><select id="where"><option value="beyond">Beyond the shoulder (15 ft or more from the travel lane, or behind a barrier or curb)</option><option value="shoulder">On the shoulder</option><option value="lane">In the travel lane</option><option value="int">At or near an intersection</option><option value="moving">Moving operation (creeping along the road)</option></select>
+<label for="dist">Distance from the edge of the travel lane to the nearest equipment, pit or worker (ft)</label><input id="dist" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 1.5">
+<label for="spd">Work zone speed (mph, posted or as set in the plans)</label><select id="spd"></select>
+<label for="cross">Work vehicles crossing from the road to the work area in any one hour (not counting setup and takedown)</label><input id="cross" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 2">
+<label for="dur">How long the setup stays in place</label><select id="dur"><option value="60">60 minutes or less</option><option value="day" selected>More than 60 minutes, up to 24 hours</option><option value="days">More than 24 hours, up to 3 days</option><option value="long">More than 3 days</option></select>
+<label for="when">Time of day</label><select id="when"><option value="day">Daytime</option><option value="night">Night</option></select>
+<div class="ck" style="margin-top:8px"><label style="color:var(--txt)"><input type="checkbox" id="walk" style="width:auto;margin-right:6px"> The work blocks or crosses a sidewalk or crosswalk</label></div>
+</div>
+<div id="pOut" class="res card" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="space"><h2>2. Sign spacing, taper, buffer &amp; cone spacing</h2>
+<p class="mut">From Index 102-600 sheet 1: Table 1 (channelizing device spacing), Table 2 (taper length L), Table 3 (work zone sign spacing X) and Table 4 (buffer length B). The speed comes from step 1.</p>
+<div class="grid two">
+<div class="card"><h3>Your layout</h3>
+<label for="road2">Road type for sign spacing</label><select id="road2"><option value="art40">Arterial or collector, work zone speed 40 mph or less</option><option value="art45">Arterial or collector, work zone speed 45 mph or more</option><option value="la">Limited access</option></select>
+<label for="dev">Channelizing devices</label><select id="dev"><option value="cone">Cones or temporary tubular markers</option><option value="bar">Type I or II barricades, vertical panels or drums</option></select>
+<label for="W">Width of offset W for a taper (ft): lane or shoulder width you are closing off</label><input id="W" type="number" min="0" step="0.5" inputmode="decimal" value="12">
+<label for="TL">Length of the work area along the road, the tangent (ft, optional)</label><input id="TL" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. 300">
+<label for="cg">Clear zone measured from</label><select id="cg"><option value="lane">Edge of the travel lane (no curb)</option><option value="curb">Face of curb (curb and gutter)</option></select>
+</div>
+<div id="sOut" class="res card" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="drop"><h2>3. Bore pit drop-off check</h2>
+<p class="mut">Index 102-600 sheet 8: a drop-off is a drop in elevation, parallel to the travel lanes, of more than 3 inches with a slope steeper than 1:4. An open bore pit or a trench beside the road can be one. Table 8 gives the protection for drop-offs inside the clear zone of a signed work zone.</p>
+<div class="grid two">
+<div class="card"><h3>Your pit</h3>
+<label for="dD">Depth of the drop at the pit or trench edge (inches)</label><input id="dD" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 48">
+<label for="dE">Distance to the drop-off (ft): from the edge of the travel lane, or from the face of curb if curb and gutter</label><input id="dE" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 6">
+<label for="dSame">Filled back and restored</label><select id="dSame"><option value="yes">Within the same work period</option><option value="no">Left open past the work period (overnight or longer)</option></select>
+<p class="mut">Uses the work zone speed and curb choice from steps 1 and 2 for the clear zone.</p>
+</div>
+<div id="dOut" class="res card" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="print"><h2>4. Setup sheet</h2>
+<p class="mut">Everything above on one page for the crew or the permit file. Print it or copy it as text.</p>
+<div class="btns"><button type="button" id="bPrint">Print setup sheet</button><button type="button" id="bCopy">Copy as text</button><span id="bMsg" class="mut" role="status"></span></div>
+<div id="sheet"></div>
+</section>
+
+<section id="rules"><h2>Rules worth knowing</h2>
+<div class="grid two">
+<div class="card"><h3>Before you close a lane (FDOT jobs)</h3><ul>
+<li>Lane closures, mobile operations and traffic pacing need approval. Routine requests go to the Engineer 14 calendar days ahead, through FDOT's Lane Closure Notification System (Spec 102-3.3).</li>
+<li>Activate the closure in that system within 5 minutes of placing the first channelizing device, and deactivate it within 5 minutes of removing the last one (102-3.3).</li>
+<li>The Worksite Traffic Supervisor directs traffic control on site, is there for all setup and takedown, and does a drive-through right after setup (102-3.2).</li>
+<li>On Interstates and state highways posted 55 mph or more, a lane closure may not be longer than 3 miles, taper, buffer and work area included (102-600 sheet 3).</li>
+</ul></div>
+<div class="card"><h3>People, signs and devices</h3><ul>
+<li>All workers in the right of way wear ANSI/ISEA 107 Class 2 high-visibility apparel. Flaggers wear Class 2 by day and Class 3 at night (102-600 sheet 3).</li>
+<li>The UTILITY WORK AHEAD sign (W21-7) may be used instead of ROAD WORK AHEAD for utility work on or next to a highway (102-600 sheet 4).</li>
+<li>Diamond warning signs are at least 48 x 48 inches, and orange signs are fluorescent orange (102-600 sheet 6).</li>
+<li>Do not mix cones, barricades, panels and drums within a taper or along a tangent. Omit tapers and channelizing devices for paved shoulders less than 4 ft wide (102-600 sheet 7).</li>
+<li>"Speeding Fines Doubled When Workers Present" and "End Road Work" signs may be left out when the work is in place 24 hours or less (102-602 note 6, 102-603 note 6).</li>
+<li>If a sidewalk or pedestrian way is closed for 60 minutes or more, provide a pedestrian detour or temporary pedestrian way that meets ADA rules (Spec 102-3.4).</li>
+<li>Keep continuous access to residences and businesses (Spec 102-5.6). Flaggers out of sight of each other need 2-way radios, a pilot vehicle or signals (102-5.4).</li>
+</ul></div>
+</div>
+<p class="src">Sources, read Dec 11, 2026: <a href="https://www.fdot.gov/design/standardplans/current/27" target="_blank" rel="noopener">FDOT Standard Plans FY 2026-27</a>, Indexes 102-600 (sheets 1-8), 102-601, 102-602, 102-603, 102-604, 102-607, 102-613, 102-615 and 102-660; FDOT Standard Specifications FY 2026-27, Section 102. Related: <a href="/permits.html">ROW permit cheat sheets</a>, <a href="/fdot-bore.html">FDOT bore spec desk</a>, <a href="/pits.html">bore pit &amp; trench safety</a>, <a href="/haul.html">moving the rig</a>.</p>
+</section></main>
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+<script>
+(function(){
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SPEEDS=[25,30,35,40,45,50,55,60,65,70];
+$('spd').innerHTML=SPEEDS.map(s=>'<option'+(s===45?' selected':'')+'>'+s+'</option>').join('');
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:null};
+const f1=x=>Number(x).toLocaleString('en-US',{maximumFractionDigits:1});
+const IDX={
+'102-601':'Two-Lane and Multilane Roadway, Work Beyond the Shoulder',
+'102-602':'Two-Lane and Multilane, Work on Shoulder',
+'102-603':'Two-Lane, Two-Way, Work Within the Travel Way',
+'102-604':'Two-Lane, Two-Way, Intersection Work',
+'102-607':'Mobile Operations',
+'102-613':'Multilane Roadway, Lane Closures',
+'102-615':'Multilane Roadway, Intersection Work',
+'102-625':'Temporary Road Closure',
+'102-660':'Sidewalk Closure'};
+const url=k=>'https://www.fdot.gov/design/standardplans/current/27';
+function idx(k){return '<a href="'+url(k)+'" target="_blank" rel="noopener">Index '+k+'</a> ('+IDX[k]+')'}
+function idxT(k){return 'Index '+k+' ('+IDX[k]+')'}
+
+// Tables from FDOT Standard Plans FY 2026-27, Index 102-600
+function devSpacing(S,dev){const low=S<=45;if(dev==='cone')return{taper:25,tangent:50};return low?{taper:25,tangent:50}:{taper:50,tangent:100}}
+function taper(S,W){return S<=40?W*S*S/60:W*S}
+function signX(S,rt){if(rt==='la')return 1500;return S<=40?200:500}
+function buffer(S){return {25:155,30:200,35:250,40:305,45:360,50:425,55:495,60:570,65:645,70:730}[S]}
+function clearZone(S,curb){if(curb)return 4;if(S>=60)return 30;if(S>=55)return 24;if(S>=45)return 18;if(S>=35)return 14;return 12}
+
+let LAST={};
+function pick(){
+ const road=$('road').value,own=$('own').value,where=$('where').value,S=+$('spd').value,d=num('dist'),cross=num('cross'),dur=$('dur').value,night=$('when').value==='night',walk=$('walk').checked;
+ let k=null,notes=[],warn=[];
+ if(where==='beyond'){k='102-601';notes.push('The offset zone for work beyond the shoulder is behind an existing barrier, more than 2 ft behind the curb, or 15 ft or more from the traveled way (102-601).');
+  if(cross!==null&&cross>=2)warn.push('If two or more work vehicles cross the offset zone in any one hour (not counting setup and takedown), use Index 102-602 instead (102-601 note 2).');}
+ else if(where==='shoulder'){k='102-602';
+  if((where==='shoulder')&&d!==null&&d<2&&S>45)warn.push('Work less than 2 ft from the traveled way with a work zone speed over 45 mph: use a lane closure ('+(road==='two'?'Index 102-603 with flaggers':'Index 102-613')+') (102-602 note 5).');
+  else if(d!==null&&d<2)notes.push('Shoulder work less than 2 ft from the traveled way at 45 mph or less: 102-602 has a layout for this (shoulder closed with a taper).');
+  if(d!==null&&d>=2&&d<=15&&dur==='60')notes.push('Work between 2 and 15 ft from the edge of the traveled way: the Engineer may omit signs and channelizing devices for work of 60 minutes or less (102-602 note 3).');
+  if(cross!==null&&cross>=4)warn.push('If four or more work vehicles enter the through lanes in one hour (not counting setup and takedown), use a flagger or a lane closure for work vehicle entry and exit (102-602 note 4).');
+  if(road==='la')notes.push('On limited access roads, omit the "Right Shoulder Closed" signs (W21-5a) (102-613 note 3).');}
+ else if(where==='lane'){
+  if(road==='two'){k='102-603';notes.push('Two-lane, two-way road with work in the traveled way: flaggers control alternating traffic (102-603). Automated Flagger Assistance Devices may be used where allowed (102-603 note 7).');}
+  else{k='102-613';notes.push('Lane closure on a multilane road (102-613). An arrow board in arrow or chevron mode is only for lane closures on multilane roads (102-600 sheet 7).');}
+  if(road==='la')notes.push('Lane closures, mobile operations and pacing on FDOT roads need approval, requested 14 calendar days ahead (Spec 102-3.3).');
+  if(road!=='two'&&S>=55&&dur==='long')notes.push('Multilane divided road posted 55 mph or more, lane closure lasting 5 days or more (in a row or not) with workers present and not behind a barrier: use the Motorist Awareness System (102-613 note 1).');}
+ else if(where==='int'){if(road==='two'){k='102-604';notes.push('If the work crosses a crosswalk, close it per Index 102-660 (102-604 note 5).');}else{k='102-615';}}
+ else if(where==='moving'){k='102-607';notes.push('Every vehicle in a mobile convoy needs working two-way communication (102-607 note 7).');}
+ if(road==='la'&&where!=='lane'&&where!=='moving')notes.push('Limited access roads: check the plans for shoulder width and any time limits on shoulder or lane work.');
+ if((dur==='60'||dur==='day')&&(where==='shoulder'||(where==='lane'&&road==='two')))notes.push('In place 24 hours or less: the "Speeding Fines Doubled When Workers Present" and "End Road Work" signs may be omitted '+(where==='shoulder'?'(102-602 note 6)':'(102-603 note 6)')+'.');
+ if(dur!=='long'&&(where==='shoulder'))notes.push('Temporary pavement markings may be omitted when the work is in place 3 days or less (102-602 note 7).');
+ if(dur==='long'||dur==='days')notes.push('Work over one day: signs are post mounted, with listed exceptions (102-600 sheet 5, note 1).');
+ if(walk)notes.push('Sidewalk or crosswalk blocked: use '+idx('102-660')+'. A sidewalk closed 60 minutes or more needs a pedestrian detour or temporary pedestrian way (Spec 102-3.4).');
+ if(night)notes.push('Night work: flaggers wear ANSI/ISEA Class 3 apparel; flagger stations are lit; STOP/SLOW paddles are retroreflective; turn arrow board intensity down at night (102-600 sheets 3, 4 and 7). The Worksite Traffic Supervisor is on site during night operations (Spec 102-3.2).');
+ if(own==='local')notes.push('County or city road: the local agency may use its own requirements based on the MUTCD minimums (102-600 General Note 1). Check your ROW permit conditions.');
+ if(own==='unk')notes.push('Not sure who owns the road? The <a href="/site.html">job site check</a> shows the nearest FDOT-inventoried roads and the road owner at a point.');
+ let h='<h3>Setup</h3>';
+ if(k)h+='<p class="big2">'+idx(k)+'</p>';
+ if(warn.length)h+='<ul>'+warn.map(w=>'<li class="flag">'+w+'</li>').join('')+'</ul>';
+ if(notes.length)h+='<ul>'+notes.map(w=>'<li>'+w+'</li>').join('')+'</ul>';
+ h+='<p class="src">Bore411\'s reading of the index titles and notes; the drawings themselves show the sign and device layout. Confirm with your permit and the Engineer.</p>';
+ $('pOut').innerHTML=h;
+ LAST.pick={k,warn:warn.map(strip),notes:notes.map(strip),road,own,where,S,dur,night,walk};
+}
+function strip(s){return s.replace(/<[^>]+>/g,'')}
+function syncRoad2(){const r=$('road').value,S=+$('spd').value;$('road2').value=r==='la'?'la':(S<=40?'art40':'art45')}
+function space(){
+ const S=+$('spd').value,rt=$('road2').value,dev=$('dev').value,W=num('W'),TL=num('TL'),curb=$('cg').value==='curb';
+ const ds=devSpacing(S,dev),X=signX(S,rt),B=buffer(S),cz=clearZone(S,curb);
+ let h='<h3>At '+S+' mph work zone speed</h3><div class="tbl"><table class="lg"><tbody>';
+ h+='<tr><th scope="row">Work zone sign spacing X</th><td><b>'+f1(X)+' ft</b> (Table 3)</td></tr>';
+ h+='<tr><th scope="row">Buffer length B</th><td><b>'+B+' ft</b> (Table 4)</td></tr>';
+ let L=null;
+ if(W!==null&&W>0){L=taper(S,W);h+='<tr><th scope="row">Taper length L</th><td><b>'+f1(L)+' ft</b> (Table 2: '+(S<=40?'L = WS²/60':'L = WS')+', W = '+f1(W)+' ft)</td></tr>';}
+ h+='<tr><th scope="row">Device spacing, taper</th><td><b>'+ds.taper+' ft</b> max (Table 1)</td></tr>';
+ h+='<tr><th scope="row">Device spacing, tangent</th><td><b>'+ds.tangent+' ft</b> max (Table 1)</td></tr>';
+ if(L!==null)h+='<tr><th scope="row">Devices along the taper</th><td>about <b>'+(Math.ceil(L/ds.taper)+1)+'</b> at '+ds.taper+' ft max spacing (estimate: L ÷ spacing, plus one)</td></tr>';
+ if(TL!==null&&TL>0)h+='<tr><th scope="row">Devices along the '+f1(TL)+' ft work area</th><td>about <b>'+(Math.ceil(TL/ds.tangent)+1)+'</b> at '+ds.tangent+' ft max spacing (estimate)</td></tr>';
+ h+='<tr><th scope="row">Clear zone</th><td><b>'+cz+' ft</b> '+(curb?'behind the face of curb':'from the edge of the travel lane')+', travel lanes (Table 5)</td></tr>';
+ h+='</tbody></table></div>';
+ if(rt==='la'&&S<=55)h+='<p class="mut">Limited access road with work zone speed 55 mph or less: the 1,500 ft sign spacing may be reduced per the MUTCD with the Engineer\'s approval (Table 3 note).</p>';
+ if((rt==='art40'&&S>40)||(rt==='art45'&&S<=40))h+='<p class="flag">The road type for sign spacing does not match the '+S+' mph work zone speed in step 1.</p>';
+ h+='<p class="mut">If the buffer length cannot fit because of the road layout, use the greatest length possible, but not less than 155 ft (Table 4 note). Device counts are Bore411 estimates; the index drawings set the layout.</p>';
+ $('sOut').innerHTML=h;
+ LAST.space={S,rt,dev,W,TL,X,B,L,ds,cz,curb};
+}
+function drop(){
+ const S=+$('spd').value,curb=$('cg').value==='curb',cz=clearZone(S,curb),D=num('dD'),E=num('dE'),same=$('dSame').value==='yes';
+ let h='<h3>Result</h3>',res='';
+ if(D===null||E===null){h+='<p class="mut">Enter the depth and the distance from the travel lane.</p>';$('dOut').innerHTML=h;LAST.drop=null;return}
+ const czTxt=cz+' ft'+(curb?' behind the face of curb':' from the edge of the travel lane');
+ if(D<=3){res='Not a drop-off under this definition: a drop-off is more than 3 inches deep with a slope steeper than 1:4 (sheet 8, note 2). Keep the edge safe and follow the plans.';}
+ else if(E>cz){res='The drop-off is '+f1(E)+' ft '+(curb?'from the face of curb':'from the travel lane')+', outside the work zone clear zone ('+czTxt+', Table 5). Table 8 covers drop-offs within the clear zone. Keep equipment and spoil out of the clear zone when you are not working.';}
+ else if(E<=12&&(same===false)){res='Condition 1: 0 to 12 ft from the travel lane and more than 3 inches deep, left past the work period: <b>temporary barrier</b> (Table 8).';}
+ else if(E<=12&&same){res='Condition 1, but created and restored within the same work period: no temporary barrier is required; <b>channelizing devices</b> are required (sheet 8, note 5).';}
+ else if(D<=5){res='Condition 2: more than 12 ft from the travel lane but inside the clear zone ('+czTxt+'), more than 3 and up to 5 inches deep: <b>channelizing devices</b> (Table 8).';}
+ else if(same){res='Condition 3, but created and restored within the same work period: no temporary barrier is required; <b>channelizing devices</b> are required (sheet 8, note 5).';}
+ else {res='Condition 3: inside the clear zone ('+czTxt+') and more than 5 inches deep, left past the work period: <b>temporary barrier</b> (Table 8).';}
+ h+='<p>'+res+'</p>';
+ h+='<ul><li>Drop-offs can be eased with slopes of optional base material; slopes flatter than 1:4 may be needed, and the slope is checked daily (sheet 8, note 3).</li><li>Next to a sidewalk or pedestrian way: a drop of more than 10 inches closer than 2 ft from the edge of the pedestrian way is a pedestrian drop-off, protected with pedestrian channelizing devices, barrier or approved handrail (sheet 8).</li></ul>';
+ h+='<p class="src">Screening only. Barrier needs, offsets and end treatments come from the plans, the barrier\'s APL drawing and the Engineer. See also <a href="/pits.html">bore pit &amp; trench safety</a>.</p>';
+ $('dOut').innerHTML=h;
+ LAST.drop={D,E,same,res:strip(res),cz};
+}
+function sheetText(){
+ const p=LAST.pick,s=LAST.space,d=LAST.drop;
+ const roadN={two:'Two-lane, two-way',multi:'Multilane',la:'Limited access'}[p.road],ownN={state:'FDOT state road',local:'County or city road',unk:'Road owner not sure'}[p.own];
+ const whereN={beyond:'Beyond the shoulder',shoulder:'On the shoulder',lane:'In the travel lane',int:'At or near an intersection',moving:'Moving operation'}[p.where];
+ const durN={60:'60 minutes or less',day:'More than 60 minutes, up to 24 hours',days:'More than 24 hours, up to 3 days',long:'More than 3 days'}[p.dur];
+ let h='<h3>MOT setup sheet (Bore411)</h3><p class="mut">Planning aid from FDOT Standard Plans FY 2026-27, 102 series. Not a traffic control plan; permit, plans and Engineer govern.</p>';
+ h+='<h4>Job</h4><p>Road: '+roadN+' · '+ownN+'<br>Work location: '+whereN+'<br>Work zone speed: '+p.S+' mph · In place: '+durN+' · '+(p.night?'Night':'Daytime')+(p.walk?' · Sidewalk/crosswalk affected':'')+'</p>';
+ h+='<h4>Setup</h4>'+(p.k?'<p><b>'+esc(idxT(p.k))+'</b></p>':'');
+ if(p.warn.length)h+='<ul>'+p.warn.map(w=>'<li><b>'+esc(w)+'</b></li>').join('')+'</ul>';
+ if(p.notes.length)h+='<ul>'+p.notes.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>';
+ h+='<h4>Spacing</h4><table><tbody><tr><th>Sign spacing X</th><td>'+f1(s.X)+' ft</td></tr><tr><th>Buffer B</th><td>'+s.B+' ft</td></tr>'+(s.L!==null?'<tr><th>Taper L</th><td>'+f1(s.L)+' ft (W = '+f1(s.W)+' ft)</td></tr>':'')+'<tr><th>Devices</th><td>'+(s.dev==='cone'?'Cones / tubular markers':'Barricades / vertical panels / drums')+': '+s.ds.taper+' ft max in taper, '+s.ds.tangent+' ft max in tangent</td></tr><tr><th>Clear zone</th><td>'+s.cz+' ft'+(s.curb?' behind face of curb':'')+'</td></tr></tbody></table>';
+ if(d)h+='<h4>Pit drop-off</h4><p>'+f1(d.D)+' in deep, '+f1(d.E)+' ft '+(s.curb?'from the face of curb':'from the travel lane')+', '+(d.same?'restored in the same work period':'left open past the work period')+': '+esc(d.res)+'</p>';
+ h+='<h4>Crew reminders</h4><ul><li>Class 2 high-visibility apparel for everyone in the right of way'+(p.night?'; Class 3 for flaggers at night':'')+'.</li><li>Devices from FDOT\'s Approved Products List on FDOT roads; do not mix device types in a taper or tangent.</li><li>Keep access to homes and businesses; keep sidewalk routes open or detoured.</li><li>Take devices down or cover them when work stops.</li></ul>';
+ h+='<p class="mut">Job: ____________________  Date: ____________  Set up by: ____________________</p>';
+ return h;
+}
+function sheet(){$('sheet').innerHTML=sheetText()}
+function all(){pick();space();drop();sheet()}
+['road','own','where','dist','spd','cross','dur','when','walk'].forEach(id=>{$(id).addEventListener('input',()=>{if(id==='road'||id==='spd')syncRoad2();all()})});
+['road2','dev','W','TL','cg','dD','dE','dSame'].forEach(id=>$(id).addEventListener('input',all));
+$('bPrint').addEventListener('click',()=>window.print());
+$('bCopy').addEventListener('click',async()=>{const t=$('sheet').innerText;try{await navigator.clipboard.writeText(t);$('bMsg').textContent='Copied.'}catch(e){$('bMsg').textContent='Copy failed; select the sheet and copy it.'}});
+window.B411mot={devSpacing,taper,signX,buffer,clearZone};
+syncRoad2();all();
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
