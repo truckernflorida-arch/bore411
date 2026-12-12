@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://bore411.com/</loc><lastmod>2026-12-11</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://bore411.com/</loc><lastmod>2026-12-12</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://bore411.com/frac.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
 <url><loc>https://bore411.com/mot.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq></url>
 <url><loc>https://bore411.com/payapp.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq></url>
@@ -8,7 +8,7 @@
 <url><loc>https://bore411.com/haul.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq></url>
 <url><loc>https://bore411.com/comp.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq></url>
 <url><loc>https://bore411.com/pits.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq></url>
-<url><loc>https://bore411.com/dailylog.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
+<url><loc>https://bore411.com/dailylog.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq></url>
 <url><loc>https://bore411.com/quote.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq></url>
 <url><loc>https://bore411.com/paid.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq></url>
 <url><loc>https://bore411.com/bids.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq></url>
@@ -40,4 +40,5 @@
 <url><loc>https://bore411.com/county/okeechobee.html</loc><lastmod>2026-12-01</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://bore411.com/fdot-bore.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq></url>
 <url><loc>https://bore411.com/wages.html</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq></url>
+<url><loc>https://bore411.com/extra.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq></url>
 </urlset>
