@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water main bores in Florida: FDEP separation check, pressure test &amp; clearance — Bore411</title><meta name="description" content="Free tool for Florida HDD crews boring water mains: FDEP Rule 62-555.314 separation check against sewers, force mains, reclaimed and storm lines, HDPE pressure test planner (PPI TN-46 / ASTM F2164), PVC and ductile iron makeup water allowance (AWWA C600/C605 formula), and 62-555.340 disinfection and clearance dates. Stays in your browser.">
+<link rel="canonical" href="https://bore411.com/water.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Water main bores in Florida: FDEP separation check, pressure test &amp; clearance — Bore411"><meta property="og:description" content="FDEP 62-555.314 separation check, HDPE pressure test planner, PVC/DI makeup water allowance and 62-555.340 bacteriological clearance dates for Florida water main bores. Free, stays in your browser."><meta property="og:url" content="https://bore411.com/water.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}.ck label{display:block;margin:6px 0}.ck input[type=checkbox]{width:auto;margin-right:6px}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row3{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}.tbl{overflow-x:auto}
+@media print{.apwa,header.top,footer,.btns,.warn{display:none!important}input,select{border:1px solid #999;background:#fff;color:#111}body{background:#fff;color:#111}.card{background:#fff;color:#111;border-color:#999}}</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header></div>
+<main class="wrap"><section style="border-top:0"><h1>Water main bores: separation, pressure test &amp; clearance</h1>
+<p class="mut">Directional boring is how a lot of new water main gets across roads, ditches and yards in Florida. A public water main (3 in. inside diameter or larger under a utility's control) has its own state rules in Chapter 62-555, F.A.C.: how far it must stay from sewers, force mains, reclaimed and storm lines and septic systems, how it is pressure tested, and how it is disinfected and cleared before it goes into service. This page checks a planned bore against the separation rule, plans an HDPE pressure test, works out the PVC or ductile iron makeup water allowance, and gives the bacteriological sampling and clearance dates.</p>
+<div class="warn"><b>Planning aid, not an engineering design or legal advice.</b> The approved plans, the utility's specifications, the engineer of record and the FDEP District Office or county health department permit come first; where they say more, do what they say. Exceptions to the separation rule are approved by the Department for the engineer or utility; they are not a field decision. Every derived number here is an estimate from the formulas shown. Nothing you type is sent anywhere or saved.</div>
+</section>
+
+<section id="sep"><h2>1. Separation check (Rule 62-555.314)</h2>
+<p class="mut">Distances in the rule are outside of pipe to outside of pipe. They apply to new or relocated underground water mains. Bore path tracking is not exact, so the planner adds your own tracking tolerance to give a centerline offset to steer for.</p>
+<div class="grid two">
+<div class="card fields"><h3>Your bore</h3>
+<label for="sOther">The other line</label><select id="sOther">
+<option value="grav">Gravity sanitary sewer</option>
+<option value="press">Sanitary force main or pressure sewer (wastewater)</option>
+<option value="vac">Vacuum sanitary sewer</option>
+<option value="storm">Storm sewer (gravity)</option>
+<option value="swfm">Stormwater force main</option>
+<option value="recReg">Reclaimed water line regulated under Ch. 62-565 or Part III of Ch. 62-610 (public access reuse)</option>
+<option value="recOther">Reclaimed water line not regulated under those (other reuse)</option>
+<option value="ostds">Septic system (OSTDS): tank, drainfield or any part</option>
+</select>
+<label for="sMode">How the water main meets it</label><select id="sMode"><option value="par">Runs alongside (parallel)</option><option value="x">Crosses it</option></select>
+<div id="sParBox"><label for="sH">Planned horizontal clearance, outside to outside (ft)</label><input id="sH" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 6">
+<div class="ck" id="sAboveBox"><label><input type="checkbox" id="sAbove"> Bottom of the water main is at least 6 in. above the top of the gravity sewer the whole way</label></div></div>
+<div id="sXBox" hidden><label for="sV">Planned vertical clearance at the crossing, outside to outside (in.)</label><input id="sV" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. 18">
+<label for="sPos">Water main goes</label><select id="sPos"><option value="above">Over the other line</option><option value="below">Under the other line</option></select>
+<label for="sJ">Joints at the crossing</label><select id="sJ"><option value="center">One full length of water main pipe centered on the crossing</option><option value="far">Joints kept apart (enter the closest distance)</option><option value="near">Joints closer than that / not known</option></select>
+<label for="sJd">Closest water main joint to a joint in the other line (ft)</label><input id="sJd" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 6"></div>
+<h3 style="margin-top:14px">Plan the steering offset (optional)</h3>
+<div class="row3"><div><label for="sOdW">Water main OD (in.)</label><input id="sOdW" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 8.625"></div><div><label for="sOdO">Other line OD (in.)</label><input id="sOdO" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 8.4"></div></div>
+<label for="sTol">Your tracking and locate tolerance (ft)</label><input id="sTol" type="number" min="0" step="0.1" inputmode="decimal" placeholder="your own number, e.g. 1">
+</div>
+<div class="card res" id="sOut" aria-live="polite"></div>
+</div>
+<div class="grid two" style="margin-top:14px">
+<div class="card"><h3>Manholes, inlets and hydrant drains</h3><ul class="mut" style="padding-left:18px;margin:6px 0"><li>No water main may pass through or touch any part of a <b>sanitary sewer manhole</b> (62-555.314(3)(a)).</li><li>No water main may be built through or touching a <b>storm manhole or inlet</b> unless the Department issues a specific permit for a conflict manhole (watertight high-impact casing, flexible watertight joint each side, cleanout access, inlet gratings upstream) (62-555.314(3)(b)).</li><li>New or relocated <b>fire hydrants with underground drains</b>: drains 3 ft from storm lines and public-access reclaimed lines, 3 ft (10 preferred) from vacuum sewers, 6 ft (10 preferred) from gravity or pressure sewers, force mains and other reclaimed lines, 10 ft from septic systems (62-555.314(4)).</li></ul></div>
+<div class="card"><h3>If the rule distance can't be met</h3><p class="mut">The Department allows exceptions when the supplier of water or permit applicant justifies each one and uses alternative construction (62-555.314(5)):</p><ul class="mut" style="padding-left:18px;margin:6px 0"><li><b>Too close sideways, or crossing joints too close:</b> pressure-rated AWWA pipe for a gravity or vacuum other line; welded, fused or otherwise restrained joints on either line; or a watertight casing or at least 4 in. of concrete encasement on either line.</li><li><b>Under 3 ft sideways, or crossing with less than the vertical minimum:</b> high-impact pipe or casing (at least equal to 0.25 in. thick ductile iron) or 4 in. of concrete encasement on the water main, and on the other line too if it is new and carries wastewater or reclaimed water.</li></ul><p class="mut">Ask for the approved exception in writing before you bore.</p></div>
+</div>
+</section>
+
+<section id="hdpe"><h2>2. HDPE pressure test planner</h2>
+<p class="mut">PE pipe stretches under pressure, so it takes water during the first hours of a test without leaking. The usual U.S. method is ASTM F2164, summarized by the Plastics Pipe Institute in TN-46 (2021): test pressure up to 1.5 times the working pressure, read at the lowest point; hold it 4 hours adding makeup water as needed; drop 10 psi; watch 1 hour; it passes if the pressure stays within 5% of the reduced pressure. Use the test your contract specifies.</p>
+<div class="grid two">
+<div class="card fields"><h3>Test section</h3>
+<div class="row3"><div><label for="hMat">Material</label><select id="hMat"><option value="4710">PE4710 (HDS 1,000 psi)</option><option value="3608">PE3608 (HDS 800 psi)</option></select></div><div><label for="hDr">DR</label><select id="hDr"><option>7</option><option>9</option><option selected>11</option><option>13.5</option><option>17</option><option>21</option></select></div></div>
+<label for="hOp">Working or design pressure of the system (psi)</label><input id="hOp" type="number" min="1" step="1" inputmode="decimal" value="100">
+<label for="hMul">Test pressure multiplier (owner's choice, TN-46)</label><select id="hMul"><option value="1">1.0 ×</option><option value="1.25">1.25 ×</option><option value="1.5" selected>1.5 ×</option></select>
+<label for="hRate">Lowest pressure rating of any fitting or valve in the section (psi, optional)</label><input id="hRate" type="number" min="0" step="1" inputmode="decimal" placeholder="from the fitting or valve rating">
+<label for="hEl">Test gauge height above the lowest point of the section (ft; negative if below)</label><input id="hEl" type="number" step="0.5" inputmode="decimal" value="0">
+<label for="hT">Water and pipe temperature (°F, optional)</label><input id="hT" type="number" step="1" inputmode="decimal" placeholder="e.g. 80">
+</div>
+<div class="card res" id="hOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="leak"><h2>3. PVC or ductile iron makeup water allowance</h2>
+<p class="mut">Rule 62-555.320(21) has PVC water mains pressure and leakage tested under AWWA C605 and other non-asbestos-cement mains under AWWA C600. Both use the same allowance formula, printed in Pinellas County's Standard Technical Specifications (Section 01 45 17, 2018): <b>L = S × D × √P ÷ 148,000</b> gallons per hour, with S the length tested (ft), D the nominal diameter (in.) and P the average test pressure (psi). That spec tests for 2 hours and fails the test if the pressure drops more than 5 psi. For a section with more than one size, add up S × D for each size.</p>
+<div class="grid two">
+<div class="card fields"><h3>Test section</h3>
+<div class="row3"><div><label for="lS1">Length, size 1 (ft)</label><input id="lS1" type="number" min="0" step="1" inputmode="decimal" value="1000"></div><div><label for="lD1">Nominal diameter 1 (in.)</label><input id="lD1" type="number" min="0" step="1" inputmode="decimal" value="8"></div></div>
+<div class="row3"><div><label for="lS2">Length, size 2 (ft)</label><input id="lS2" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. hydrant leads"></div><div><label for="lD2">Nominal diameter 2 (in.)</label><input id="lD2" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. 6"></div></div>
+<label for="lP">Average test pressure (psi)</label><input id="lP" type="number" min="1" step="1" inputmode="decimal" value="150">
+<label for="lH">Test duration (hours)</label><input id="lH" type="number" min="0.5" step="0.5" inputmode="decimal" value="2">
+<label for="lM">Makeup water you measured (gal, optional)</label><input id="lM" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 0.8">
+</div>
+<div class="card res" id="lOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="clear"><h2>4. Disinfection, sampling &amp; clearance dates</h2>
+<p class="mut">New water mains are disinfected under AWWA C651 and then sampled under Rule 62-555.340(2): after the total chlorine residual is down to 4 mg/L or less, at least two samples at each sampling location, each on a separate day and at least 6 hours apart, tested for total chlorine and total coliform. Coliform tests go to a Department of Health lab or a DOH-certified lab. Results are no good if the tests were completed more than 60 days before the Department receives them. Any coliform hit means re-disinfect and resample until two samples in a row at each location are clean.</p>
+<div class="grid two">
+<div class="card fields"><h3>Dates</h3>
+<label for="cStart">Planned start of construction (optional)</label><input id="cStart" type="date">
+<label for="cS1">First sample taken</label><input id="cS1" type="datetime-local">
+<label for="cDone">Lab tests completed (optional; defaults to the second sample day)</label><input id="cDone" type="date">
+</div>
+<div class="card res" id="cOut" aria-live="polite"></div>
+</div>
+<div class="btns"><button type="button" id="copyAll">Copy job sheet</button><button type="button" id="printAll">Print</button><span id="msg" class="mut" role="status"></span></div>
+</section>
+
+<section id="rules"><h2>Rules on the job</h2>
+<div class="grid two">
+<div class="card"><h3>Blue pipe</h3><p class="mut">Water main pipe and fittings installed since Aug. 28, 2003 must be color coded or marked with blue as the main color. Underground plastic pipe must be solid-wall blue, have a co-extruded blue skin, or be white or black with blue stripes at no more than 90° apart; striping tape or paint added in the field runs continuously along the top (and both sides at 24 in. ID and up) (62-555.320(21)(b)3).</p></div>
+<div class="card"><h3>Permit before you start</h3><p class="mut">A water main extension built under the state general permit needs a Notice of Intent (Form 62-555.900(7)) filed with the FDEP District Office or county health department at least 30 days before construction starts. Pump stations, storage, treatment or conflict manholes are outside that general permit. The permittee (usually the utility or developer, through its engineer) files it, keeps a Florida PE inspecting when the design was by a PE, and produces record drawings, so your bore log and as-built data matter (62-555.405).</p></div>
+<div class="card"><h3>No water until cleared</h3><p class="mut">A new main may not go into service for anything but disinfection and leak testing until the bacteriological results and the certification of construction completion are submitted and the Department or county health department approves (62-555.340(3), 62-555.345, 62-555.405(2)(c)). Tie-ins to an existing main under repair follow 62-555.340(5).</p></div>
+<div class="card"><h3>Septic systems</h3><p class="mut">Keep a new or relocated water main at least 10 ft from every part of an onsite sewage treatment and disposal system (62-555.314(1)(d)). On residential bores, ask the owner where the tank and drainfield are and pothole if unsure; they are private and are not located through 811.</p></div>
+</div>
+<p class="mut" style="margin-top:14px">Related: <a href="/calc.html">bore calculators</a> (path setback, pipe bend radius, pullback), <a href="/frac.html">frac-out plan</a>, <a href="/dailylog.html">daily bore report</a>, <a href="/fdot-bore.html">FDOT Section 555 spec desk</a>.</p>
+</section>
+
+<section id="src"><h2>Sources</h2><ul class="mut">
+<li>Rule <a href="https://www.flrules.org/gateway/ruleNo.asp?id=62-555.314" target="_blank" rel="noopener">62-555.314, F.A.C.</a>, Location of Public Water System Mains (effective Feb. 26, 2025).</li>
+<li>Rule <a href="https://www.flrules.org/gateway/ruleNo.asp?id=62-555.320" target="_blank" rel="noopener">62-555.320, F.A.C.</a>, subsection (21), Drinking Water Piping and Appurtenances (effective Feb. 26, 2025), and Rule <a href="https://www.flrules.org/gateway/ruleNo.asp?id=62-555.330" target="_blank" rel="noopener">62-555.330</a>, Engineering References (AWWA standards in effect Jan. 1, 2003; exceptions allowed with justification).</li>
+<li>Rule <a href="https://www.flrules.org/gateway/ruleNo.asp?id=62-555.340" target="_blank" rel="noopener">62-555.340, F.A.C.</a>, Disinfection and Bacteriological Evaluation, and Rule <a href="https://www.flrules.org/gateway/ruleNo.asp?id=62-555.405" target="_blank" rel="noopener">62-555.405</a>, General Permit for Water Main Extensions.</li>
+<li>Plastics Pipe Institute, <a href="https://plasticpipe.org/common/Uploaded%20files/Technical/PPI-TN-46.pdf" target="_blank" rel="noopener">TN-46, Guidance for Field Hydrostatic Testing of HDPE Pressure Pipelines</a> (2021): test pressure selection, Table 1 (HDS 1,000 psi PE4710, 800 psi PE3608), EQ-3 hoop stress, ASTM F2164 summary.</li>
+<li>Pinellas County <a href="https://pinellas.gov/wp-content/uploads/2021/11/eng_tech_specs.pdf" target="_blank" rel="noopener">Standard Technical Specifications for Utilities</a> (June 2018), Section 01 45 17: AWWA C600/C605 allowance formula and Table 5.4, HDPE test procedure and Table A. Shown as one Florida utility's example; your utility's spec may differ.</li>
+<li>Formulas: HDPE pressure rating PR = 2 × HDS ÷ (DR − 1) and hoop stress S = P × (DR − 1) ÷ 2 (TN-46 EQ-3); water column 0.433 psi per ft (62.4 lb/ft³ ÷ 144 in²/ft²). All read Dec. 13, 2026.</li>
+</ul></section>
+</main>
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+<script>
+(function(){
+const $=i=>document.getElementById(i);
+const n=(x,d=0)=>Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=id=>{const v=$(id).value.trim();if(v==='')return null;const x=Number(v);return isFinite(x)?x:null};
+// 1. separation, Rule 62-555.314
+const T={
+grav:{name:'gravity sanitary sewer',h:6,pref:10,v:'grav',j:6,red:true},
+press:{name:'sanitary force main or pressure sewer',h:6,pref:10,v:'press',j:6},
+vac:{name:'vacuum sanitary sewer',h:3,pref:10,v:'grav',j:3},
+storm:{name:'storm sewer',h:3,pref:null,v:'grav',j:3},
+swfm:{name:'stormwater force main',h:3,pref:null,v:'press',j:3},
+recReg:{name:'reclaimed line regulated under 62-565 / 62-610 Part III',h:3,pref:null,v:'press',j:3},
+recOther:{name:'reclaimed line not regulated under 62-565 / 62-610 Part III',h:6,pref:10,v:'press',j:6},
+ostds:{name:'septic system (OSTDS)',h:10,pref:null,v:null,j:null}};
+function sep(o){const t=T[o.other];const r={name:t.name,lines:[],status:'',ok:null,need:null,pref:t.pref,cite:''};
+if(o.mode==='par'||!t.v){let need=t.h,cite=o.other==='ostds'?'(1)(d)':t.h===6?'(1)(c)':o.other==='vac'?'(1)(b)':'(1)(a)';
+if(t.red&&o.above){need=3;r.lines.push('Bottom of the water main at least 6 in. above the top of the gravity sewer: the minimum drops to 3 ft (62-555.314(1)(c)).')}
+if(o.mode==='x'&&!t.v)r.lines.push('The rule has no crossing provision for septic systems; it requires 10 ft from all parts, so route around it.');
+r.need=need;r.unit='ft';r.cite='62-555.314'+cite;
+if(o.h==null){r.status='Minimum '+need+' ft'+(t.pref?' (preferably '+t.pref+' ft)':'')+' outside to outside.';return r}
+if(o.h<need){r.ok=false;r.status='Below the '+need+' ft minimum.';r.lines.push(o.h<3?'Under 3 ft: an exception would need high-impact pipe or casing or 4 in. concrete encasement on the water main (and the other line if new wastewater or reclaimed), approved by the Department (62-555.314(5)(b)).':'An exception would need alternative construction (restrained or fused joints, pressure-rated other pipe, casing or encasement) approved by the Department (62-555.314(5)(a)).')}
+else if(t.pref&&o.h<t.pref){r.ok=true;r.status='Meets the '+need+' ft minimum; the rule prefers '+t.pref+' ft.'}
+else{r.ok=true;r.status='Meets the rule'+(t.pref?' and the '+t.pref+' ft preferred distance':'')+'.'}
+return r}
+// crossing
+const g=t.v==='grav';r.unit='in.';r.cite='62-555.314(2)('+(g?'a':'b')+')';
+const needV=g?(o.pos==='above'?6:12):12;r.need=needV;r.pref=g&&o.pos==='above'?12:null;
+r.lines.push(g?'Over a gravity or vacuum sewer or storm sewer: at least 6 in. above (12 in. preferred) or 12 in. below. Over is preferred.':'Crossing a pressure sewer, force main or reclaimed line: at least 12 in. above or below. Over is preferred.');
+if(o.v==null)r.status='Minimum '+needV+' in. '+(o.pos==='above'?'above':'below')+(r.pref?' (preferably '+r.pref+' in.)':'')+'.';
+else if(o.v<needV){r.ok=false;r.status='Below the '+needV+' in. minimum.';r.lines.push('An exception would need high-impact pipe or casing or 4 in. concrete encasement on the water main (and on the other line if it is new and carries wastewater or reclaimed water), approved by the Department (62-555.314(5)(b)).')}
+else if(r.pref&&o.v<r.pref){r.ok=true;r.status='Meets the 6 in. minimum; 12 in. is preferred.'}
+else{r.ok=true;r.status='Meets the vertical rule.'}
+const jn=t.j;r.joint=jn;
+if(o.joint==='center')r.lines.push('Joints: one full length of water main centered on the crossing meets 62-555.314(2)(c).');
+else if(o.joint==='far'&&o.jd!=null){if(o.jd>=jn)r.lines.push('Joints: closest water main joint '+n(o.jd,1)+' ft from a joint in the other line meets the '+jn+' ft rule (62-555.314(2)(c)).');else{r.ok=false;r.lines.push('Joints: '+n(o.jd,1)+' ft is under the '+jn+' ft joint rule (62-555.314(2)(c)); an exception would need restrained or fused joints, pressure-rated other pipe, or casing or encasement, approved by the Department (5)(a).')}}
+else r.lines.push('Joints: center one full length of water main on the crossing, or keep every water main joint at least '+jn+' ft from every joint in the '+t.name+' (62-555.314(2)(c)). Butt-fused HDPE still has fusion joints.');
+return r}
+function steer(o,r){if(o.tol==null||o.odw==null||o.odo==null||r.need==null)return null;const half=(o.odw+o.odo)/24;const want=(r.ok===false||(r.unit==='ft'?o.h==null:o.v==null))?r.need:(r.unit==='ft'?o.h:o.v/12);const clr=r.unit==='ft'?(o.h!=null&&o.h>=r.need?o.h:r.need):((o.v!=null&&o.v>=r.need?o.v:r.need)/12);return {clear:clr,c2c:clr+half+o.tol,half:half}}
+function sepIn(){return {other:$('sOther').value,mode:$('sMode').value,h:num('sH'),above:$('sAbove').checked,v:num('sV'),pos:$('sPos').value,joint:$('sJ').value,jd:num('sJd'),odw:num('sOdW'),odo:num('sOdO'),tol:num('sTol')}}
+function sepUI(){const o=sepIn();const t=T[o.other];const x=o.mode==='x'&&t.v;$('sParBox').hidden=!!x;$('sXBox').hidden=!x;$('sAboveBox').hidden=!t.red;$('sJd').disabled=o.joint!=='far';
+const r=sep(o);let h='<p class="mut">Water main vs '+r.name+' ('+r.cite+')</p><div class="big">'+(r.need!=null?r.need+' '+r.unit+' min':'')+'</div><p class="'+(r.ok===false?'flag':r.ok?'ok':'')+'">'+r.status+'</p>';
+if(r.lines.length)h+='<ul>'+r.lines.map(l=>'<li>'+l+'</li>').join('')+'</ul>';
+const s=steer(o,r);if(s)h+='<p>Steer for about <b>'+n(s.c2c,2)+' ft</b> '+(o.mode==='x'&&t.v?'centerline to centerline vertically':'centerline to centerline')+': '+n(s.clear,2)+' ft clearance + '+n(s.half,2)+' ft of half-ODs + your '+n(o.tol,1)+' ft tolerance (estimate).</p>';else h+='<p class="mut">Add both ODs and your tracking tolerance for a centerline offset to steer for.</p>';
+h+='<p class="mut">Pothole the other line to confirm its depth and size before the pilot; marks show where it is, not how deep (F.S. 556).</p>';
+$('sOut').innerHTML=h;return r}
+// 2. HDPE test
+function hdpe(o){const hds=o.mat==='3608'?800:1000,hdb=1600;const pr=2*hds/(o.dr-1);const pt=o.op*o.mul;const hoop=pt*(o.dr-1)/2;const lim=Math.min(pr,o.rate||Infinity);const gauge=pt-0.433*(o.el||0);const red=pt-10;return {hds:hds,pr:pr,pt:pt,hoop:hoop,pctHdb:hoop/hdb*100,over:pt>1.5*lim,lim:lim,gauge:gauge,red:red,redG:red-0.433*(o.el||0),floor:red*0.95,floorG:(red-0.433*(o.el||0))*0.95,under:pt<o.op}}
+function hdpeUI(){const o={mat:$('hMat').value,dr:Number($('hDr').value),op:num('hOp'),mul:Number($('hMul').value),rate:num('hRate'),el:num('hEl')||0,t:num('hT')};
+if(!(o.op>0)){$('hOut').innerHTML='<p class="mut">Enter the working or design pressure.</p>';return null}
+const r=hdpe(o);let h='<p class="mut">Test pressure at the lowest point ('+n(o.mul,2)+' × '+n(o.op)+' psi)</p><div class="big">'+n(r.pt,0)+' psi</div>';
+h+='<p>Read on the gauge: <b>'+n(r.gauge,1)+' psi</b>'+(o.el?' (gauge '+n(Math.abs(o.el),1)+' ft '+(o.el>0?'above':'below')+' the low point × 0.433 psi/ft)':'')+'.</p>';
+h+='<p>DR '+o.dr+' '+(o.mat==='3608'?'PE3608':'PE4710')+' pressure rating at 73°F: 2 × '+n(r.hds)+' ÷ ('+o.dr+' − 1) = <b>'+n(r.pr,0)+' psi</b> (calculated; check the print line on the pipe). Hoop stress during the test: '+n(r.pt,0)+' × ('+o.dr+' − 1) ÷ 2 = <b>'+n(r.hoop,0)+' psi</b> ('+n(r.pctHdb,0)+'% of the 1,600 psi HDB).</p>';
+if(r.over)h+='<p class="flag">Over 1.5 × the lowest-rated component ('+n(r.lim,0)+' psi). TN-46 bases the maximum test pressure on the component with the lowest rating; lower the test pressure.</p>';
+if(o.t!=null&&o.t>73)h+='<p class="flag">At '+n(o.t)+'°F the pipe is weaker than at 73°F; TN-46 says test pressure must be compensated for temperatures other than 73°F. Ask the pipe maker or engineer for the factor.</p>';
+h+='<ol><li>Fill slowly from the low point and bleed all air. Restrain the section.</li><li>Raise to '+n(r.gauge,1)+' psi on the gauge and hold <b>4 hours</b>, adding makeup water as needed (not measured).</li><li>Drop <b>10 psi</b> to '+n(r.redG,1)+' psi on the gauge.</li><li>Watch <b>1 hour</b>. Passes if the pressure stays within 5% of the reduced pressure: no lower than about <b>'+n(r.floorG,1)+' psi</b> on the gauge.</li></ol>';
+h+='<p class="mut">Example of a Florida utility spec: Pinellas County (2018) tests HDPE in sections up to 5,000 ft, caps total test time at 8 hours, makes the pipe "relax" 8 hours before a retest, and lists its own pressures (DR 11: 170 psi expansion, 160 psi test, 152 psi floor). Use your utility\'s numbers where it has them.</p>';
+$('hOut').innerHTML=h;return r}
+// 3. C600/C605
+function leak(rows,p,hrs,m){const sd=rows.reduce((a,r)=>a+(r[0]>0&&r[1]>0?r[0]*r[1]:0),0);const gph=sd*Math.sqrt(p)/148000;const allow=gph*hrs;return {sd:sd,gph:gph,allow:allow,pass:m==null?null:m<=allow}}
+function leakUI(){const rows=[[num('lS1'),num('lD1')],[num('lS2'),num('lD2')]];const p=num('lP'),hrs=num('lH'),m=num('lM');
+if(!(p>0&&hrs>0)||!rows.some(r=>r[0]>0&&r[1]>0)){$('lOut').innerHTML='<p class="mut">Enter a length and diameter, the average test pressure and the duration.</p>';return null}
+const r=leak(rows,p,hrs,m);let h='<p class="mut">Allowed makeup water for '+n(hrs,1)+' h (estimate from the formula)</p><div class="big">'+n(r.allow,2)+' gal</div><p>'+n(r.sd)+' (S × D) × √'+n(p)+' ÷ 148,000 = <b>'+n(r.gph,3)+' gal/h</b>.</p>';
+if(r.pass!=null)h+='<p class="'+(r.pass?'ok':'flag')+'">'+n(m,2)+' gal measured: '+(r.pass?'within':'over')+' the allowance'+(r.pass?'.':'. Find and fix the leak and retest.')+'</p>';
+h+='<p class="mut">Some older specs print 133,200 instead of 148,000 (a larger allowance); use the constant in your spec. When testing against closed valves, some specs add a small per-valve allowance; check yours.</p>';
+$('lOut').innerHTML=h;return r}
+// 4. dates
+const pad=x=>String(x).padStart(2,'0');
+const fmtD=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+const fmtDT=d=>fmtD(d)+' '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+function dates(start,s1,done){const r={};if(start){const d=new Date(start+'T00:00');d.setDate(d.getDate()-30);r.noi=d}
+if(s1){const a=new Date(s1);const six=new Date(a.getTime()+6*3600e3);const nd=new Date(a.getFullYear(),a.getMonth(),a.getDate()+1,0,0);r.s2=six>nd?six:nd;const c=done?new Date(done+'T00:00'):new Date(r.s2.getFullYear(),r.s2.getMonth(),r.s2.getDate());const dl=new Date(c);dl.setDate(dl.getDate()+60);r.done=c;r.dl=dl}return r}
+function datesUI(){const r=dates($('cStart').value,$('cS1').value,$('cDone').value);let h='';
+if(r.noi)h+='<p>Notice of Intent to the FDEP District Office or county health department no later than <b>'+fmtD(r.noi)+'</b> (30 days before construction, 62-555.405(1)(a); the permittee files it).</p>';
+if(r.s2){h+='<p>Second sample at each location no earlier than <b>'+fmtDT(r.s2)+'</b> (a separate day and at least 6 hours after the first).</p><p>Results must reach the Department or county health department by <b>'+fmtD(r.dl)+'</b>: no more than 60 days after the tests were completed ('+fmtD(r.done)+') (62-555.340(2)(c)). Later than that, they have to be redone.</p><p class="mut">Any sample over 4 mg/L total chlorine is invalid. Any coliform hit: re-disinfect and resample until two samples in a row at each location are clean.</p>'}
+if(!h)h='<p class="mut">Enter the first sample date and time (and the construction start for the Notice of Intent date).</p>';
+$('cOut').innerHTML=h;return r}
+function sheet(){const o=sepIn(),r=sep(o),t=[];t.push('WATER MAIN BORE SHEET (bore411.com/water.html)','','SEPARATION (Rule 62-555.314)','Other line: '+r.name+'; '+(o.mode==='x'&&T[o.other].v?'crossing, water main '+(o.pos==='above'?'over':'under')+(o.v!=null?', planned '+o.v+' in. clear':''):'parallel'+(o.h!=null?', planned '+o.h+' ft clear':'')),'Minimum: '+(r.need!=null?r.need+' '+r.unit:'')+(r.pref?' (preferred '+r.pref+' '+r.unit+')':'')+' - '+r.status);
+r.lines.forEach(l=>t.push('- '+l.replace(/<[^>]+>/g,'')));const s=steer(o,r);if(s)t.push('Steer for about '+s.c2c.toFixed(2)+' ft centerline to centerline (estimate incl. '+o.tol+' ft tolerance).');
+const op=num('hOp');if(op>0){const hr=hdpe({mat:$('hMat').value,dr:Number($('hDr').value),op:op,mul:Number($('hMul').value),rate:num('hRate'),el:num('hEl')||0});t.push('','HDPE TEST (PPI TN-46 / ASTM F2164 summary)','DR '+$('hDr').value+' '+$('hMat').value+', working '+op+' psi x '+$('hMul').value+' = '+hr.pt.toFixed(0)+' psi at low point; gauge '+hr.gauge.toFixed(1)+' psi','Hold 4 h with makeup; drop 10 psi to '+hr.redG.toFixed(1)+' psi on gauge; watch 1 h; pass if not below '+hr.floorG.toFixed(1)+' psi.')}
+const lr=leakUI();if(lr)t.push('','PVC/DI MAKEUP ALLOWANCE (L = S x D x sqrt(P) / 148,000)',lr.gph.toFixed(3)+' gal/h; '+lr.allow.toFixed(2)+' gal for '+$('lH').value+' h'+(lr.pass==null?'':'; measured '+$('lM').value+' gal: '+(lr.pass?'within':'OVER')));
+const d=dates($('cStart').value,$('cS1').value,$('cDone').value);if(d.noi||d.s2){t.push('','DATES');if(d.noi)t.push('Notice of Intent by '+fmtD(d.noi)+' (62-555.405)');if(d.s2)t.push('2nd sample no earlier than '+fmtDT(d.s2)+'; results to DEP/CHD by '+fmtD(d.dl)+' (62-555.340)')}
+t.push('','Planning aid only. Approved plans, utility specs and the permit govern.');return t.join('\n')}
+function msg(x){$('msg').textContent=' '+x;setTimeout(()=>$('msg').textContent='',2500)}
+function copy(txt){const ok=()=>msg('Copied.');if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,()=>msg('Copy failed.'));else{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){msg('Copy failed.')}ta.remove()}}
+window.B411water={sep:sep,hdpe:hdpe,leak:leak,dates:dates,sheet:sheet};
+['sOther','sMode','sH','sAbove','sV','sPos','sJ','sJd','sOdW','sOdO','sTol'].forEach(id=>{$(id).addEventListener('input',sepUI);$(id).addEventListener('change',sepUI)});
+['hMat','hDr','hOp','hMul','hRate','hEl','hT'].forEach(id=>{$(id).addEventListener('input',hdpeUI);$(id).addEventListener('change',hdpeUI)});
+['lS1','lD1','lS2','lD2','lP','lH','lM'].forEach(id=>$(id).addEventListener('input',leakUI));
+['cStart','cS1','cDone'].forEach(id=>{$(id).addEventListener('input',datesUI);$(id).addEventListener('change',datesUI)});
+$('copyAll').addEventListener('click',()=>copy(sheet()));$('printAll').addEventListener('click',()=>window.print());
+sepUI();hdpeUI();leakUI();datesUI();
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
