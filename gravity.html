@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gravity sewer bores on grade in Florida: Ten States slopes, grade sheet, manholes &amp; tests — Bore411</title><meta name="description" content="Free tool for Florida HDD crews boring gravity sewer on grade: Ten States minimum slopes, Manning full and partial flow velocity, a station-by-station steering grade sheet with grade margin, manhole spacing and drop checks, deflection mandrel and exfiltration test allowance, with FDEP 62-604 rules. Stays in your browser.">
+<link rel="canonical" href="https://bore411.com/gravity.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Gravity sewer bores on grade in Florida: Ten States slopes, grade sheet, manholes &amp; tests — Bore411"><meta property="og:description" content="Ten States minimum slope check, Manning velocity, steering grade sheet, manhole spacing and drop checks, mandrel size and exfiltration allowance for gravity sewer bores in Florida. Free, stays in your browser."><meta property="og:url" content="https://bore411.com/gravity.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}.ck label{display:block;margin:6px 0}.ck input[type=checkbox]{width:auto;margin-right:6px}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row3{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}.tbl{overflow-x:auto}
+@media print{.apwa,header.top,footer,.btns,.warn{display:none!important}input,select{border:1px solid #999;background:#fff;color:#111}body{background:#fff;color:#111}.card{background:#fff;color:#111;border-color:#999}}</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header></div>
+<main class="wrap"><section style="border-top:0"><h1>Gravity sewer bores on grade: slope, grade sheet, manholes &amp; tests</h1>
+<p class="mut">Some Florida gravity sewer now goes in by directional bore instead of open cut, usually where a deep trench would mean dewatering, a road closure or a canal crossing. A gravity sewer has no pump behind it, so the grade is the whole job: the pipe has to fall evenly from manhole to manhole with no sag. Chapter 62-604, F.A.C. covers sewer collection systems and names the <i>Recommended Standards for Wastewater Facilities</i> (2014, the "Ten States Standards") as design guidance (62-604.300(2)(g)). This page checks the slope against the Ten States minimums, works out full-flow and design-flow velocity, builds a station-by-station grade sheet to steer to, checks manhole spacing and drops, and sizes the deflection mandrel and exfiltration test allowance. For pressure lines, use <a href="/forcemain.html">sewer force main bores</a>.</p>
+<div class="warn"><b>Planning aid, not an engineering design or legal advice.</b> The approved plans and profile, the utility's specifications, the engineer of record and the FDEP or delegated local program permit come first. Where they say more, do what they say. Slopes flatter than the plan, and anything the Ten States Standards leave to the "reviewing authority", are engineering decisions, not field calls. Every derived number here is an estimate from the formulas shown. Nothing you type is sent anywhere or saved.</div>
+</section>
+
+<section id="slope"><h2>1. Slope &amp; velocity check</h2>
+<p class="mut">Ten States section 33.41: a sewer must give a mean velocity of at least <b>2.0 ft/s flowing full</b> by Manning's formula with n = 0.013, and the table gives the recommended minimum slope for each size up to 42 in. (8 in. 0.40 ft per 100 ft, 10 in. 0.28, 12 in. 0.22, 15 in. 0.15, and so on). Sewers 48 in. and larger need 3.0 ft/s full. A public gravity sewer carrying raw wastewater is at least <b>8 in.</b> (33.1). Velocity over <b>10 ft/s</b> needs scour protection (33.45). Slopes of <b>20%</b> or more need anchors (33.46). Slightly flatter slopes can be allowed only when the design average flow runs at least 0.3 of the diameter deep and the operating utility gives the reviewing authority written assurance about the extra maintenance (33.42).</p>
+<div class="grid two">
+<div class="card fields"><h3>Pipe and slope</h3>
+<label for="gNom">Nominal sewer size (in.), for the Ten States slope table</label><select id="gNom"></select>
+<label for="gPipe">Pipe being pulled</label><select id="gPipe">
+<option value="dips">HDPE, DIPS sizes (ductile iron OD)</option>
+<option value="ips">HDPE, IPS sizes (steel pipe OD)</option>
+<option value="id">I'll enter the inside diameter (fusible PVC, other)</option></select>
+<div id="gDrBox"><label for="gDr">DR</label><select id="gDr"><option>7</option><option>9</option><option selected>11</option><option>13.5</option><option>17</option><option>21</option></select></div>
+<div id="gIdBox" hidden><label for="gId">Inside diameter (in.)</label><input id="gId" type="number" min="0" step="0.01" inputmode="decimal" placeholder="from the pipe maker's sheet"></div>
+<label for="gS">Design slope (ft per 100 ft, same as percent)</label><input id="gS" type="number" min="0" step="0.01" inputmode="decimal" value="0.40">
+<label for="gQ">Design average flow (gpm, optional)</label><input id="gQ" type="number" min="0" step="1" inputmode="decimal" placeholder="from the engineer, e.g. 100">
+</div>
+<div class="card res" id="gOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="grade"><h2>2. Grade sheet to steer to</h2>
+<p class="mut">Sewers are laid with a <b>uniform slope between manholes</b> (Ten States 33.44), and sewers 24 in. and smaller are laid in <b>straight alignment</b> between manholes, checked by laser or lamping (33.5). For a bore, that means one straight, evenly falling run per manhole-to-manhole reach. Enter the plan invert elevations at both manholes (one datum, for example NAVD 88 from the plans). The sheet gives the target invert and pipe centerline at each station, the drop per interval, and the grade to hold on the locator. Many walkover locators read pitch in percent; check yours, and whether it reads plus or minus for the direction you drill.</p>
+<div class="grid two">
+<div class="card fields"><h3>Reach</h3>
+<div class="row3"><div><label for="rUp">Upstream manhole invert out (ft)</label><input id="rUp" type="number" step="0.01" inputmode="decimal" value="12.50"></div><div><label for="rDn">Downstream manhole invert in (ft)</label><input id="rDn" type="number" step="0.01" inputmode="decimal" value="10.70"></div></div>
+<label for="rL">Run length, manhole to manhole (ft)</label><input id="rL" type="number" min="0" step="1" inputmode="decimal" value="400">
+<label for="rStep">Station interval (ft): your rod length or how often you take a reading</label><input id="rStep" type="number" min="1" step="1" inputmode="decimal" value="15">
+<label for="rTol">Your grade tolerance at any station (in., from your spec or your own number, optional)</label><input id="rTol" type="number" min="0" step="0.25" inputmode="decimal" placeholder="e.g. 1">
+<div class="row3"><div><label for="rGu">Ground at upstream manhole (ft, optional)</label><input id="rGu" type="number" step="0.01" inputmode="decimal" placeholder="e.g. 21.0"></div><div><label for="rGd">Ground at downstream manhole (ft, optional)</label><input id="rGd" type="number" step="0.01" inputmode="decimal" placeholder="e.g. 20.4"></div></div>
+</div>
+<div class="card res" id="rOut" aria-live="polite"></div>
+</div>
+<div class="card tbl" id="rTbl" style="margin-top:14px"></div>
+</section>
+
+<section id="mh"><h2>3. Manhole spacing &amp; drops</h2>
+<p class="mut">Ten States 34.1: manholes go at the end of each line, at every change in grade, size or alignment, at every intersection, and no more than <b>400 ft</b> apart for sewers 15 in. and smaller and <b>500 ft</b> for 18 to 30 in. Up to 600 ft may be approved where the utility has modern cleaning equipment for it. Cleanouts do not replace manholes and are not used at the end of laterals over 150 ft. A sewer entering <b>24 in. or more</b> above the manhole invert gets a drop pipe; under 24 in., the invert is filleted (34.2). Where a smaller sewer joins a larger one, an approximate method is to put the 0.8 depth points of both pipes at the same elevation (33.6). Manholes are at least 48 in. inside with a 24 in. access opening (34.3).</p>
+<div class="grid two">
+<div class="card fields"><h3>At the manhole</h3>
+<label for="mIn">Incoming sewer invert (ft)</label><input id="mIn" type="number" step="0.01" inputmode="decimal" value="10.90">
+<label for="mOut">Manhole outlet invert (ft)</label><input id="mOut" type="number" step="0.01" inputmode="decimal" value="10.70">
+<div class="row3"><div><label for="mDi">Incoming pipe size (in.)</label><input id="mDi" type="number" min="0" step="1" inputmode="decimal" value="8"></div><div><label for="mDo">Outgoing pipe size (in.)</label><input id="mDo" type="number" min="0" step="1" inputmode="decimal" value="10"></div></div>
+</div>
+<div class="card res" id="mOutR" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="test"><h2>4. Deflection &amp; leakage tests</h2>
+<p class="mut">Ten States 33.85: every flexible pipe (HDPE and PVC included) gets a deflection test at least <b>30 days after final backfill</b>, no pipe may deflect more than <b>5%</b> of its inside diameter, and the rigid ball or mandrel is at least <b>95%</b> of the base or average inside diameter named in the pipe's ASTM standard, pulled without mechanical pulling devices. 33.93-33.95: leakage tests must be specified. A water test may not exceed <b>100 gallons per inch of diameter per mile per day</b> exfiltration or infiltration, with at least <b>2 ft</b> of positive head. An air test follows ASTM F1417 for plastic pipe (C828 clay, C924 concrete); this page does not reproduce the ASTM tables, so use the times in your spec. Manholes are tested for watertightness before service (34.7).</p>
+<div class="grid two">
+<div class="card fields"><h3>Test section</h3>
+<label for="tId">Base or average inside diameter from the pipe standard (in.)</label><input id="tId" type="number" min="0" step="0.01" inputmode="decimal" placeholder="filled from section 1 if blank">
+<label for="tBf">Final backfill complete (date; for a bore, the date the pull and tie-ins were finished)</label><input id="tBf" type="date">
+<div class="row3"><div><label for="tL">Length tested (ft)</label><input id="tL" type="number" min="0" step="1" inputmode="decimal" value="400"></div><div><label for="tD">Nominal diameter (in.)</label><input id="tD" type="number" min="0" step="1" inputmode="decimal" value="8"></div></div>
+<div class="row3"><div><label for="tH">Test duration (hours)</label><input id="tH" type="number" min="0" step="0.5" inputmode="decimal" value="2"></div><div><label for="tHead">Positive head during the test (ft)</label><input id="tHead" type="number" min="0" step="0.1" inputmode="decimal" value="2"></div></div>
+<label for="tM">Water lost or gained during the test (gal, optional)</label><input id="tM" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 1.0">
+</div>
+<div class="card res" id="tOut" aria-live="polite"></div>
+</div>
+<div class="btns"><button type="button" id="copyAll">Copy job sheet</button><button type="button" id="printAll">Print</button><span id="msg" class="mut" role="status"></span></div>
+</section>
+
+<section id="rules"><h2>Rules on the job</h2>
+<div class="grid two">
+<div class="card"><h3>Empty HDPE floats</h3><p class="mut">Ten States 33.3: buoyancy has to be considered, and flotation prevented where high groundwater is expected, which is much of Florida. A gravity sewer bore sits empty in a mud-filled hole after the pull, and an empty pipe lighter than the fluid around it can rise and put a hump in the grade. Ask the engineer how the plan handles it (ballast, fluid weight, fill water during the pull) before you pull.</p></div>
+<div class="card"><h3>No sags, no curves</h3><p class="mut">A low spot holds solids and fails the camera; uniform slope between manholes is the rule (33.44). Sewers 24 in. and smaller are straight between manholes (33.5); curved alignment is only considered for larger pipe, case by case, with compression joints and a steeper slope to keep 2 ft/s (33.5). A bore that drifts off line or grade is a reach to redo or a change for the engineer, not something to hide.</p></div>
+<div class="card"><h3>Separation from water mains</h3><p class="mut">Gravity sewers are laid at least 6 ft (preferably 10 ft) from water mains, 3 ft if the bottom of the water main is at least 6 in. above the top of the gravity sewer, 3 ft from reclaimed lines under Part III or V of Ch. 62-610, and cross under water mains unless there is no alternative. At a crossing the water main is at least 6 in. (preferably 12 in.) above or at least 12 in. below the gravity sewer (62-604.400(2)(g)-(h) adopting 62-555.314(1)(c) and (2)(a)). Smaller distances are Department-approved only. Check yours with the <a href="/water.html#sep">water main separation check</a>. Wells: 100 ft public, 75 ft private (62-604.400(1)(c)).</p></div>
+<div class="card"><h3>Under a canal</h3><p class="mut">Subaqueous sewer lines are buried at least 3 ft below the design or actual bottom of a canal, whichever is deeper, or protected by a concrete cap, sleeve or engineered device, with warning signs on the banks (62-604.400(2)(j)). Use the canal cover check on the <a href="/forcemain.html#sep">force main page</a> and the <a href="/frac.html">frac-out plan</a>.</p></div>
+<div class="card"><h3>Service connections and manholes</h3><p class="mut">Service connections are watertight and do not protrude into the main; saddles must be made for the pipes being joined (33.92). Pipes join manholes with a gasketed flexible watertight connection that allows differential settlement (34.6). Bench slopes are at least 1/2 in. per ft (34.5).</p></div>
+<div class="card"><h3>Permits and start-up</h3><p class="mut">Gravity sewer extensions fall under the same Chapter 62-604 paperwork as force mains: the permittee files Form 62-604.300(3)(a) at least 30 days before construction under the general permit, and the line carries only test water until the completion form is in (62-604.600, 62-604.700). Dates are on the <a href="/forcemain.html#dates">force main page</a>.</p></div>
+</div>
+<p class="mut" style="margin-top:14px">Related: <a href="/forcemain.html">sewer force main bores</a>, <a href="/water.html">water main bores</a>, <a href="/calc.html">bore calculators</a> (pitch, bend radius, pullback), <a href="/pits.html">bore pit &amp; trench safety</a>, <a href="/dailylog.html">daily bore report</a>.</p>
+</section>
+
+<section id="src"><h2>Sources</h2><ul class="mut">
+<li>Great Lakes-Upper Mississippi River Board, <a href="https://www.health.state.mn.us/communities/environment/water/docs/tenstates/tenstatestan2014.pdf" target="_blank" rel="noopener">Recommended Standards for Wastewater Facilities</a> (2014), Chapter 30: 33.1 minimum size, 33.3 buoyancy, 33.41 minimum slopes, 33.42 minimum flow depths, 33.44 uniform slope, 33.45 high velocity, 33.46 steep slope anchors, 33.5 alignment, 33.6 changes in pipe size, 33.85 deflection test, 33.92 service connections, 33.93-33.95 leakage tests, 34.1-34.7 manholes. Named as guidance by Rule 62-604.300(2)(g).</li>
+<li>Rule <a href="https://www.flrules.org/gateway/ruleNo.asp?id=62-604.400" target="_blank" rel="noopener">62-604.400, F.A.C.</a> (effective Oct. 4, 2021): well setbacks (1)(c), separation (2)(g)-(i), subaqueous crossings (2)(j); Rule <a href="https://www.flrules.org/gateway/ruleNo.asp?id=62-555.314" target="_blank" rel="noopener">62-555.314</a> (effective Feb. 26, 2025) for the water main distances it adopts; Rules <a href="https://www.flrules.org/gateway/ruleNo.asp?id=62-604.300" target="_blank" rel="noopener">62-604.300</a>, <a href="https://www.flrules.org/gateway/ruleNo.asp?id=62-604.600" target="_blank" rel="noopener">62-604.600</a> and <a href="https://www.flrules.org/gateway/ruleNo.asp?id=62-604.700" target="_blank" rel="noopener">62-604.700</a> (effective Oct. 4, 2021).</li>
+<li>Formulas: Manning V = (1.486 ÷ n) × R<sup>2/3</sup> × S<sup>1/2</sup> (ft/s, R hydraulic radius in ft, S slope in ft/ft), Q = V × A; full pipe R = D ÷ 4; partly full, with θ = 2·acos(1 − 2y/D): A = D²(θ − sin θ) ÷ 8 and wetted perimeter Dθ ÷ 2, with n held at 0.013 (an estimate; real n varies with depth); 1 cfs = 448.83 gpm. Slope = (upstream invert − downstream invert) ÷ length. Exfiltration allowance = 100 × D (in.) × length ÷ 5,280 × hours ÷ 24 gal. Mandrel = 0.95 × base inside diameter. Inside diameter for DR pipe ≈ OD − 2 × OD ÷ DR (minimum wall); outside diameters are ductile iron (AWWA C151) for DIPS and steel pipe sizes for IPS. All read Dec. 15, 2026.</li>
+</ul></section>
+</main>
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+<script>
+(function(){
+const $=i=>document.getElementById(i);
+const n=(x,d=0)=>Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=id=>{const v=$(id).value.trim();if(v==='')return null;const x=Number(v);return isFinite(x)?x:null};
+// Ten States (2014) 33.41 recommended minimum slopes, ft per 100 ft
+const MINS={8:0.40,10:0.28,12:0.22,15:0.15,18:0.12,21:0.10,24:0.08,27:0.067,30:0.058,33:0.052,36:0.046,39:0.041,42:0.037};
+// outside diameters (in.): ductile iron OD (AWWA C151) for DIPS HDPE; steel pipe OD for IPS HDPE
+const OD={dips:{8:9.05,10:11.10,12:13.20,18:19.50,24:25.80},ips:{8:8.625,10:10.75,12:12.75,18:18,24:24}};
+const NOMS=[8,10,12,15,18,21,24,27,30,33,36,39,42,48,54,60];
+const N=0.013,K=1.486/N,CFS=448.83;
+function full(dIn,S){const D=dIn/12,A=Math.PI*D*D/4,R=D/4,V=K*Math.pow(R,2/3)*Math.sqrt(S);return {A:A,V:V,Q:V*A}}
+function part(dIn,S,y){const D=dIn/12,th=2*Math.acos(1-2*y),A=D*D*(th-Math.sin(th))/8,P=D*th/2,R=A/P,V=K*Math.pow(R,2/3)*Math.sqrt(S);return {A:A,V:V,Q:V*A}}
+function depthFor(dIn,S,Qcfs){let lo=1e-4,hi=0.938;if(part(dIn,S,hi).Q<Qcfs)return null;for(let i=0;i<80;i++){const m=(lo+hi)/2;if(part(dIn,S,m).Q<Qcfs)lo=m;else hi=m}return (lo+hi)/2}
+function idFor(pipe,nom,dr){const od=OD[pipe]&&OD[pipe][nom];if(!od)return null;return {od:od,id:od-2*od/dr,wall:od/dr}}
+let cur={};
+// 1. slope and velocity
+function slope(o){if(!(o.id>0)||!(o.s>0))return null;const S=o.s/100;const f=full(o.id,S);const r={f:f,qgpm:f.Q*CFS,min:MINS[o.nom]!=null?MINS[o.nom]:null,big:o.nom>=48};
+r.vmin=r.big?3:2;r.vlow=f.V<r.vmin;r.vhigh=f.V>10;r.anchor=o.s>=20;r.small=o.nom<8;
+r.below=r.min!=null&&o.s<r.min-1e-9;
+if(o.q>0){const y=depthFor(o.id,S,o.q/CFS);r.y=y;if(y!=null){r.vp=part(o.id,S,y).V;r.shallow=y<0.3}else r.sur=true}
+return r}
+function runSlope(){const p=$('gPipe').value,nom=Number($('gNom').value);const isId=p==='id';$('gDrBox').hidden=isId;$('gIdBox').hidden=!isId;
+let o={nom:nom,s:num('gS'),q:num('gQ')},h='<h3>Result</h3>',pipe=null;
+if(isId)o.id=num('gId');else{pipe=idFor(p,nom,Number($('gDr').value));if(pipe){o.id=pipe.id;o.od=pipe.od;o.wall=pipe.wall}}
+cur.id=o.id||null;cur.od=o.od||null;cur.nom=nom;
+if(!isId&&!pipe){$('gOut').innerHTML=h+'<p class="mut">No '+(p==='dips'?'DIPS':'IPS')+' size is listed here for a '+nom+' in. sewer. Pick 8, 10, 12, 18 or 24, or choose "enter the inside diameter".</p>';cur.res=null;return}
+const r=slope(o);if(!r){$('gOut').innerHTML=h+'<p class="mut">Enter the inside diameter and the slope.</p>';cur.res=null;return}
+if(pipe)h+='<p>OD '+n(o.od,3)+' in., minimum wall '+n(o.wall,3)+' in., inside diameter about <b>'+n(o.id,2)+' in.</b> (estimate; use the maker\'s average ID when you have it).</p>';
+if(r.min!=null)h+='<p>Ten States minimum for '+nom+' in.: <b>'+n(r.min,3)+' ft per 100 ft</b>. Design slope '+n(o.s,3)+': <b class="'+(r.below?'flag':'ok')+'">'+(r.below?'flatter than the recommended minimum':'meets or is steeper than the minimum')+'</b> (33.41).'+(r.below?' Only allowable under 33.42 (design average flow at least 0.3 of the diameter deep, plus the utility\'s written maintenance assurance). That is the engineer\'s call.':'')+'</p>';
+else if(r.big)h+='<p>48 in. and larger: no table slope; the pipe must give at least 3.0 ft/s flowing full (33.41).</p>';
+h+='<p>Flowing full (Manning, n = 0.013): <b class="'+(r.vlow||r.vhigh?'flag':'ok')+'">'+n(r.f.V,2)+' ft/s</b>, capacity about '+n(r.qgpm)+' gpm ('+n(r.f.Q,2)+' cfs). '+(r.vlow?'Below '+r.vmin+'.0 ft/s full: does not meet 33.41 with this inside diameter. An inside diameter smaller than the nominal size (thick-wall HDPE, for example) lowers the full-flow velocity; ask the engineer.':r.vhigh?'Over 10 ft/s: needs scour and displacement protection (33.45).':'At least '+r.vmin+'.0 ft/s full (33.41).')+'</p>';
+if(r.y!=null)h+='<p>At '+n(o.q)+' gpm design average flow: about <b>'+n(r.y*100)+'% full</b> by depth, '+n(r.vp,2)+' ft/s (estimate, n held constant).'+(r.below?(r.shallow?' <span class="flag">Under 0.3 depth: the 33.42 reduced-slope condition is not met.</span>':' <span class="ok">At least 0.3 depth (33.42 condition).</span>'):'')+'</p>';
+if(r.sur)h+='<p class="flag">'+n(o.q)+' gpm is more than this pipe carries at this slope flowing full: it would surcharge. Check the flow and size with the engineer.</p>';
+if(r.small)h+='<p class="flag">Under 8 in.: a public gravity sewer carrying raw wastewater is at least 8 in. (33.1).</p>';
+if(r.anchor){const a=o.s>=50?16:o.s>=35?24:36;h+='<p class="flag">'+n(o.s,1)+'% slope: anchor with concrete or equal, not over '+a+' ft center to center (33.46).</p>'}
+$('gOut').innerHTML=h;cur.res=r;cur.s=o.s;cur.min=r.min;
+if(!$('tId').value)runTest()}
+// 2. grade sheet
+function grade(o){if(o.up==null||o.dn==null||!(o.L>0))return null;const drop=o.up-o.dn,s=drop/o.L*100;const r={drop:drop,s:s,rows:[]};
+const step=o.step>0?o.step:o.L;const per=drop/o.L*step;r.per=per;
+for(let x=0;x<o.L+1e-9;x+=step){r.rows.push({x:x,inv:o.up-drop*x/o.L})}if(r.rows[r.rows.length-1].x<o.L-1e-9)r.rows.push({x:o.L,inv:o.dn});
+if(o.min!=null){r.mindrop=o.min/100*o.L;r.margin=(drop-r.mindrop)*12}
+if(o.tol>0)r.worst=(drop-2*o.tol/12)/o.L*100;
+if(o.id>0){const crownOut=(o.id+(o.od?(o.od-o.id)/2:0))/12;if(o.gu!=null)r.cu=o.gu-(o.up+crownOut);if(o.gd!=null)r.cd=o.gd-(o.dn+crownOut);r.du=o.gu!=null?o.gu-o.up:null;r.dd=o.gd!=null?o.gd-o.dn:null}
+const lim=o.nom!=null?(o.nom<=15?400:o.nom<=30?500:null):null;r.lim=lim;r.over=lim!=null&&o.L>lim;r.over600=o.L>600;
+return r}
+function runGrade(){const o={up:num('rUp'),dn:num('rDn'),L:num('rL'),step:num('rStep'),tol:num('rTol'),gu:num('rGu'),gd:num('rGd'),min:cur.min!=null?cur.min:null,id:cur.id,od:cur.od,nom:cur.nom};
+const r=grade(o);let h='<h3>Result</h3>';if(!r){$('rOut').innerHTML=h+'<p class="mut">Enter both inverts and the run length.</p>';$('rTbl').innerHTML='';cur.g=null;return}
+if(r.drop<=0)h+='<p class="flag">The downstream invert is not lower than the upstream invert: this reach has no fall or runs uphill. Check the elevations.</p>';
+h+='<p>Fall '+n(r.drop,2)+' ft over '+n(o.L)+' ft = <b>'+n(r.s,3)+'% grade</b> ('+n(r.s,3)+' ft per 100 ft), '+n(r.per*12,2)+' in. of drop every '+n(o.step||o.L)+' ft. Hold this grade the whole reach (uniform slope, 33.44).</p>';
+if(o.min!=null&&r.drop>0){h+='<p>Ten States minimum for '+o.nom+' in. needs '+n(r.mindrop,2)+' ft of fall here. '+(r.margin>=-0.01?'<span class="ok">Grade margin about '+n(Math.max(0,r.margin),1)+' in.</span> That is how far the whole downstream end could come in high before the reach is flatter than the minimum (estimate).':'<span class="flag">The plan grade is '+n(-r.margin,1)+' in. short of the minimum fall</span>; make sure the engineer has accepted it (33.42).')+'</p>'}
+if(r.worst!=null&&r.drop>0)h+='<p>If the upstream end comes in '+n(o.tol,2)+' in. low and the downstream end '+n(o.tol,2)+' in. high, the as-built grade would be about <b class="'+(o.min!=null&&r.worst<o.min-1e-9?'flag':'ok')+'">'+n(r.worst,3)+'%</b>'+(o.min!=null?(r.worst<o.min-1e-9?', flatter than the '+n(o.min,3)+'% minimum: tighten up or ask the engineer':', still at or above the '+n(o.min,3)+'% minimum'):'')+' (estimate; a sag between stations is a separate problem and fails the camera).</p>';
+if(r.du!=null)h+='<p>Upstream manhole: '+n(r.du,2)+' ft ground to invert'+(r.cu!=null?', about '+n(r.cu,2)+' ft of cover over the pipe':'')+'.</p>';
+if(r.dd!=null)h+='<p>Downstream manhole: '+n(r.dd,2)+' ft ground to invert'+(r.cd!=null?', about '+n(r.cd,2)+' ft of cover over the pipe':'')+'.</p>';
+if(r.lim!=null)h+='<p>Manhole spacing: '+n(o.L)+' ft. '+(r.over?'<span class="flag">Over the '+r.lim+' ft limit for '+o.nom+' in. sewers (34.1)</span>'+(r.over600?'; over 600 ft as well.':'. Up to 600 ft only where approved for the utility\'s cleaning equipment.'):'<span class="ok">Within '+r.lim+' ft (34.1).</span>')+'</p>';
+$('rOut').innerHTML=h;
+const ctr=cur.id>0?cur.id/24:null;let t='<h3>Grade sheet</h3><table class="lg"><thead><tr><th scope="col">Station (ft from upstream MH)</th><th scope="col">Target invert (ft)</th>'+(ctr!=null?'<th scope="col">Pipe centerline (ft)</th>':'')+'<th scope="col">Below upstream invert (in.)</th></tr></thead><tbody>';
+r.rows.forEach(w=>{t+='<tr><td>'+n(w.x,1)+'</td><td>'+n(w.inv,2)+'</td>'+(ctr!=null?'<td>'+n(w.inv+ctr,2)+'</td>':'')+'<td>'+n((o.up-w.inv)*12,1)+'</td></tr>'});
+t+='</tbody></table><p class="mut">Straight-line interpolation between the plan inverts. Ground is not interpolated: the locator depth at each station is ground there minus the centerline elevation. Pipe centerline uses the inside diameter from section 1.</p>';
+$('rTbl').innerHTML=t;cur.g={o:o,r:r}}
+// 3. manhole
+function mh(o){if(o.inv==null||o.out==null)return null;const r={diff:(o.inv-o.out)*12};r.drop=r.diff>=24;r.neg=r.diff<0;
+if(o.di>0&&o.do>0&&o.do>o.di){r.need=o.inv-0.8*(o.do-o.di)/12;r.match=o.out<=r.need+1e-9}return r}
+function runMh(){const o={inv:num('mIn'),out:num('mOut'),di:num('mDi'),do:num('mDo')};const r=mh(o);let h='<h3>Result</h3>';
+if(!r){$('mOutR').innerHTML=h+'<p class="mut">Enter both inverts.</p>';return}
+if(r.neg)h+='<p class="flag">The outlet invert is higher than the incoming invert: flow would back up. Check the elevations.</p>';
+else h+='<p>Incoming sewer enters <b>'+n(r.diff,1)+' in.</b> above the outlet invert. '+(r.drop?'<span class="flag">24 in. or more: a drop pipe is required, preferably an outside drop encased in concrete; an inside drop is secured to the wall with cleaning access and needs a larger manhole (34.2, 34.3).</span>':'<span class="ok">Under 24 in.: no drop pipe; fillet the invert so solids do not settle (34.2).</span>')+'</p>';
+if(r.need!=null)h+='<p>Size change '+n(o.di)+' to '+n(o.do)+' in.: with the 0.8 depth points level, the outlet invert would be about <b>'+n(r.need,2)+' ft</b> or lower (approximate method, 33.6). '+(r.match?'<span class="ok">The outlet invert is at or below that.</span>':'<span class="flag">The outlet invert is above that; ask the engineer.</span>')+'</p>';
+else if(o.do>0&&o.di>0&&o.do<o.di)h+='<p class="mut">The outgoing pipe is smaller than the incoming one. Ten States 33.6 allows that only for extensions sized for future flow, with a flow channel that limits turbulence; confirm it is on the plans.</p>';
+$('mOutR').innerHTML=h}
+// 4. tests
+const DAY=864e5;
+function fmt(d){return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}
+function pd(v){if(!v)return null;const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)}
+function test(o){const r={};if(o.id>0){r.mand=0.95*o.id;r.def=0.05*o.id}if(o.bf)r.when=new Date(o.bf.getFullYear(),o.bf.getMonth(),o.bf.getDate()+30);
+if(o.L>0&&o.D>0){r.day=100*o.D*o.L/5280;if(o.H>0){r.allow=r.day*o.H/24;if(o.M!=null)r.pass=o.M<=r.allow}}r.lowhead=o.head!=null&&o.head<2;return r}
+function runTest(){const own=num('tId');const o={id:own!=null?own:cur.id,bf:pd($('tBf').value),L:num('tL'),D:num('tD'),H:num('tH'),head:num('tHead'),M:num('tM')};const r=test(o);let h='<h3>Result</h3>';
+if(r.mand!=null)h+='<p>Mandrel or ball at least <b>'+n(r.mand,2)+' in.</b> (95% of '+n(o.id,2)+' in.'+(own==null?', the estimated ID from section 1; use the base or average ID from the pipe\'s ASTM standard':'')+'). Deflection limit 5% = '+n(r.def,2)+' in. (33.85).</p>';
+if(r.when)h+='<p>Earliest deflection test: <b>'+fmt(r.when)+'</b>, 30 days after final backfill (33.85(a)).</p>';
+if(r.day!=null)h+='<p>Exfiltration or infiltration allowance: 100 × '+n(o.D)+' in. × '+n(o.L)+' ft ÷ 5,280 = <b>'+n(r.day,2)+' gal per day</b>'+(r.allow!=null?', <b>'+n(r.allow,2)+' gal</b> over '+n(o.H,1)+' h':'')+' (33.94).</p>';
+if(r.pass!=null)h+='<p class="'+(r.pass?'ok':'flag')+'">'+n(o.M,2)+' gal measured: '+(r.pass?'within the allowance.':'more than the allowance: find the leak and retest.')+'</p>';
+if(r.lowhead)h+='<p class="flag">Under 2 ft of positive head: Ten States 33.94 calls for at least 2 ft.</p>';
+if(h==='<h3>Result</h3>')h+='<p class="mut">Enter the inside diameter, backfill date or test section.</p>';
+h+='<p class="mut">Your spec may set a tighter limit, a different duration or an air test (ASTM F1417 for plastic pipe). Follow it.</p>';
+$('tOut').innerHTML=h;cur.t=r}
+function sheet(){const t=['Bore411 gravity sewer job sheet ('+new Date().toLocaleDateString('en-US')+')'];
+[['Slope & velocity','gOut'],['Grade','rOut'],['Manhole','mOutR'],['Tests','tOut']].forEach(([k,id])=>{t.push('','== '+k+' ==',$(id).innerText.replace(/^Result\s*/,'').trim())});
+if(cur.g){t.push('','== Grade sheet (station ft / target invert ft) ==');cur.g.r.rows.forEach(w=>t.push(n(w.x,1)+'\t'+n(w.inv,2)))}
+t.push('','Planning aid only; estimates from the formulas shown. Approved plans, utility spec and permit govern. bore411.com/gravity.html');return t.join('\n')}
+function msg(s){$('msg').textContent=s;setTimeout(()=>{$('msg').textContent=''},2500)}
+function copy(txt){const ok=()=>msg('Copied.');if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,()=>msg('Copy failed.'));else{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){msg('Copy failed.')}ta.remove()}}
+$('gNom').innerHTML=NOMS.map(k=>'<option'+(k===8?' selected':'')+'>'+k+'</option>').join('');
+const all=()=>{runSlope();runGrade();runTest()};
+['gNom','gPipe','gDr','gId','gS','gQ'].forEach(i=>{$(i).addEventListener('input',all);$(i).addEventListener('change',all)});
+['rUp','rDn','rL','rStep','rTol','rGu','rGd'].forEach(i=>{$(i).addEventListener('input',runGrade);$(i).addEventListener('change',runGrade)});
+['mIn','mOut','mDi','mDo'].forEach(i=>{$(i).addEventListener('input',runMh);$(i).addEventListener('change',runMh)});
+['tId','tBf','tL','tD','tH','tHead','tM'].forEach(i=>{$(i).addEventListener('input',runTest);$(i).addEventListener('change',runTest)});
+$('copyAll').addEventListener('click',()=>copy(sheet()));$('printAll').addEventListener('click',()=>window.print());
+all();runMh();
+window.B411gs={full:full,part:part,depthFor:depthFor,slope:slope,grade:grade,mh:mh,test:test,sheet:sheet,idFor:idFor};
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
