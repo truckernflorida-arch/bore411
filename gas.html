@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natural gas main &amp; service bores in Florida: PE design pressure, cover, weak link &amp; test — Bore411</title><meta name="description" content="Free tool for Florida HDD crews boring natural gas mains and service lines: 49 CFR 192.121 PE design pressure and DF 0.40 check, 192.327 and 192.361 minimum cover, 192.329 weak link check, 192.513 test pressure window, and Florida PSC Chapter 25-12 inspection and notice rules. Stays in your browser.">
+<link rel="canonical" href="https://bore411.com/gas.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Natural gas main &amp; service bores in Florida: PE design pressure, cover, weak link &amp; test — Bore411"><meta property="og:description" content="PE design pressure (192.121), minimum cover (192.327, 192.361), weak link (192.329) and plastic pipe test pressure (192.513) checks for natural gas bores in Florida, with PSC Chapter 25-12 rules. Free, stays in your browser."><meta property="og:url" content="https://bore411.com/gas.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}.ck label{display:block;margin:6px 0}.ck input[type=checkbox]{width:auto;margin-right:6px}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row3{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}.tbl{overflow-x:auto}
+@media print{.apwa,header.top,footer,.btns,.warn{display:none!important}input,select{border:1px solid #999;background:#fff;color:#111}body{background:#fff;color:#111}.card{background:#fff;color:#111;border-color:#999}}</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header></div>
+<main class="wrap"><section style="border-top:0"><h1>Natural gas main &amp; service bores: design pressure, cover, weak link &amp; test</h1>
+<p class="mut">New natural gas mains and service lines are commonly polyethylene (PE) pipe, and many go in by directional bore. The federal gas pipeline safety rules, <b>49 CFR Part 192</b>, set the minimum cover, the PE pressure rating formula, the weak link on the pullback and the test pressure, and the Florida Public Service Commission adopts Part 192 in <b>Rule 25-12.005, F.A.C.</b> and adds its own construction rules in Chapter 25-12. The gas utility (the "operator") owns the compliance, the construction specifications and the inspection; the bore contractor works to them. This page puts the numbers a bore crew needs in one place so you can check a bid or a plan before you mobilize. Water and sewer have their own pages: <a href="/water.html">water mains</a>, <a href="/forcemain.html">force mains</a>, <a href="/gravity.html">gravity sewer</a>.</p>
+<div class="warn"><b>Planning aid, not an engineering design or legal advice.</b> The operator's written construction specifications (Rule 25-12.020), its operator qualification program and the approved plans come first; where they say more, do what they say. Florida adopted the Oct. 1, 2023 edition of Part 192; this page quotes the current eCFR text (up to date as of Dec. 14, 2026) and the sections used here read the same in both, except that the current Table 1 in 192.121 adds a 1&#188;&#8243; CTS row (0.121 in.). Customer piping past the outlet of the meter is not a Part 192 service line (192.3).</div>
+</section>
+
+<section id="pe"><h2>1. PE design pressure &amp; wall check</h2>
+<p class="mut">49 CFR 192.121(a): design pressure <b>P = 2S ÷ (SDR − 1) × DF</b> (or 2St ÷ (D − t) × DF), with S the hydrostatic design basis (HDB) at the pipe's temperature. DF is at most <b>0.32</b>, and the design pressure of plastic pipe in a distribution system may not exceed <b>100 psig</b> ((b)(1)). PE pipe made <b>on or after Jan. 22, 2019</b> may use <b>DF 0.40</b> if it is PE2708 or PE4710, 24 in. or smaller, the design pressure does not exceed <b>125 psig</b>, and the wall is at least the Table 1 minimum ((c)(2)). Older PE2406 or PE3408 pipe made July 14, 2004 to Jan. 21, 2019 has its own 125 psig path in (c)(1); this tool does not cover it. Minimum wall for any plastic pipe is <b>0.062 in.</b> ((b)(3)).</p>
+<div class="grid two">
+<div class="card fields"><h3>Pipe</h3>
+<label for="pSize">Size (IPS or CTS)</label><select id="pSize"></select>
+<label for="pMat">Material (from the print line)</label><select id="pMat">
+<option value="PE2708">PE2708 (MDPE, yellow gas pipe), HDB 1,250 psi at 73 °F</option>
+<option value="PE4710" selected>PE4710 (HDPE), HDB 1,600 psi at 73 °F</option>
+<option value="other">Other: I'll type the HDB</option></select>
+<label for="pHdb">HDB at the pipe temperature (psi, optional; overrides the 73 °F value)</label><input id="pHdb" type="number" min="0" step="10" inputmode="decimal" placeholder="from the pipe maker's sheet">
+<div class="row3"><div><label for="pSdr">SDR</label><select id="pSdr"><option>7</option><option>9</option><option>9.3</option><option>9.7</option><option>10</option><option selected>11</option><option>11.5</option><option>13.5</option><option>17</option><option>21</option></select></div><div><label for="pWall">Min. wall (in., optional)</label><input id="pWall" type="number" min="0" step="0.001" inputmode="decimal" placeholder="from the print line"></div></div>
+<label for="pMade">Pipe made</label><select id="pMade"><option value="new" selected>On or after Jan. 22, 2019</option><option value="old">Before Jan. 22, 2019 (or not known)</option></select>
+</div>
+<div class="card res" id="pOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="cover"><h2>2. Cover &amp; clearance check</h2>
+<p class="mut">Cover is measured to the top of the pipe. 192.327(b): a buried <b>main</b> needs at least <b>24 in.</b> of cover; less only where an underground structure is in the way and the pipe gets extra protection for the loads ((c)), or where state or local law sets a smaller cover for common-trench mains ((d)). 192.361(a): a <b>service line</b> needs <b>12 in.</b> on private property and <b>18 in.</b> in streets and roads. 192.327(a): a <b>transmission line</b> needs 30 in. (18 in. in consolidated rock) in Class 1 locations and 36 in. (24 in. rock) in Class 2, 3 and 4 locations and in drainage ditches of public roads and railroad crossings. 192.327(e): any pipe in a navigable river, stream or harbor needs 48 in. in soil or 24 in. in rock below the natural bottom. Permits often ask for more (see <a href="/permits.html">ROW permits</a> and <a href="/marks.html">marks &amp; cover</a>).</p>
+<div class="grid two">
+<div class="card fields"><h3>Bore</h3>
+<label for="cType">Line and location</label><select id="cType">
+<option value="main" selected>Main (distribution)</option>
+<option value="svcSt">Service line in a street or road</option>
+<option value="svcPr">Service line on private property</option>
+<option value="t1">Transmission line, Class 1 location</option>
+<option value="t234">Transmission line, Class 2, 3 or 4 location</option>
+<option value="tDitch">Transmission line, public road drainage ditch or railroad crossing</option>
+<option value="nav">Any pipe under a navigable river, stream or harbor</option></select>
+<label for="cRock">Ground</label><select id="cRock"><option value="soil" selected>Normal soil</option><option value="rock">Consolidated rock</option></select>
+<label for="cCov">Planned cover at the shallowest point (in.)</label><input id="cCov" type="number" min="0" step="1" inputmode="decimal" value="36">
+<label for="cClr">Clearance to the nearest other underground structure or utility (in., optional)</label><input id="cClr" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. 12">
+<div class="ck"><label><input type="checkbox" id="cBldg">Part of the line goes under a building</label><label><input type="checkbox" id="cHeat">Runs near a heat source (steam, buried high-voltage cable bank, hot process line)</label></div>
+</div>
+<div class="card res" id="cOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="pull"><h2>3. Pullback: weak link &amp; tracer wire</h2>
+<p class="mut">192.329(b): plastic pipe and components pulled through the ground by trenchless methods must use a <b>weak link</b>, "a device or method ... to ensure that damage will not occur to the pipeline by exceeding the maximum tensile stresses allowed" (192.3). That means the weak link (for example a breakaway swivel or shear pins rated for the pipe) lets go before the pull force reaches the pipe's safe pull. Get the pipe's safe pull from the maker, or estimate it for a given DR on the <a href="/calc.html">bore calculators</a> safe pull card, then check your weak link rating here. 192.329(a): the operator must take practicable steps to give enough clearance from other utilities and structures for installation and maintenance.</p>
+<div class="grid two">
+<div class="card fields"><h3>Pull</h3>
+<label for="wSafe">Pipe safe pull (lb, from the maker or the calculator)</label><input id="wSafe" type="number" min="0" step="10" inputmode="decimal" placeholder="e.g. 4,000">
+<label for="wLink">Weak link rated break load (lb)</label><input id="wLink" type="number" min="0" step="10" inputmode="decimal" placeholder="from the swivel or pin chart">
+<label for="wEst">Your estimated pull for this bore (lb, optional)</label><input id="wEst" type="number" min="0" step="10" inputmode="decimal" placeholder="e.g. 2,500">
+</div>
+<div class="card res" id="wOut" aria-live="polite"></div>
+</div>
+<div class="grid two" style="margin-top:14px">
+<div class="card"><h3>Tracer wire</h3><p class="mut">Plastic pipe that is not encased needs a conducting wire or other way to locate it (192.321(e), and for service lines 192.361(g)). The wire <b>may not be wrapped around the pipe</b>, contact with the pipe should be kept down, and it must resist corrosion (coated copper or another way). Florida Rule 25-12.021(3): every underground plastic pipeline needs positive location, and a wire subject to corrosion must be insulated. Pull it with the product, not twisted around it, and check continuity before the tie-ins.</p></div>
+<div class="card"><h3>Casings and the pipe itself</h3><p class="mut">Plastic going into a casing is protected at every entrance and exit, and its leading end is closed before insertion (192.321(f)). Plastic pipe is installed to keep shear and tensile stress down (192.321(c)). Florida limits casings on metal pipelines to where the installation needs one or a government authority requires it (25-12.029). 192.325(c): plastic needs enough clearance from, or insulation against, any heat source that could impair it.</p></div>
+</div>
+</section>
+
+<section id="test"><h2>4. Pressure test window (plastic)</h2>
+<p class="mut">192.513: each segment of plastic pipeline is tested so the procedure finds every potentially hazardous leak. Test pressure is at least <b>150% of the maximum operating pressure or 50 psig, whichever is greater</b>, and no more than <b>2.5 times the design pressure</b> from 192.121 at a temperature not below the pipe temperature during the test. The plastic may not be over <b>100 °F</b> during the test (or the temperature its long-term strength was rated at, if higher). Part 192 does not set a test duration for plastic pipe; use the operator's procedure. Test records are kept at least <b>5 years</b> (192.517(b)). For comparison, steel and other non-plastic mains run at 1 psig or more are tested to at least 90 psig (192.509), and non-plastic service lines to 50 or 90 psig by pressure (192.511).</p>
+<div class="grid two">
+<div class="card fields"><h3>Test</h3>
+<label for="tMop">Maximum operating pressure of the line (psig, from the operator)</label><input id="tMop" type="number" min="0" step="1" inputmode="decimal" value="60">
+<label for="tP">Design pressure (psig; filled from section 1 if blank)</label><input id="tP" type="number" min="0" step="1" inputmode="decimal" placeholder="from section 1">
+<label for="tT">Pipe temperature during the test (°F, optional)</label><input id="tT" type="number" step="1" inputmode="decimal" placeholder="e.g. 85">
+<label for="tSet">Test pressure you plan to use (psig, optional)</label><input id="tSet" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. 100">
+</div>
+<div class="card res" id="tOut" aria-live="polite"></div>
+</div>
+<div class="btns"><button type="button" id="copyAll">Copy job sheet</button><button type="button" id="printAll">Print</button><span id="msg" class="mut" role="status"></span></div>
+</section>
+
+<section id="rules"><h2>People &amp; paperwork</h2>
+<div class="grid two">
+<div class="card"><h3>Operator qualification (OQ)</h3><p class="mut">Part 192 Subpart N: each operator has a written qualification program for <b>covered tasks</b> (operations and maintenance tasks on the pipeline that Part 192 requires and that affect its integrity, 192.801). Individuals doing covered tasks must be evaluated and qualified, or directed and observed by a qualified individual (192.805(b)-(c)). Which tasks are covered is the operator's call, so ask for the list and the qualifications it expects from your crew before you bid.</p></div>
+<div class="card"><h3>Fusion joiners</h3><p class="mut">No one makes a plastic joint without being qualified under the joining procedure: training or experience plus a specimen joint that passes the inspection and test (192.285(a)-(b)). Requalify once each calendar year at intervals of no more than <b>15 months</b>, or after a production joint fails a 192.513 test (192.285(c)). Florida Rule 25-12.021(1) requires a qualified joining procedure for each resin and fitting type, with joiner qualification verified by destructive testing for fusion joints.</p></div>
+<div class="card"><h3>Inspection (Florida)</h3><p class="mut">Rule 25-12.030: every weld and fusion is inspected before the pipeline is installed or used, by a qualified inspector who may work for the utility or the contractor (and may be the joiner). Gas <b>mains</b> are inspected before installation by a qualified inspector employed or designated by the utility who <b>may not be employed or designated by the contractor</b>. The utility keeps the record: joiner, inspector, size, material, location, date and defects (25-12.030(4)).</p></div>
+<div class="card"><h3>Notice to the PSC</h3><p class="mut">Rule 25-12.082: the operator gives the Commission written notice at least <b>15 days</b> before major construction of pipeline at least <b>2 in.</b> in diameter and <b>2,000 ft</b> or longer, with size, location and timing. It is the utility's filing, but it can set your start date. Rule 25-12.008(1)(b): new pipe is not placed in service until it is inspected and found to meet the construction specifications.</p></div>
+<div class="card"><h3>Under buildings</h3><p class="mut">Where practicable, no gas pipeline goes under a building (25-12.024). Where it must, it is encased, sealed and vented so leaking gas is contained or vented to a safe place. A service line under a building is in a gas-tight conduit, sealed, with a vent above grade if both ends are sealed (192.361(f)).</p></div>
+<div class="card"><h3>Before you dig or bore</h3><p class="mut">Call 811 and wait for the marks under Chapter 556, F.S. (see the <a href="/tools.html">811 calculator</a>), pothole crossings, and keep the bore path clear of existing gas lines by the operator's required distance. Drug and alcohol testing rules in 49 CFR Part 199 are also adopted in Rule 25-12.005; ask the operator what its program needs from your crew.</p></div>
+</div>
+<p class="mut" style="margin-top:14px">Related: <a href="/calc.html">bore calculators</a> (safe pull, bend radius, pullback), <a href="/water.html">water main bores</a>, <a href="/forcemain.html">sewer force main bores</a>, <a href="/frac.html">frac-out plan</a>, <a href="/pits.html">bore pit &amp; trench safety</a>, <a href="/dailylog.html">daily bore report</a>, <a href="/licenses.html">licensing</a>.</p>
+</section>
+
+<section id="src"><h2>Sources</h2><ul class="mut">
+<li>49 CFR Part 192 on <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192" target="_blank" rel="noopener">eCFR</a> (up to date as of Dec. 14, 2026; compared with the Oct. 1, 2023 edition): 192.3 definitions (main, service line, transmission line, weak link), 192.121 design of plastic pipe (formula, DF, 100 psig limit, (c)(2) DF 0.40 and Table 1), 192.285 joiner qualification, 192.321 installation of plastic pipe, 192.325 underground clearance, 192.327 cover, 192.329 trenchless installation of plastic pipe, 192.361 service line installation, 192.509, 192.511 and 192.513 test requirements, 192.517 records, 192.801-192.805 operator qualification.</li>
+<li>Florida Public Service Commission, <a href="https://www.flrules.org/gateway/ChapterHome.asp?Chapter=25-12" target="_blank" rel="noopener">Chapter 25-12, F.A.C.</a>: 25-12.005 (adopts 49 CFR Parts 191, 192 and 199, Oct. 1, 2023 editions; amended May 12, 2025), 25-12.008, 25-12.020, 25-12.021, 25-12.024, 25-12.029, 25-12.030 and 25-12.082.</li>
+<li>HDB values at 73 °F (PPI-listed, used as defaults only): PE2708 1,250 psi and PE4710 1,600 psi, from Chevron Phillips Performance Pipe, <a href="https://www.cpchem.com/sites/default/files/2024-03/PP%20310%20Gas%20Brochure_%20Dec2023.pdf" target="_blank" rel="noopener">PP 310 Gas Piping Systems</a> (Sept. 2023), Table 2. At pipe temperatures above 73 °F the HDB can be lower; type the maker's value.</li>
+<li>Formulas: P = 2 × HDB ÷ (SDR − 1) × DF, or with a typed wall, SDR = OD ÷ t. Outside diameters: IPS sizes per steel pipe OD (0.840 in. for 1/2 in. through 24.000 in.), CTS sizes 1/8 in. over nominal (0.625 in. for 1/2 in. CTS). Wall from SDR = OD ÷ SDR (a 0.001 in. rounding allowance is used against Table 1). Minimum test = max(1.5 × MOP, 50); maximum test = 2.5 × the design pressure after the 100 or 125 psig limit (the lower reading; ask the operator if it uses the formula value). All read Dec. 16, 2026.</li>
+</ul></section>
+</main>
+
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+<script>
+(function(){
+const $=i=>document.getElementById(i);
+const num=i=>{const v=parseFloat($(i).value);return isFinite(v)?v:null};
+const n=(v,d)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+// size: label, OD in., nominal in., Table 1 min wall (192.121(c)(2)(iv))
+const SIZES=[['1/2" CTS',0.625,0.5,0.090],['3/4" CTS',0.875,0.75,0.090],['1" CTS',1.125,1,0.099],['1-1/4" CTS',1.375,1.25,0.121],
+['1/2" IPS',0.840,0.5,0.090],['3/4" IPS',1.050,0.75,0.095],['1" IPS',1.315,1,0.119],['1-1/4" IPS',1.660,1.25,0.151],['1-1/2" IPS',1.900,1.5,0.173],
+['2" IPS',2.375,2,0.216],['3" IPS',3.500,3,0.259],['4" IPS',4.500,4,0.265],['6" IPS',6.625,6,0.315],['8" IPS',8.625,8,0.411],['10" IPS',10.750,10,0.512],['12" IPS',12.750,12,0.607],
+['16" IPS',16,16,0.762],['18" IPS',18,18,0.857],['20" IPS',20,20,0.952],['22" IPS',22,22,1.048],['24" IPS',24,24,1.143]];
+const HDB={PE2708:1250,PE4710:1600};
+function design(o){const s=SIZES[o.size];const od=s[1];let t,sdr;
+ if(o.wall>0){t=o.wall;sdr=od/t}else{sdr=o.sdr;t=od/sdr}
+ const hdb=o.hdb>0?o.hdb:(HDB[o.mat]||null);if(!hdb)return{err:'Type the HDB for this material.'};
+ const tableOk=t>=s[3]-0.001;const minOk=t>=0.062-1e-9;
+ const elig=o.made==='new'&&(o.mat==='PE2708'||o.mat==='PE4710')&&s[2]<=24&&tableOk;
+ const df=elig?0.40:0.32;const raw=2*hdb/(sdr-1)*df;const cap=elig?125:100;const p=Math.min(raw,cap);
+ return{label:s[0],od:od,t:t,sdr:sdr,hdb:hdb,df:df,raw:raw,cap:cap,p:p,capped:raw>cap,elig:elig,tableOk:tableOk,tmin:s[3],minOk:minOk}}
+let cur={};
+function runP(){const o={size:+$('pSize').value,mat:$('pMat').value,hdb:num('pHdb'),sdr:parseFloat($('pSdr').value),wall:num('pWall'),made:$('pMade').value};
+ const r=design(o);cur.p=r;const out=$('pOut');
+ if(r.err){out.innerHTML='<p class="flag">'+r.err+'</p>';runT();return}
+ let h='<p><b>'+r.label+'</b>, OD '+r.od.toFixed(3)+' in., SDR '+(Math.round(r.sdr*100)/100)+', wall '+r.t.toFixed(3)+' in., HDB '+n(r.hdb)+' psi.</p>';
+ h+='<p>Formula: 2 × '+n(r.hdb)+' ÷ ('+(Math.round(r.sdr*100)/100)+' − 1) × '+r.df.toFixed(2)+' = <b>'+n(r.raw,1)+' psig</b>.</p>';
+ h+='<p>Design pressure: <b class="ok">'+n(r.p,0)+' psig</b>'+(r.capped?' (limited to '+r.cap+' psig by 192.121'+(r.elig?'(c)(2)(i)':'(b)(1)')+')':'')+'.</p><ul>';
+ h+='<li>'+(r.elig?'<span class="ok">DF 0.40 applies</span> (192.121(c)(2)): made on/after Jan. 22, 2019, '+o.mat+', 24 in. or smaller, wall at or over the Table 1 minimum of '+r.tmin.toFixed(3)+' in.':'<span class="flag">DF 0.32 used.</span> DF 0.40 needs pipe made on/after Jan. 22, 2019, PE2708 or PE4710, and a wall of at least '+r.tmin.toFixed(3)+' in. for this size (Table 1).')+'</li>';
+ if(!r.tableOk)h+='<li class="flag">Wall '+r.t.toFixed(3)+' in. is under the Table 1 minimum of '+r.tmin.toFixed(3)+' in. for '+r.label+'.</li>';
+ if(!r.minOk)h+='<li class="flag">Wall under the 0.062 in. minimum for plastic pipe (192.121(b)(3)).</li>';
+ if(!(o.hdb>0))h+='<li>HDB is the 73 °F listed value. Florida ground and a pipe lying in the sun run warmer; if the pipe will operate above 73 °F, type the maker\'s HDB at that temperature.</li>';
+ h+='</ul>';out.innerHTML=h;runT()}
+function cover(type,rock,cov){const R=rock==='rock';const M={main:[24,24,'192.327(b): mains 24 in.; less only with extra protection where a structure is in the way ((c)) or under a state/local common-trench rule ((d)).'],
+ svcSt:[18,18,'192.361(a): service lines 18 in. in streets and roads; less only where a structure prevents it and the line can take the load.'],
+ svcPr:[12,12,'192.361(a): service lines 12 in. on private property.'],
+ t1:[30,18,'192.327(a): transmission, Class 1: 30 in. soil, 18 in. consolidated rock.'],
+ t234:[36,24,'192.327(a): transmission, Class 2-4: 36 in. soil, 24 in. consolidated rock.'],
+ tDitch:[36,24,'192.327(a): transmission in public road drainage ditches and railroad crossings: 36 in. soil, 24 in. consolidated rock.'],
+ nav:[48,24,'192.327(e): navigable river, stream or harbor: 48 in. soil, 24 in. rock below the natural bottom.']}[type];
+ const need=R?M[1]:M[0];return{need:need,note:M[2],ok:cov==null?null:cov>=need,margin:cov==null?null:cov-need}}
+function runC(){const type=$('cType').value,cov=num('cCov'),clr=num('cClr');const r=cover(type,$('cRock').value,cov);cur.c={type:type,r:r,cov:cov,clr:clr};
+ let h='<p>Minimum cover: <b>'+r.need+' in.</b> ('+(r.need/12).toFixed(1)+' ft) to the top of the pipe.</p><p class="mut">'+r.note+'</p>';
+ if(r.ok!=null)h+=r.ok?'<p class="ok">'+cov+' in. planned: meets the minimum with '+r.margin+' in. to spare.</p>':'<p class="flag">'+cov+' in. planned is '+(-r.margin)+' in. short of the minimum.</p>';
+ if(clr!=null){if(type[0]==='t')h+=clr>=12?'<p class="ok">Clearance '+clr+' in.: meets the 12 in. for transmission lines (192.325(a)).</p>':'<p class="flag">Clearance '+clr+' in. is under the 12 in. for transmission lines; the line must be protected from damage from the other structure (192.325(a)).</p>';
+ else h+='<p>Clearance '+clr+' in.: Part 192 sets no fixed number for mains and services, only "enough clearance" for maintenance and protection (192.325(b)) and practicable clearance for trenchless work (192.329(a)). Use the operator\'s spec and any permit or utility separation rule.</p>'}
+ const ul=[];if($('cBldg').checked)ul.push('<li class="flag">Under a building: avoid where practicable; otherwise encase, seal and vent (25-12.024; services 192.361(f)).</li>');
+ if($('cHeat').checked)ul.push('<li class="flag">Near a heat source: plastic needs enough clearance or insulation so heat does not impair it (192.325(c)).</li>');
+ if(ul.length)h+='<ul>'+ul.join('')+'</ul>';$('cOut').innerHTML=h}
+function weak(safe,link,est){const r={};if(safe>0&&link>0){r.ok=link<safe;r.pct=link/safe*100}if(link>0&&est>0)r.estOk=est<link;return r}
+function runW(){const safe=num('wSafe'),link=num('wLink'),est=num('wEst');const r=weak(safe,link,est);cur.w={safe:safe,link:link,est:est,r:r};let h='';
+ if(r.ok==null)h='<p class="mut">Enter the pipe safe pull and the weak link rating.</p>';
+ else h=r.ok?'<p class="ok">Weak link '+n(link)+' lb is under the pipe safe pull of '+n(safe)+' lb ('+n(r.pct,0)+'%). It should let go first.</p>':'<p class="flag">Weak link '+n(link)+' lb is at or over the pipe safe pull of '+n(safe)+' lb. The pipe could be overstressed before the link breaks; use a lower-rated link (192.329(b)).</p>';
+ if(r.estOk!=null)h+=r.estOk?'<p>Estimated pull '+n(est)+' lb is under the weak link rating, so the link should hold on a normal pull (estimate).</p>':'<p class="flag">Estimated pull '+n(est)+' lb is at or over the weak link rating: expect the link to break. Shorten the pull, cut bends, swab the hole or ask about heavier-wall pipe (estimate).</p>';
+ h+='<p class="mut">The pull force on the rig gauge includes the reamer and rods; the weak link sees only the product string behind it.</p>';$('wOut').innerHTML=h}
+function test(mop,p,temp,set){const r={min:Math.max(1.5*mop,50)};if(p>0){r.max=2.5*p;r.window=r.max>=r.min}if(temp!=null)r.hot=temp>100;if(set>0){r.setOk=set>=r.min&&(r.max==null||set<=r.max)}if(p>0)r.mopOk=mop<=p;return r}
+function runT(){const mop=num('tMop')||0;const p=num('tP')||(cur.p&&cur.p.p)||null;const temp=num('tT'),set=num('tSet');const r=test(mop,p,temp,set);cur.t={mop:mop,p:p,temp:temp,set:set,r:r};
+ let h='<p>Minimum test pressure: max(1.5 × '+n(mop)+', 50) = <b>'+n(r.min,0)+' psig</b>.</p>';
+ if(r.max!=null)h+='<p>Maximum test pressure: 2.5 × '+n(p,0)+' = <b>'+n(r.max,0)+' psig</b>.</p>'+(r.window?'<p class="ok">Test window: '+n(r.min,0)+' to '+n(r.max,0)+' psig.</p>':'<p class="flag">No test window: the minimum is over the maximum. The MOP is too high for this pipe.</p>');
+ if(r.mopOk===false)h+='<p class="flag">MOP '+n(mop)+' psig is over the design pressure of '+n(p,0)+' psig.</p>';
+ if(r.setOk!=null)h+=r.setOk?'<p class="ok">Planned '+n(set)+' psig is inside the window.</p>':'<p class="flag">Planned '+n(set)+' psig is outside the window.</p>';
+ if(r.hot!=null)h+=r.hot?'<p class="flag">Pipe at '+temp+' °F is over 100 °F. Test when the pipe is cooler (in the ground, shaded, early morning), unless the pipe\'s strength was rated at a higher temperature (192.513(d)).</p>':'<p>Pipe at '+temp+' °F: under the 100 °F limit.</p>';
+ h+='<p class="mut">Duration and medium come from the operator\'s procedure; keep the record at least 5 years (192.517(b)).</p>';$('tOut').innerHTML=h}
+function sheet(){const t=['GAS BORE JOB SHEET (Bore411, 49 CFR 192 / Ch. 25-12 F.A.C.)',''];const p=cur.p;
+ if(p&&!p.err)t.push('PE pipe: '+p.label+' SDR '+(Math.round(p.sdr*100)/100)+', wall '+p.t.toFixed(3)+' in., HDB '+p.hdb+' psi, DF '+p.df.toFixed(2),'Design pressure: '+n(p.p,0)+' psig'+(p.capped?' (limited to '+p.cap+')':'')+(p.tableOk?'':' WALL UNDER TABLE 1 MINIMUM'));
+ const c=cur.c;if(c){t.push('','Cover: need '+c.r.need+' in. ('+$('cType').selectedOptions[0].text+', '+$('cRock').value+')'+(c.cov!=null?'; planned '+c.cov+' in. '+(c.r.ok?'OK':'SHORT'):''));if(c.clr!=null)t.push('Clearance to other structure: '+c.clr+' in.')}
+ const w=cur.w;if(w&&w.r.ok!=null)t.push('','Weak link: '+w.link+' lb vs pipe safe pull '+w.safe+' lb: '+(w.r.ok?'OK':'TOO HIGH')+(w.est?'; est. pull '+w.est+' lb':''));
+ const x=cur.t;if(x){t.push('','Test: MOP '+x.mop+' psig, min '+n(x.r.min,0)+' psig'+(x.r.max!=null?', max '+n(x.r.max,0)+' psig':'')+(x.set?', planned '+x.set+' psig '+(x.r.setOk?'OK':'OUTSIDE WINDOW'):'')+(x.temp!=null?', pipe '+x.temp+' F':''))}
+ t.push('','Tracer wire not wrapped on pipe (192.321(e)); joiners qualified within 15 months (192.285); fusions inspected (25-12.030).','Planning aid only; the operator\'s specifications, OQ program and approved plans govern. bore411.com/gas.html');return t.join('\n')}
+function msg(s){$('msg').textContent=s;setTimeout(()=>{$('msg').textContent=''},2500)}
+function copy(txt){const ok=()=>msg('Copied.');if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,()=>msg('Copy failed.'));else{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){msg('Copy failed.')}ta.remove()}}
+$('pSize').innerHTML=SIZES.map((s,i)=>'<option value="'+i+'"'+(s[0]==='4" IPS'?' selected':'')+'>'+s[0]+'</option>').join('');
+const on=(ids,f)=>ids.forEach(i=>{$(i).addEventListener('input',f);$(i).addEventListener('change',f)});
+on(['pSize','pMat','pHdb','pSdr','pWall','pMade'],runP);on(['cType','cRock','cCov','cClr','cBldg','cHeat'],runC);on(['wSafe','wLink','wEst'],runW);on(['tMop','tP','tT','tSet'],runT);
+$('copyAll').addEventListener('click',()=>copy(sheet()));$('printAll').addEventListener('click',()=>window.print());
+runP();runC();runW();
+window.B411gas={design:design,cover:cover,weak:weak,test:test,sheet:sheet,SIZES:SIZES};
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
