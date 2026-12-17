@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://bore411.com/</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://bore411.com/</loc><lastmod>2026-12-17</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://bore411.com/frac.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
 <url><loc>https://bore411.com/mot.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq></url>
 <url><loc>https://bore411.com/payapp.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq></url>
@@ -45,4 +45,5 @@
 <url><loc>https://bore411.com/forcemain.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq></url>
 <url><loc>https://bore411.com/gravity.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq></url>
 <url><loc>https://bore411.com/gas.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq></url>
+<url><loc>https://bore411.com/cablepull.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq></url>
 </urlset>
