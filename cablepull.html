@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cable &amp; fiber pulls in a bored duct: pulling tension, sidewall pressure, fill &amp; jam ratio — Bore411</title><meta name="description" content="Free cable pull planner for Florida HDD and conduit crews: conduit fill, clearance, weight correction factor and jam ratio, maximum allowable tension for power conductors or fiber cable, pulling tension and sidewall pressure through the bore profile and sweeps from either end (Southwire Power Cable Manual equations). Stays in your browser.">
+<link rel="canonical" href="https://bore411.com/cablepull.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Cable &amp; fiber pulls in a bored duct — Bore411"><meta property="og:description" content="Fill, clearance, jam ratio, allowable tension, pulling tension and sidewall pressure for a cable or fiber pull through an HDD bore profile, both directions. Free, stays in your browser."><meta property="og:url" content="https://bore411.com/cablepull.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}label.ck{display:block;margin:10px 0}label.ck input{width:auto;margin-right:6px}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row3{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}.tbl{overflow-x:auto}
+@media print{.apwa,header.top,footer,.btns,.warn{display:none!important}input,select{border:1px solid #999;background:#fff;color:#111}body{background:#fff;color:#111}.card{background:#fff;color:#111;border-color:#999}}</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header></div>
+<main class="wrap"><section style="border-top:0"><h1>Cable &amp; fiber pulls in a bored duct: tension, sidewall pressure, fill &amp; jam</h1>
+<p class="mut">The bore is only half the job when the duct is for power or fiber. Someone still has to pull cable through it, and an HDD duct is not a straight pipe: the entry and exit bends, the sweeps into the handholes and every steering correction add tension. This page runs the standard cable pulling equations (Southwire <i>Power Cable Manual</i>, 4th ed., Chapter 7) through your bore profile so you can see, before you set the puller, whether the cable will reach the far end under its tension and sidewall pressure limits and which end to pull from. Related: <a href="/calc.html">bore calculators</a> (reamer size and conduit safe pull), <a href="/marks.html">marks &amp; cover</a>, <a href="/permits.html">ROW permits</a>.</p>
+<div class="warn"><b>Estimates for planning, not an engineered pull.</b> Results come from published equations and the numbers you type; real tension depends on the lubricant, the duct's actual shape and the crew. The cable maker's limits and the utility's or owner's specifications come first. Measure the cable diameter (actual may vary from the catalog). Run the pull with a dynamometer or a puller with a tension limit. Nothing you type leaves your browser.</div>
+</section>
+
+<section id="fit"><h2>1. Duct &amp; cable fit: fill, clearance, jam ratio</h2>
+<p class="mut">Fill (Southwire eq. 7-27) = N × (d ÷ D)² × 100. The National Electrical Code limits in Chapter 9, Table 1 (as printed in Southwire Table 7-8 and Polywater's Pull-Planner guide) are <b>53%</b> for one cable, <b>31%</b> for two and <b>40%</b> for three or more. The NEC covers premises wiring; utility-side ducts follow the utility's own standard (in Florida, electric utilities follow the NESC, see below), so treat these as a common yardstick, not the rule for every job.</p>
+<div class="grid two">
+<div class="card fields"><h3>Duct and cable</h3>
+<label for="dType">Duct</label><select id="dType">
+<option value="sdr9">HDPE SDR 9 (IPS)</option><option value="sdr11" selected>HDPE SDR 11 (IPS)</option><option value="sdr13.5">HDPE SDR 13.5 (IPS)</option><option value="sdr15.5">HDPE SDR 15.5 (IPS)</option><option value="sdr17">HDPE SDR 17 (IPS)</option>
+<option value="s40">PVC Schedule 40 or HDPE Schedule 40</option><option value="s80">PVC Schedule 80</option><option value="emt">EMT (steel tubing)</option><option value="id">I'll type the inside diameter</option></select>
+<div class="row3"><div><label for="dSize">Trade size (in.)</label><select id="dSize"></select></div><div><label for="dId">Inside diameter (in.)</label><input id="dId" type="number" min="0" step="0.001" inputmode="decimal"></div></div>
+<p class="mut" id="dNote"></p>
+<label for="cKind">What is being pulled</label><select id="cKind"><option value="fiber" selected>Fiber or communication cable</option><option value="power">Power cable (copper or aluminum conductors)</option><option value="other">Other: I'll type the allowable tension</option></select>
+<div class="row3"><div><label for="cN">Number of cables pulled together</label><select id="cN"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div><div><label for="cD">Cable outside diameter (in., each)</label><input id="cD" type="number" min="0" step="0.01" inputmode="decimal" value="0.48"></div></div>
+<label for="cW">Cable weight (lb per ft, each)</label><input id="cW" type="number" min="0" step="0.001" inputmode="decimal" value="0.072">
+<p class="mut">Example values: a 96-fiber Corning ALTOS all-dielectric cable is 0.48 in. and 72 lb per 1,000 ft (0.072 lb/ft) on its spec sheet. Replace them with your cable's data sheet numbers. Pulling cables of very different sizes together is not recommended (Southwire); this page assumes equal cables.</p>
+</div>
+<div class="card res" id="fOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="limits"><h2>2. Tension &amp; sidewall pressure limits</h2>
+<p class="mut">The allowable tension (Tm) is the lower of what the cable can take and what the pulling device can take (Southwire). Power cable: only the conductors carry the pull, <b>T = S × A</b> per conductor (eq. 7-4), times the number of conductors for three or fewer (7-5) and <b>0.8 × N × S × A</b> for more than three (7-6), with S from Table 7-4 and A in circular mils from Table 7-5. Pulling eye: the maker's rating or 10,000 lb, whichever is less; basket grip: traditionally 1,000 lb. Fiber: the cable's rated short-term (installation) tensile load from its data sheet.</p>
+<div class="grid two">
+<div class="card fields"><h3>Limits</h3>
+<div id="powerBox">
+<label for="pMat">Conductor material and temper (Table 7-4)</label><select id="pMat">
+<option value="0.008" selected>Copper, soft (all cable types): 0.008 lb/cmil</option><option value="0.008">Aluminum, hard (power): 0.008</option><option value="0.006">Aluminum, 3/4 hard (power): 0.006</option><option value="0.006">Aluminum AA-8000 (power): 0.006</option><option value="0.003">Aluminum, 1/2 hard (URD): 0.003</option><option value="0.002">Aluminum, soft (solid): 0.002</option></select>
+<div class="row3"><div><label for="pSize">Conductor size (Table 7-5)</label><select id="pSize"></select></div><div><label for="pCond">Conductors in each cable</label><select id="pCond"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+<label for="pDev">Pulling device</label><select id="pDev"><option value="eye" selected>Pulling eye</option><option value="grip">Basket grip (1,000 lb traditional limit)</option></select>
+<label for="pEye">Pulling eye rating (lb, optional; capped at 10,000)</label><input id="pEye" type="number" min="0" step="100" inputmode="decimal" placeholder="from the eye maker">
+<label for="pSP">Maximum sidewall pressure (Table 7-7)</label><select id="pSP"><option value="500" selected>600 V / 1 kV nonshielded power: 500 lb/ft</option><option value="500">5-15 kV power: 500 lb/ft</option><option value="300">25-35 kV power: 300 lb/ft</option><option value="300">Interlocked armored cable: 300 lb/ft</option><option value="x">I'll type it (cable maker's value)</option></select>
+</div>
+<div id="fiberBox">
+<label for="fT">Rated short-term (installation) tensile load (lbf)</label><input id="fT" type="number" min="0" step="1" inputmode="decimal" value="600">
+<label for="fR">Minimum bend radius while pulling (in.)</label><input id="fR" type="number" min="0" step="0.1" inputmode="decimal" value="7.2">
+<p class="mut">Example values from the Corning ALTOS all-dielectric family spec (0002_NAFTA_AEN, rev. Oct. 15, 2017): 600 lbf short-term and 200 lbf long-term tensile load; 7.2 in. installation bend radius for the 0.48 in. cable (15 × OD; 10 × OD installed). Use your cable's sheet. With more than one cable, the page holds the pull to one cable's rating, since tension does not split evenly.</p>
+</div>
+<div id="otherBox"><label for="oT">Allowable tension (lb)</label><input id="oT" type="number" min="0" step="10" inputmode="decimal"></div>
+<label for="spX">Maximum sidewall pressure (lb/ft, optional)</label><input id="spX" type="number" min="0" step="10" inputmode="decimal" placeholder="cable maker's value">
+</div>
+<div class="card res" id="lOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="route"><h2>3. Pull route &amp; tension</h2>
+<p class="mut">Describe the duct from the <b>feed end</b> (where the reel sits) to the <b>pull end</b>. The bore profile helper fills in a standard HDD shape: entry tangent down, a sag bend, the flat run, a sag bend back up and the exit tangent. Then add sweeps or straight runs at either end. Straight sections run at the current slope; a vertical bend turns the slope up (sag, concave up) or down (crest); a horizontal bend turns left or right at the current slope.</p>
+<div class="grid two">
+<div class="card fields"><h3>Bore profile helper</h3>
+<div class="row3"><div><label for="bX">Bore length, entry to exit, horizontal (ft)</label><input id="bX" type="number" min="0" step="1" inputmode="decimal" value="400"></div><div><label for="bH">Depth of the duct on the flat run (ft)</label><input id="bH" type="number" min="0" step="0.1" inputmode="decimal" value="6"></div></div>
+<div class="row3"><div><label for="bA1">Entry angle (degrees)</label><input id="bA1" type="number" min="0" max="45" step="0.5" inputmode="decimal" value="12"></div><div><label for="bR1">Entry bend radius (ft)</label><input id="bR1" type="number" min="0" step="1" inputmode="decimal" value="100"></div></div>
+<div class="row3"><div><label for="bA2">Exit angle (degrees)</label><input id="bA2" type="number" min="0" max="45" step="0.5" inputmode="decimal" value="12"></div><div><label for="bR2">Exit bend radius (ft)</label><input id="bR2" type="number" min="0" step="1" inputmode="decimal" value="100"></div></div>
+<p class="mut">Example inputs. Use your bore plan or the as-built bore log; the entry is the feed end. Fill-in replaces the route below.</p>
+<div class="btns"><button type="button" id="bFill">Fill in the route</button></div>
+<p class="mut" id="bMsg" role="status"></p>
+</div>
+<div class="card fields"><h3>Pull settings</h3>
+<label for="mu">Coefficient of friction μ (lubricated)</label><input id="mu" type="number" min="0.05" max="1.5" step="0.01" inputmode="decimal" value="0.35">
+<label for="muPick">Or pick from Southwire Table 7-6</label><select id="muPick"><option value="">Pick a jacket and duct</option></select>
+<p class="mut">Table 7-6 has no HDPE duct column; for HDPE use your lubricant maker's figure or the PVC column as a stand-in, and check the result at a higher μ too. Southwire: μ runs 0.1 to 1.0 with lubrication and can pass 1.0 dry; never stop and restart a pull (static friction is higher).</p>
+<label for="tIn">Tension at the feed end (lb)</label><input id="tIn" type="number" min="0" step="1" inputmode="decimal" value="0">
+<label class="ck" for="reel" style="font-weight:400"><input id="reel" type="checkbox"> Add reel drag of 25 × cable weight per ft (Southwire eq. 7-34)</label>
+<label for="eqn">Bend equations</label><select id="eqn"><option value="full" selected>Full (cable weight included; Polywater recommends for large-radius bored bends)</option><option value="simple">Simplified Tout = Tin × e^(wμθ) (Southwire eq. 7-15)</option></select>
+<label for="slope0">Slope at the feed end (degrees, minus = going down)</label><input id="slope0" type="number" min="-90" max="90" step="0.5" inputmode="decimal" value="-12">
+</div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Route, feed end to pull end</h3>
+<div class="tbl"><table class="lg" id="rt"><caption class="sr">Route sections</caption><thead><tr><th scope="col">#</th><th scope="col">Section</th><th scope="col">Length (ft) or angle (°)</th><th scope="col">Radius (ft)</th><th scope="col">Turn</th><th scope="col"><span class="sr">Remove</span></th></tr></thead><tbody></tbody></table></div>
+<div class="btns"><button type="button" id="addS">Add straight</button><button type="button" id="addV">Add vertical bend / sweep</button><button type="button" id="addH">Add horizontal bend</button></div>
+</div>
+<div class="card res" id="rOut" aria-live="polite" style="margin-top:14px"></div>
+<div class="btns"><button type="button" id="copyAll">Copy pull sheet</button><button type="button" id="printAll">Print</button><span id="msg" class="mut" role="status"></span></div>
+</section>
+
+<section id="notes"><h2>Before the pull</h2>
+<div class="grid two">
+<div class="card"><h3>If the numbers don't work</h3><p class="mut">Southwire's list when tension or sidewall pressure is over the limit: increase bend radii, decrease fill, reduce the number of bends, reverse the pull, pull in stages, or shorten the pull. On an HDD duct the cheapest fixes are usually pulling from the other end (compare both directions above), a bigger sweep at the handhole, and an intermediate pull point.</p></div>
+<div class="card"><h3>Steering corrections are bends too</h3><p class="mut">A bore plan shows smooth arcs; the real duct wanders. Every correction the locator called is another small bend, and Polywater notes that the weight-free bend shortcut (eq. 7-15) underestimates tension in large-radius, small-angle bends like these. If the bore log shows big corrections, add them as vertical or horizontal bends and use the full equations.</p></div>
+<div class="card"><h3>Lubricant</h3><p class="mut">Southwire eq. 7-3 estimates the lubricant quantity: <b>Q = 0.0015 × L × D</b> gallons, with L the duct length in feet and D the duct inside diameter in inches (shown with the results). Use more for hard pulls, make sure it is compatible with the cable jacket, and pre-lubricate the duct if the lubricant maker recommends it.</p></div>
+<div class="card"><h3>Florida rules that point to other standards</h3><p class="mut">Florida PSC Rule 25-6.0345, F.A.C. (effective May 12, 2025) adopts the 2023 National Electrical Safety Code (NESC C2-2023) as the safety standard for electric transmission and distribution built by investor-owned utilities, co-ops and municipal systems. The NESC is copyrighted and not reproduced here; burial depth and duct specs come from the utility. For cover in public right-of-way see <a href="/marks.html">marks &amp; cover</a>, and call 811 before you dig (<a href="/tools.html">811 calculator</a>).</p></div>
+</div>
+</section>
+
+<section id="src"><h2>Sources</h2><ul class="mut">
+<li>Southwire Company, <a href="https://www.southwire.com/medias/sys_master/installation-manuals/installation-manuals/hc5/hcd/8887676076062/Power-Cable-Installation-Guide-Southwire.pdf" target="_blank" rel="noopener">Power Cable Manual, 4th edition</a> (© 2016), Chapter 7 "Cable Installation" (read Dec. 17, 2026): eq. 7-2 assembly diameter factors, 7-3 lubricant, 7-4 to 7-6 and Tables 7-4/7-5 conductor tension, pulling eye and basket grip limits, 7-7 to 7-15 pulling tension (straight, inclined, horizontal bend, weight-free bend approximation), Table 7-6 friction, 7-16 to 7-19 weight correction factor, 7-20 to 7-22 and Table 7-7 sidewall pressure, 7-23 and 7-24 clearance (the triplexed form is used for any three cables, as Southwire advises when in doubt), 7-26 and Fig. 7-16 jam ratio, 7-27 and Table 7-8 fill and duct inside diameters, 7-34 reel drag, and the worked example on pp. 7-23 to 7-27 used to test this page.</li>
+<li>American Polywater, <a href="https://www.polywater.com/en/knowledge-hub/horizontal-bend-pulling-equations-with-bend-radiiand-angles-typical-in-directional-boring/" target="_blank" rel="noopener">Horizontal Bend Analysis in Directionally Bored Ducts</a> (full vs. simplified bend equation) and <a href="https://www.polywater.com/wp-content/uploads/2022/03/PP40HelpEN.pdf" target="_blank" rel="noopener">Pull-Planner 4.0 help</a> (NEC fill limits, 10-20% clearance practice, D − 2d clearance for two cables, jam flag at 2.7-3.1, sidewall pressure for two and four or more cables).</li>
+<li>Corning, <a href="https://www.corning.com/content/dam/corning/catalog/coc/documents/product-family-specifications/0002_NAFTA_AEN.pdf" target="_blank" rel="noopener">ALTOS All-Dielectric Cables family spec 0002_NAFTA_AEN</a> (rev. Oct. 15, 2017): example fiber cable values only.</li>
+<li>Florida PSC <a href="https://www.flrules.org/gateway/ruleNo.asp?id=25-6.0345" target="_blank" rel="noopener">Rule 25-6.0345, F.A.C.</a> (effective May 12, 2025).</li>
+<li>How the full equations are run: the page steps along each bend in 1/400ths and adds μ × w × (normal force) + W × sin(slope) per foot, where the normal force combines T ÷ R with the cable weight (for a horizontal bend this is Southwire eq. 7-10 exactly; for straights it is 7-7 to 7-9). Tension is not allowed below zero on steep downhill runs. HDPE SDR duct inside diameter is the IPS outside diameter minus two minimum walls (wall = OD ÷ SDR), so it is a little larger than the true average ID (estimate).</li>
+</ul></section>
+</main>
+
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+<script>
+(function(){
+const $=i=>document.getElementById(i);
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:null};
+const n=(x,d)=>x==null||!isFinite(x)?'-':Number(x).toLocaleString('en-US',{maximumFractionDigits:d==null?0:d,minimumFractionDigits:d||0});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SZ=['½','¾','1','1¼','1½','2','2½','3','3½','4','5','6'];
+// IPS outside diameters (in.)
+const IPS={'½':0.840,'¾':1.050,'1':1.315,'1¼':1.660,'1½':1.900,'2':2.375,'2½':2.875,'3':3.500,'3½':4.000,'4':4.500,'5':5.563,'6':6.625};
+// Southwire Table 7-8 inside diameters (in.)
+const ID={s40:{'½':0.602,'¾':0.804,'1':1.029,'1¼':1.360,'1½':1.590,'2':2.047,'2½':2.445,'3':3.042,'3½':3.521,'4':3.998,'5':5.016,'6':6.031},
+ s80:{'½':0.526,'¾':0.722,'1':0.936,'1¼':1.255,'1½':1.476,'2':1.913,'2½':2.290,'3':2.864,'3½':3.326,'4':3.786,'5':4.768,'6':5.709},
+ emt:{'½':0.622,'¾':0.824,'1':1.049,'1¼':1.380,'1½':1.610,'2':2.067,'2½':2.731,'3':3.356,'3½':3.834,'4':4.334}};
+function ductId(type,size){if(type.startsWith('sdr')){const dr=parseFloat(type.slice(3)),od=IPS[size];return od?od-2*od/dr:null}return ID[type]?ID[type][size]||null:null}
+// Southwire Table 7-5 circular mils
+const CMIL=[['14 AWG',4110],['12 AWG',6530],['10 AWG',10380],['8 AWG',16510],['6 AWG',26240],['4 AWG',41740],['2 AWG',66360],['1 AWG',83690],['1/0',105600],['2/0',133100],['3/0',167800],['4/0',211600],['250 kcmil',250000],['300 kcmil',300000],['350 kcmil',350000],['400 kcmil',400000],['500 kcmil',500000],['600 kcmil',600000],['750 kcmil',750000],['1000 kcmil',1000000]];
+// Southwire eq. 7-2 assembly diameter factors
+const DAF=[0,1,2,2.155,2.414,2.7,3,3,3.31,3.61];
+// Southwire Table 7-6: jacket -> [metallic, PVC, fiber duct, asbestos-cement]
+const MU=[['PVC jacket',[0.4,0.35,0.5,0.5]],['PE (low density HMW polyethylene) jacket',[0.35,0.35,0.5,0.5]],['PO (polyolefin) jacket',[0.35,0.35,0.5,0.5]],['CSPE (Hypalon) jacket',[0.5,0.5,0.7,0.6]],['XLPE',[0.35,0.35,0.5,0.5]],['Nylon',[0.4,0.35,0.5,0.5]],['CPE jacket',[0.5,0.5,0.7,0.6]]];
+const DUCTS=['metallic duct','PVC duct','fiber duct','asbestos-cement duct'];
+
+function fit(D,d,N){const r={D:D,d:d,N:N};if(!(D>0&&d>0&&N>0))return r;
+ r.ratio=D/d;r.fill=N*Math.pow(d/D,2)*100;r.fillMax=N===1?53:N===2?31:40;r.fillOk=r.fill<=r.fillMax;
+ const k=d/(D-d);
+ if(N===1){r.w=1;r.fits=D>d}
+ else if(N===2){r.fits=D>2*d;r.w=k<1?1/Math.sqrt(1-k*k):NaN}
+ else if(N===3){r.cfg=r.ratio>=2.5?'cradled':'triangular';r.fits=r.ratio>DAF[3];r.w=r.cfg==='cradled'?1+4/3*k*k:(k<1?1/Math.sqrt(1-k*k):NaN)}
+ else{r.w=1.4;r.fits=d*(DAF[N]||Infinity)<D}
+ if(N===1)r.cl=D-d;else if(N===2)r.cl=D-2*d;else if(N===3&&k<1)r.cl=D/2-1.366*d+(D-d)/2*Math.sqrt(1-k*k);
+ if(r.cl!=null){r.clMin=0.1*D;r.clOk=r.cl>=r.clMin}
+ if(N===3){const j=r.ratio;r.jam=j<2.4?'very small':j<2.5?'small':j<2.6?'moderate':j<2.9?'significant':j<3.0?'moderate':j<3.2?'small':'very small';r.jamPw=j>=2.7&&j<=3.1}
+ r.DA=N<=9?d*DAF[N]:null;return r}
+
+function limits(o){const r={};if(o.kind==='power'){const N=o.cond*o.cables,Tc=o.S*o.cmil;r.Tc=Tc;r.Ncond=N;r.Tcable=N<=3?N*Tc:0.8*N*Tc;r.eq=N===1?'7-4':N<=3?'7-5':'7-6';
+ r.Tdev=o.dev==='grip'?1000:Math.min(o.eye>0?o.eye:10000,10000);r.Tm=Math.min(r.Tcable,r.Tdev);r.by=r.Tm===r.Tcable?'cable':'device';r.sp=o.sp}
+ else if(o.kind==='fiber'){r.Tm=o.fT>0?o.fT:null;r.by='cable';r.sp=o.sp;r.bend=o.fR>0?o.fR:null}
+ else{r.Tm=o.oT>0?o.oT:null;r.by='typed';r.sp=o.sp}
+ return r}
+
+// sidewall pressure per Southwire 7-20..7-22 and Polywater (2 and 4+ cables)
+function swp(T,R,N,w,cfg){if(N===1)return T/R;if(N===3&&cfg==='cradled')return (3*w-2)*T/(3*R);return w*T/(2*R)}
+
+// run the route. secs: [{t:'s',L}|{t:'v',a,R,dir:'up'|'down'}|{t:'h',a,R}], angles in degrees
+function run(secs,o){let T=o.tin||0,phi=(o.slope0||0)*Math.PI/180;const W=o.W,w=o.w,mu=o.mu,out=[];let len=0,maxT=T,maxSP=0,minR=Infinity;
+ for(let i=0;i<secs.length;i++){const s=secs[i],Tin=T;let spMax=null;
+  if(s.t==='s'){const L=s.L||0;T=Math.max(0,T+W*L*(Math.sin(phi)+w*mu*Math.cos(phi)));len+=L}
+  else{const th=(s.a||0)*Math.PI/180,R=s.R||0,L=R*th;len+=L;if(R>0)minR=Math.min(minR,R);
+   if(o.eqn==='simple'){T=T*Math.exp(w*mu*th);if(s.t==='v')phi+=s.dir==='up'?th:-th;spMax=R>0?swp(T,R,o.N,w,o.cfg):Infinity}
+   else{const steps=400,ds=L/steps,sg=s.t==='v'?(s.dir==='up'?1:-1):0;let mx=T;
+    const f=(T,p)=>{let Nf;if(s.t==='h')Nf=Math.sqrt(Math.pow(T/R,2)+Math.pow(W*Math.cos(p),2));else Nf=Math.abs(T/R-sg*W*Math.cos(p));return w*mu*Nf+W*Math.sin(p)};
+    for(let k=0;k<steps&&L>0;k++){const p0=phi,dp=sg*ds/R;const k1=f(T,p0),k2=f(T+ds/2*k1,p0+dp/2),k3=f(T+ds/2*k2,p0+dp/2),k4=f(T+ds*k3,p0+dp);T=Math.max(0,T+ds/6*(k1+2*k2+2*k3+k4));phi=p0+dp;mx=Math.max(mx,T)}
+    spMax=R>0?swp(mx,R,o.N,w,o.cfg):Infinity}
+   if(spMax!=null)maxSP=Math.max(maxSP,spMax)}
+  maxT=Math.max(maxT,T);out.push({i:i+1,s:s,Tin:Tin,Tout:T,sp:spMax,slope:phi*180/Math.PI})}
+ return {rows:out,T:T,maxT:maxT,maxSP:maxSP,len:len,minR:minR,endSlope:phi*180/Math.PI}}
+function reverse(secs,endSlope){return {secs:secs.slice().reverse().map(s=>Object.assign({},s)),slope0:-endSlope}}
+
+function profile(X,H,a1,R1,a2,R2){const t1=a1*Math.PI/180,t2=a2*Math.PI/180;const r={};
+ const tan=(t,R)=>{const drop=R*(1-Math.cos(t));if(!(t>0))return {err:'Angles must be above 0.'};if(drop>H)return {err:'A '+R+' ft bend at that angle drops '+drop.toFixed(1)+' ft, more than the '+H+' ft depth. Use a smaller angle or radius.'};const L=(H-drop)/Math.sin(t);return {L:L,x:L*Math.cos(t)+R*Math.sin(t)}};
+ const e=tan(t1,R1),x=tan(t2,R2);if(e.err)return e;if(x.err)return x;const flat=X-e.x-x.x;if(flat<0)return {err:'The entry and exit need '+(e.x+x.x).toFixed(0)+' ft of horizontal distance, more than the '+X+' ft bore.'};
+ r.secs=[{t:'s',L:e.L},{t:'v',a:a1,R:R1,dir:'up'},{t:'s',L:flat},{t:'v',a:a2,R:R2,dir:'up'},{t:'s',L:x.L}];r.slope0=-a1;r.e=e;r.x=x;r.flat=flat;return r}
+
+// ---------- UI ----------
+let SECS=[];const cur={};
+$('dSize').innerHTML=SZ.map(s=>'<option'+(s==='1¼'?' selected':'')+'>'+s+'</option>').join('');
+$('pSize').innerHTML=CMIL.map((c,i)=>'<option value="'+i+'"'+(c[0]==='4/0'?' selected':'')+'>'+c[0]+' ('+n(c[1])+' cmil)</option>').join('');
+$('muPick').innerHTML+=MU.map((m,i)=>m[1].map((v,j)=>'<option value="'+v+'">'+m[0]+' in '+DUCTS[j]+': '+v+'</option>').join('')).join('');
+function setId(){const t=$('dType').value;if(t!=='id'){const v=ductId(t,$('dSize').value);$('dId').value=v?v.toFixed(3):''}
+ $('dSize').disabled=t==='id';$('dId').readOnly=t!=='id';
+ $('dNote').textContent=t.startsWith('sdr')?'HDPE SDR inside diameter = IPS OD minus two minimum walls (OD ÷ SDR); estimate, the real average ID runs a little smaller.':t==='id'?'Type the measured or catalog inside diameter.':(ductId(t,$('dSize').value)?'Inside diameter from Southwire Table 7-8.':'Size not listed for this duct in Table 7-8; type the ID.')}
+function showKind(){const k=$('cKind').value;$('powerBox').hidden=k!=='power';$('fiberBox').hidden=k!=='fiber';$('otherBox').hidden=k!=='other'}
+function readFit(){return fit(num('dId'),num('cD'),parseInt($('cN').value,10))}
+function readLim(){const k=$('cKind').value;let sp=null;if(k==='power'&&$('pSP').value!=='x')sp=parseFloat($('pSP').value);if(num('spX')>0)sp=num('spX');
+ return limits({kind:k,S:parseFloat($('pMat').value),cmil:CMIL[$('pSize').value][1],cond:parseInt($('pCond').value,10),cables:parseInt($('cN').value,10),dev:$('pDev').value,eye:num('pEye'),fT:num('fT'),fR:num('fR'),oT:num('oT'),sp:sp})}
+function rFit(){const r=readFit();cur.f=r;let h='';
+ if(!(r.D>0&&r.d>0)){$('fOut').innerHTML='<p class="mut">Enter the duct inside diameter and cable diameter.</p>';return r}
+ if(!r.fits){$('fOut').innerHTML='<p class="flag">'+r.N+' cable'+(r.N>1?'s':'')+' of '+r.d+' in. will not fit a '+r.D.toFixed(3)+' in. duct'+(r.DA?' (bundle about '+r.DA.toFixed(2)+' in. across, Southwire eq. 7-2)':'')+'.</p>';return r}
+ h+='<p>Duct ID <b>'+r.D.toFixed(3)+' in.</b>, D/d = <b>'+r.ratio.toFixed(2)+'</b>'+(r.cfg?', three cables ride <b>'+r.cfg+'</b> (D/d '+(r.cfg==='cradled'?'2.5 or more':'under 2.5')+', Fig. 7-13)':'')+'.</p>';
+ h+='<p>Fill: <b class="'+(r.fillOk?'ok':'flag')+'">'+r.fill.toFixed(1)+'%</b> against the '+r.fillMax+'% NEC yardstick for '+(r.N===1?'one cable':r.N===2?'two cables':'three or more')+'.</p>';
+ h+='<p>Weight correction factor w = <b>'+r.w.toFixed(3)+'</b> ('+(r.N===1?'one cable, 7-16':r.N===2?'two cables use the triangular factor, 7-17':r.N===3?(r.cfg==='cradled'?'cradled, 7-18':'triangular, 7-17'):'four or more, 7-19')+').</p>';
+ if(r.cl!=null)h+='<p>Clearance to the top of the duct: <b class="'+(r.clOk?'ok':'flag')+'">'+r.cl.toFixed(2)+' in.</b> '+(r.clOk?'meets':'is under')+' 10% of the ID ('+r.clMin.toFixed(2)+' in.). Southwire asks for 1 in. for large cables or many bends; Polywater notes 10-20% is typical in utility pulls.</p>';
+ else h+='<p class="mut">Clearance is not computed for four or more cables; keep fill within the limit and check with the cable maker.</p>';
+ if(r.N===3)h+='<p>Jam ratio D/d '+r.ratio.toFixed(2)+': jamming probability <b class="'+(/significant|moderate/.test(r.jam)?'flag':'ok')+'">'+r.jam+'</b> (Southwire Fig. 7-16)'+(r.jamPw?'; inside Polywater\'s 2.7-3.1 "jamming probable" flag':'')+'. Measure the cables; a few hundredths of an inch moves this.</p>';
+ $('fOut').innerHTML=h;return r}
+function rLim(){const L=readLim();cur.l=L;let h='';const k=$('cKind').value;
+ if(k==='power'){h+='<p>Each conductor: S × A = '+$('pMat').value+' × '+n(CMIL[$('pSize').value][1])+' = '+n(L.Tc)+' lb. '+L.Ncond+' conductor'+(L.Ncond>1?'s':'')+' in the pull: cable limit <b>'+n(L.Tcable)+' lb</b> (eq. '+L.eq+').</p><p>Device limit: <b>'+n(L.Tdev)+' lb</b> ('+($('pDev').value==='grip'?'basket grip':'pulling eye')+').</p>'}
+ if(L.Tm>0)h+='<p>Maximum allowable tension Tm = <b class="ok">'+n(L.Tm)+' lb</b>'+(k==='power'?' (set by the '+L.by+')':'')+'.</p>';else h+='<p class="mut">Enter the allowable tension.</p>';
+ h+=L.sp>0?'<p>Sidewall pressure limit: <b>'+n(L.sp)+' lb/ft</b>.</p>':'<p class="mut">No sidewall pressure limit entered; the page will show the pressure but not pass/fail it. Fiber cable data sheets usually give a bend radius instead.</p>';
+ if(L.bend)h+='<p>Minimum bend radius while pulling: <b>'+L.bend+' in.</b></p>';
+ $('lOut').innerHTML=h;return L}
+const TYPES={s:'Straight',v:'Vertical bend / sweep',h:'Horizontal bend'};
+function drawRows(){const tb=$('rt').querySelector('tbody');tb.innerHTML=SECS.map((s,i)=>'<tr><td>'+(i+1)+'</td><td>'+TYPES[s.t]+'</td><td><label class="sr" for="r'+i+'a">'+(s.t==='s'?'Length, ft, section ':'Angle, degrees, section ')+(i+1)+'</label><input id="r'+i+'a" data-i="'+i+'" data-k="'+(s.t==='s'?'L':'a')+'" type="number" min="0" step="0.1" inputmode="decimal" value="'+(s.t==='s'?+s.L.toFixed(1):s.a)+'" style="max-width:110px"></td><td>'+(s.t==='s'?'':'<label class="sr" for="r'+i+'r">Radius, ft, section '+(i+1)+'</label><input id="r'+i+'r" data-i="'+i+'" data-k="R" type="number" min="0" step="0.1" inputmode="decimal" value="'+s.R+'" style="max-width:110px">')+'</td><td>'+(s.t==='v'?'<label class="sr" for="r'+i+'d">Turn, section '+(i+1)+'</label><select id="r'+i+'d" data-i="'+i+'" data-k="dir"><option value="up"'+(s.dir==='up'?' selected':'')+'>Slope up (sag)</option><option value="down"'+(s.dir==='down'?' selected':'')+'>Slope down (crest)</option></select>':s.t==='h'?'left/right':'')+'</td><td><button type="button" data-del="'+i+'" aria-label="Remove section '+(i+1)+'" style="background:none;border:0;color:var(--or);font-weight:800;cursor:pointer">×</button></td></tr>').join('')||'<tr><td colspan="6" class="mut">No sections yet. Use the bore profile helper or the buttons below.</td></tr>'}
+$('rt').addEventListener('input',e=>{const el=e.target,i=el.dataset.i;if(i==null)return;const k=el.dataset.k;SECS[i][k]=k==='dir'?el.value:parseFloat(el.value)||0;rRun()});
+$('rt').addEventListener('change',e=>{if(e.target.dataset.k==='dir'){SECS[e.target.dataset.i].dir=e.target.value;rRun()}});
+$('rt').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!=null){SECS.splice(+d,1);drawRows();rRun()}});
+$('addS').addEventListener('click',()=>{SECS.push({t:'s',L:50});drawRows();rRun()});
+$('addV').addEventListener('click',()=>{SECS.push({t:'v',a:90,R:3,dir:'up'});drawRows();rRun()});
+$('addH').addEventListener('click',()=>{SECS.push({t:'h',a:45,R:3});drawRows();rRun()});
+function fillProfile(){const p=profile(num('bX'),num('bH'),num('bA1'),num('bR1'),num('bA2'),num('bR2'));if(p.err){$('bMsg').textContent=p.err;return false}
+ SECS=p.secs;$('slope0').value=p.slope0;$('bMsg').textContent='Entry tangent '+p.e.L.toFixed(1)+' ft, flat run '+p.flat.toFixed(1)+' ft, exit tangent '+p.x.L.toFixed(1)+' ft; duct length '+(p.e.L+p.flat+p.x.L+num('bR1')*num('bA1')*Math.PI/180+num('bR2')*num('bA2')*Math.PI/180).toFixed(1)+' ft.';drawRows();rRun();return true}
+$('bFill').addEventListener('click',fillProfile);
+$('muPick').addEventListener('change',()=>{if($('muPick').value){$('mu').value=$('muPick').value;rRun()}});
+function opts(){const f=cur.f||readFit(),L=cur.l||readLim(),N=f.N||1,W=(num('cW')||0)*N;let tin=num('tIn')||0;if($('reel').checked)tin+=25*W;return {W:W,w:f.w||1,mu:num('mu')||0,N:N,cfg:f.cfg,tin:tin,eqn:$('eqn').value,slope0:num('slope0')||0}}
+function tableHtml(R,o,L){return '<div class="tbl"><table class="lg"><caption class="sr">Tension by section</caption><thead><tr><th scope="col">#</th><th scope="col">Section</th><th scope="col">Tension out (lb)</th><th scope="col">Sidewall pressure (lb/ft)</th></tr></thead><tbody>'+R.rows.map(r=>{const s=r.s,lab=s.t==='s'?'Straight '+n(s.L,1)+' ft':(s.t==='v'?(s.dir==='up'?'Sag':'Crest')+' bend ':'Horizontal bend ')+s.a+'° R '+s.R+' ft';const tf=L.Tm>0&&r.Tout>L.Tm,sf=L.sp>0&&r.sp>L.sp;return '<tr><td>'+r.i+'</td><td>'+lab+'</td><td'+(tf?' class="flag"':'')+'>'+n(r.Tout)+'</td><td'+(sf?' class="flag"':'')+'>'+(r.sp==null?'':n(r.sp))+'</td></tr>'}).join('')+'</tbody></table></div>'}
+function verdict(R,L){const a=[];if(L.Tm>0)a.push(R.maxT<=L.Tm?'<span class="ok">tension '+n(R.maxT)+' lb is within '+n(L.Tm)+' lb ('+n(R.maxT/L.Tm*100)+'%)</span>':'<span class="flag">tension '+n(R.maxT)+' lb is OVER '+n(L.Tm)+' lb</span>');
+ if(L.sp>0&&R.maxSP>0)a.push(R.maxSP<=L.sp?'<span class="ok">sidewall '+n(R.maxSP)+' lb/ft within '+n(L.sp)+'</span>':'<span class="flag">sidewall '+n(R.maxSP)+' lb/ft OVER '+n(L.sp)+'</span>');
+ if(L.bend&&isFinite(R.minR))a.push(R.minR*12>=L.bend?'<span class="ok">tightest bend '+n(R.minR*12,1)+' in. radius meets '+L.bend+' in</span>':'<span class="flag">tightest bend '+n(R.minR*12,1)+' in. radius is under the cable\'s '+L.bend+' in</span>');return a.join('; ')}
+function rRun(){rFit();rLim();const f=cur.f,L=cur.l;if(!SECS.length){$('rOut').innerHTML='<p class="mut">Add route sections.</p>';cur.r=null;return}
+ if(!f.fits){$('rOut').innerHTML='<p class="flag">Fix the duct and cable fit first.</p>';cur.r=null;return}
+ const o=opts(),A=run(SECS,o),rv=reverse(SECS,A.endSlope),B=run(rv.secs,Object.assign({},o,{slope0:rv.slope0}));cur.r={o:o,A:A,B:B};
+ const better=A.maxT<=B.maxT?'A':'B';const D=f.D;
+ const vert=[A,B].some(x=>x.rows.some(r=>Math.abs(r.slope)>90.01));let h=(vert?'<p class="flag">The route turns past vertical somewhere; check the bend angles and turn directions.</p>':'')+'<p>Cable weight in the pull W = '+n(o.W,3)+' lb/ft, w = '+o.w.toFixed(3)+', μ = '+o.mu+', feed tension '+n(o.tin)+' lb, '+(o.eqn==='full'?'full':'simplified')+' bend equations.</p>';
+ h+='<h3 style="margin-top:12px">Pull as entered (feed end to pull end)</h3><p>Pulling tension at the pull end: <b>'+n(A.T)+' lb</b>; '+verdict(A,L)+'.</p>'+tableHtml(A,o,L);
+ h+='<h3 style="margin-top:12px">Reverse pull (from the other end)</h3><p>Pulling tension at the pull end: <b>'+n(B.T)+' lb</b>; '+verdict(B,L)+'.</p>';
+ h+='<p><b>'+(Math.abs(A.maxT-B.maxT)<1?'Both directions come out about the same.':'Lower peak tension: '+(better==='A'?'pull as entered':'reverse pull')+' ('+n(Math.min(A.maxT,B.maxT))+' vs '+n(Math.max(A.maxT,B.maxT))+' lb).')+'</b> Generally, feed the cable in at the end nearest the bends so the high tension is on the straight part (Southwire lists "reverse pull" as a fix).</p>';
+ h+='<p>Duct length '+n(A.len,1)+' ft. Lubricant estimate (Southwire eq. 7-3): 0.0015 × '+n(A.len,0)+' × '+D.toFixed(3)+' = <b>'+n(0.0015*A.len*D,1)+' gal</b> (estimate; more for hard pulls).</p>';
+ $('rOut').innerHTML=h}
+function sheet(){const f=cur.f,L=cur.l,r=cur.r;const t=['CABLE PULL SHEET (Bore411, Southwire Power Cable Manual ch. 7 equations; estimate)',''];
+ if(f&&f.fits)t.push('Duct: '+($('dType').value==='id'?'typed inside diameter':$('dType').selectedOptions[0].text+' '+$('dSize').value+' in.')+', ID '+f.D.toFixed(3)+' in.','Cable: '+f.N+' x '+f.d+' in., '+(num('cW')||0)+' lb/ft each ('+$('cKind').selectedOptions[0].text+')','Fill '+f.fill.toFixed(1)+'% (yardstick '+f.fillMax+'%), w '+f.w.toFixed(3)+(f.cl!=null?', clearance '+f.cl.toFixed(2)+' in.':'')+(f.N===3?', jam ratio '+f.ratio.toFixed(2)+' ('+f.jam+')':''));
+ if(L)t.push('Allowable tension: '+(L.Tm>0?n(L.Tm)+' lb':'not set')+(L.sp>0?'; sidewall limit '+L.sp+' lb/ft':'')+(L.bend?'; min bend radius '+L.bend+' in.':''));
+ if(r){t.push('','Friction '+r.o.mu+', feed tension '+n(r.o.tin)+' lb, '+r.o.eqn+' bend equations','Route (feed to pull end):');r.A.rows.forEach(x=>{const s=x.s;t.push('  '+x.i+'. '+(s.t==='s'?'Straight '+n(s.L,1)+' ft':(s.t==='v'?(s.dir==='up'?'Sag':'Crest'):'Horizontal')+' bend '+s.a+' deg R '+s.R+' ft')+' -> '+n(x.Tout)+' lb'+(x.sp!=null?', SP '+n(x.sp)+' lb/ft':''))});
+  t.push('Pull as entered: '+n(r.A.T)+' lb at the pull end, peak '+n(r.A.maxT)+' lb, max SP '+n(r.A.maxSP)+' lb/ft','Reverse pull: '+n(r.B.T)+' lb at the pull end, peak '+n(r.B.maxT)+' lb, max SP '+n(r.B.maxSP)+' lb/ft','Lubricant (eq. 7-3): about '+n(0.0015*r.A.len*f.D,1)+' gal for '+n(r.A.len,0)+' ft')}
+ t.push('','Planning estimate only; the cable maker\'s limits and the owner\'s specs govern. bore411.com/cablepull.html');return t.join('\n')}
+function msg(s){$('msg').textContent=s;setTimeout(()=>{$('msg').textContent=''},2500)}
+function copy(txt){const ok=()=>msg('Copied.');if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,()=>msg('Copy failed.'));else{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){msg('Copy failed.')}ta.remove()}}
+const on=(ids,fn)=>ids.forEach(i=>{$(i).addEventListener('input',fn);$(i).addEventListener('change',fn)});
+on(['dType','dSize'],()=>{setId();rRun()});on(['cKind'],()=>{showKind();rRun()});
+on(['dId','cN','cD','cW','pMat','pSize','pCond','pDev','pEye','pSP','fT','fR','oT','spX','mu','tIn','reel','eqn','slope0'],rRun);
+$('copyAll').addEventListener('click',()=>copy(sheet()));$('printAll').addEventListener('click',()=>window.print());
+setId();showKind();fillProfile();
+window.B411pull={fit:fit,limits:limits,run:run,reverse:reverse,profile:profile,swp:swp,ductId:ductId,sheet:sheet};
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
