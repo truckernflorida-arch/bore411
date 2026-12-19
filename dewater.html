@@ -1,0 +1,321 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bore pit dewatering: wellpoint flow, suction lift, frac tank &amp; Florida permits — Bore411</title><meta name="description" content="Free Florida bore pit &amp; trench dewatering calculator: Dupuit-Thiem flow and Sichardt radius of influence, wellpoint header count and vacuum lift check, frac-tank detention time, and SWFWMD, SFWMD &amp; FDEP 62-621.300(2) / 29 NTU turbidity screening.">
+<link rel="canonical" href="https://bore411.com/dewater.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Bore pit dewatering: wellpoint flow, suction lift, frac tank &amp; Florida permits — Bore411"><meta property="og:description" content="Screening-level unconfined pit dewatering flow, wellpoint count and suction lift check, frac-tank detention time, and Florida SWFWMD / SFWMD / FDEP dewatering permit &amp; 29 NTU turbidity screening."><meta property="og:url" content="https://bore411.com/dewater.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}label.ck{display:block;margin:10px 0}label.ck input{width:auto;margin-right:6px}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row2{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}.tbl{overflow-x:auto}
+@media print{.apwa,header.top,footer,.btns,.warn{display:none!important}input,select{border:1px solid #999;background:#fff;color:#111}body{background:#fff;color:#111}.card{background:#fff;color:#111;border-color:#999}}</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header></div>
+<main class="wrap"><section style="border-top:0"><h1>Bore pit dewatering: flow, wellpoints &amp; Florida permits</h1>
+<p class="mut">Screening-level calculator for Florida high-water-table bore pits, lift station excavations and utility trenches: Dupuit-Thiem steady-state inflow, Sichardt radius of influence, wellpoint header count and suction lift check, frac-tank detention time, and SWFWMD, SFWMD &amp; FDEP discharge permit screening. Everything stays in your browser.</p>
+<div class="warn"><b>Screening-level estimate only — not a hydrogeologic or geotechnical design, and not legal advice.</b> Actual inflow varies with soil layering, confining units, tidal/canal recharge and initial storage surge. Confirm water-use and discharge permits with your Water Management District (SWFWMD / SFWMD / SJRWMD / SRWMD / NWFWMD) and FDEP before pumping. Pair with <a href="/pits.html">bore pit sloping</a> and <a href="/liftstation.html">wet well buoyancy</a>.</div>
+
+<section><h2>1. Pit inflow &amp; radius of influence (Dupuit-Thiem + Sichardt)</h2>
+<div class="grid two">
+<div class="card fields"><h3>Pit &amp; aquifer inputs</h3>
+<div class="row2">
+<div><label for="pit-l">Pit length L (ft)</label><input type="number" id="pit-l" value="20" min="2" max="500" step="1"></div>
+<div><label for="pit-w">Pit width W (ft)</label><input type="number" id="pit-w" value="12" min="2" max="200" step="1"></div>
+</div>
+<div class="row2">
+<div><label for="exc-d">Excavation depth (ft below grade)</label><input type="number" id="exc-d" value="10" min="1" max="60" step="0.5"></div>
+<div><label for="wt-d">Static water table (ft below grade)</label><input type="number" id="wt-d" value="3" min="0" max="50" step="0.5"></div>
+</div>
+<div class="row2">
+<div><label for="margin">Target drawdown below pit floor (ft)</label><input type="number" id="margin" value="2" min="0" max="10" step="0.5"></div>
+<div><label for="aq-h">Saturated aquifer thickness H (ft)</label><input type="number" id="aq-h" value="25" min="5" max="200" step="1"></div>
+</div>
+<label for="soil-k">Florida soil / hydraulic conductivity K (ft/day)</label>
+<select id="soil-k">
+<option value="10">Silty fine sand (K ≈ 10 ft/day)</option>
+<option value="35" selected>Fine sand — typical FL surficial aquifer (K ≈ 35 ft/day)</option>
+<option value="100">Medium sand (K ≈ 100 ft/day)</option>
+<option value="300">Coarse sand / shell (K ≈ 300 ft/day)</option>
+<option value="600">Sand &amp; gravel / open limerock seam (K ≈ 600 ft/day)</option>
+<option value="custom">Custom K (ft/day)</option>
+</select>
+<div id="custom-k-wrap" style="display:none"><label for="custom-k">Custom hydraulic conductivity K (ft/day)</label><input type="number" id="custom-k" value="35" min="0.1" max="5000" step="1"></div>
+<label for="sf-q">Transient surge / safety factor (1.0–2.0)</label>
+<input type="number" id="sf-q" value="1.25" min="1.0" max="2.0" step="0.05">
+</div>
+<div class="card res"><h3>Estimated inflow</h3><div id="out-flow"></div></div>
+</div></section>
+
+<section><h2>2. Wellpoint header, vacuum lift &amp; frac-tank sizing</h2>
+<div class="grid two">
+<div class="card fields"><h3>Header &amp; sediment control</h3>
+<div class="row2">
+<div><label for="hdr-off">Header setback from pit edge (ft)</label><input type="number" id="hdr-off" value="4" min="0" max="30" step="0.5"></div>
+<div><label for="wp-sp">Wellpoint spacing (ft)</label><input type="number" id="wp-sp" value="5" min="2" max="15" step="0.5"></div>
+</div>
+<div class="row2">
+<div><label for="hdr-bench">Header bench depth below grade (ft)</label><input type="number" id="hdr-bench" value="0" min="0" max="25" step="0.5"></div>
+<div><label for="dur-days">Active pumping duration (days)</label><input type="number" id="dur-days" value="14" min="1" max="365" step="1"></div>
+</div>
+<div class="row2">
+<div><label for="tank-gal">Sedimentation / frac tank size (gal)</label>
+<select id="tank-gal">
+<option value="21000" selected>21,000 gal (standard 500-bbl weir/frac tank)</option>
+<option value="18000">18,000 gal (baffled weir tank)</option>
+<option value="10000">10,000 gal (mini frac tank)</option>
+<option value="5000">5,000 gal (roll-off dewatering box)</option>
+</select></div>
+<div><label for="tank-cnt">Number of tanks</label><input type="number" id="tank-cnt" value="1" min="1" max="10" step="1"></div>
+</div>
+</div>
+<div class="card res"><h3>Wellpoints, lift &amp; detention</h3><div id="out-wp"></div></div>
+</div></section>
+
+<section><h2>3. Florida WMD &amp; FDEP dewatering permit screening</h2>
+<div class="grid two">
+<div class="card fields"><h3>Jurisdiction &amp; site conditions</h3>
+<label for="wmd">Water Management District</label>
+<select id="wmd">
+<option value="SWFWMD" selected>SWFWMD (DeSoto/Arcadia, Charlotte, Hardee, Highlands, Sarasota, Manatee, Polk, Hillsborough, Pinellas)</option>
+<option value="SFWMD">SFWMD (Lee, Collier, Glades, Hendry, Okeechobee, Palm Beach, Broward, Miami-Dade)</option>
+<option value="OTHER">SJRWMD / SRWMD / NWFWMD (other Florida district)</option>
+</select>
+<label for="disch">Where is the pumped water discharged?</label>
+<select id="disch">
+<option value="onsite" selected>Retained on project site (upland percolation / recharge basin)</option>
+<option value="surface">Off-site surface water, storm sewer, ditch, canal or creek</option>
+</select>
+<label class="ck"><input type="checkbox" id="ck-cgp"> Site has FDEP Construction Generic Permit (CGP, ≥ 1 acre, Rule 62-621.300(4)) with dewatering selected on NOI</label>
+<label class="ck"><input type="checkbox" id="ck-contam"> Known contaminated site on property or within 500 ft (or 1,000 ft of landfill/contamination in SFWMD)</label>
+<label class="ck"><input type="checkbox" id="ck-wetland"> Within 1,000 ft of a freshwater wetland</label>
+<label class="ck"><input type="checkbox" id="ck-saline"> Dewatering below 0.0 ft NGVD/NAVD within 1,000 ft of saline water (chloride ≤ 1,000 mg/L)</label>
+<label class="ck"><input type="checkbox" id="ck-wwtp"> Within 100 ft of a WWTP rapid-rate land application system (Ch. 62-610 Part IV)</label>
+<label class="ck"><input type="checkbox" id="ck-ofw"> Receiving water is an Outstanding Florida Water (OFW, Rule 62-302.700)</label>
+</div>
+<div class="card res"><h3>Permit &amp; turbidity screening</h3><div id="out-perm"></div></div>
+</div>
+<div class="btns"><button type="button" id="btn-copy">Copy dewatering sheet</button><button type="button" id="btn-print">Print sheet</button><span id="copy-msg" class="mut" style="margin-left:8px"></span></div>
+</section>
+
+<section><h2>4. Florida rules &amp; field reference</h2>
+<div class="grid two">
+<div class="card"><h3>Water Management District withdrawal rules</h3>
+<ul>
+<li><b>SWFWMD — Rule 40D-2.041(3)(d), F.A.C.</b> (amended May 19, 2014): grants a <b>General WUP by Rule</b> for temporary dewatering for construction of buildings/foundations, roadways, or installation of utility pipelines, cables, culverts, and catch basins, subject to standard conditions in Rule 40D-2.381. An individual WUP is still required under 40D-2.041(6)(b) if evidence indicates adverse impacts to existing water/land uses or water resources.</li>
+<li><b>SFWMD — Rule 40E-2.061(2), F.A.C.</b> (amended Sept. 7, 2015): grants a <b>General Permit by Rule for Short-Term Dewatering</b> only if <b>all 6 criteria</b> are met: (1) max daily pumpage <b>&lt; 5 MG/day</b> and total <b>&lt; 100 MG/year</b>; (2) <b>all discharge retained on site</b>; (3) no dewatering below 0.0 ft NGVD/NAVD within 1,000 ft of saline water (unless chloride &gt; 1,000 mg/L); (4) ≥ 100 ft from a Ch. 62-610 Part IV WWTP rapid-rate land application system; (5) ≥ 1,000 ft from a known landfill or contamination; (6) ≥ 1,000 ft from a freshwater wetland unless finished within <b>60 days</b>. Linear utility projects may use rolling 1-year general permits by rule (≤ 1 mile progression per year) under 40E-2.061(2)(c).</li>
+</ul></div>
+<div class="card"><h3>FDEP surface-water discharge &amp; turbidity</h3>
+<ul>
+<li><b>FDEP Dewatering Generic Permit — Rule 62-621.300(2), F.A.C.</b> (Doc 62-621.300(2)(a), eff. Feb. 10, 2015; NOI Form 62-621.300(2)(b) &amp; NOT Form 62-621.300(2)(f), eff. May 7, 2025): required for point-source dewatering discharge to surface waters of the State (storm drains, ditches, canals). Submit NOI <b>at least 14 days</b> before discharge; develop BMPs before submittal; coverage is <b>not effective until written FDEP notification</b>; max term 5 years; no annual fee.</li>
+<li><b>CGP consolidation — Rule 62-621.300(2)(c)4, F.A.C.:</b> sites covered under the NPDES Construction Generic Permit (Rule 62-621.300(4), ≥ 1 acre) that select dewatering on their CGP NOI do not need a separate Dewatering GP — <b>only if uncontaminated</b> (no contaminated site on-property or within 500 ft on FDEP Contamination Locator Map / ERIC, or remediated / below 62-302.530 criteria).</li>
+<li><b>Turbidity standard — Rule 62-302.530(70), F.A.C.:</b> surface-water discharge must stay <b>≤ 29 NTU above natural background</b> (all classes). <b>Outstanding Florida Waters (Rule 62-302.700)</b> allow no degradation above natural background.</li>
+</ul></div>
+</div></section>
+
+<section><h2>Formulas &amp; sources</h2>
+<div class="tbl"><table class="lg">
+<tr><th>Calculation</th><th>Formula &amp; basis</th></tr>
+<tr><td>Equivalent circular pit radius</td><td>r<sub>e</sub> = &radic;(L &times; W / &pi;) (Powers et al., <i>Construction Dewatering and Groundwater Control</i>, 3rd ed.).</td></tr>
+<tr><td>Sichardt empirical radius of influence</td><td>R<sub>0</sub> (m) = 3000 &times; s (m) &times; &radic;K (m/s), converted to feet; effective radius R = r<sub>e</sub> + R<sub>0</sub>. Screening-level empirical estimate for unconfined sand.</td></tr>
+<tr><td>Dupuit-Thiem unconfined radial inflow</td><td>Q (ft&sup3;/day) = &pi; &times; K &times; (H&sup2; &minus; h&sup2;) / ln((r<sub>e</sub> + R<sub>0</sub>) / r<sub>e</sub>), where h = H &minus; s; Q (gpm) = Q (ft&sup3;/day) &times; 7.48052 / 1440. Multiplied by transient surge factor for pump sizing.</td></tr>
+<tr><td>Practical wellpoint vacuum lift</td><td>Theoretical sea-level atmospheric head is 33.9 ft; practical single-stage wellpoint suction lift is ~15–18 ft (max ~20–22 ft) due to friction, vapor pressure and air entrainment. Deeper lifts need a benched header, two-stage wellpoints or deep wells.</td></tr>
+<tr><td>Frac-tank hydraulic detention</td><td>t<sub>det</sub> (min) = (Tank volume &times; Tank count) / Q<sub>design</sub> (gpm). Longer residence time + weir baffles + filter bags improve fine-sand settling before discharge.</td></tr>
+</table></div>
+<ul>
+<li><a href="https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-40D-2-041" target="_blank" rel="noopener">Rule 40D-2.041, F.A.C. — SWFWMD Water Use Permits Required (40D-2.041(3)(d) temporary dewatering)</a></li>
+<li><a href="https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-40E-2-061" target="_blank" rel="noopener">Rule 40E-2.061, F.A.C. — SFWMD General Permits by Rule (40E-2.061(2) short-term dewatering)</a></li>
+<li><a href="https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-621-300" target="_blank" rel="noopener">Rule 62-621.300(2), F.A.C. — FDEP Generic Permit for Discharge of Ground Water from Dewatering Operations</a></li>
+<li><a href="https://floridadep.gov/water/stormwater/content/construction-dewatering-faq" target="_blank" rel="noopener">FDEP Construction with Dewatering FAQ (500-ft contamination screening &amp; CLM/ERIC)</a></li>
+<li><a href="https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-302-530" target="_blank" rel="noopener">Rule 62-302.530(70), F.A.C. — Florida Surface Water Quality Criteria (Turbidity ≤ 29 NTU above background)</a></li>
+</ul>
+<p class="mut">Rules verified December 19, 2026. Hydraulic conductivity presets are order-of-magnitude screening ranges (Freeze &amp; Cherry 1979; Powers et al.); site-specific soil borings or pump tests control final design.</p>
+</section>
+</section></main>
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=(id,d=0)=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:d;};
+const fmt=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+
+function getK(){
+  const sel=$('soil-k').value;
+  $('custom-k-wrap').style.display=sel==='custom'?'block':'none';
+  return sel==='custom'?Math.max(0.1,num('custom-k',35)):parseFloat(sel);
+}
+
+function calcFlow(){
+  const L=Math.max(1,num('pit-l',20)), W=Math.max(1,num('pit-w',12));
+  const excD=Math.max(0.5,num('exc-d',10)), wtD=Math.max(0,num('wt-d',3));
+  const margin=Math.max(0,num('margin',2)), H=Math.max(1,num('aq-h',25));
+  const K=getK(), sf=Math.max(1,num('sf-q',1.25));
+  const targetD=excD+margin;
+  const s=Math.max(0,targetD-wtD);
+  const re=Math.sqrt((L*W)/Math.PI);
+  if(s<=0){
+    return {L,W,excD,wtD,margin,targetD,H,K,sf,s:0,h:H,re,R0:0,qSteadyGpm:0,qDesignGpm:0,qGpd:0,fullPen:false};
+  }
+  const fullPen=s>=H;
+  const h=Math.max(0,H-s);
+  const sM=s*0.3048;
+  const kMs=K*0.3048/86400;
+  const R0m=3000*sM*Math.sqrt(kMs);
+  const R0=R0m/0.3048;
+  const R=re+Math.max(R0,1);
+  const qCfd=(Math.PI*K*(H*H-h*h))/Math.log(R/re);
+  const qSteadyGpm=qCfd*7.48052/1440;
+  const qDesignGpm=qSteadyGpm*sf;
+  const qGpd=qDesignGpm*1440;
+  return {L,W,excD,wtD,margin,targetD,H,K,sf,s,h,re,R0,qSteadyGpm,qDesignGpm,qGpd,fullPen};
+}
+
+function calcWellpoints(f){
+  const off=Math.max(0,num('hdr-off',4)), sp=Math.max(1,num('wp-sp',5));
+  const bench=Math.max(0,num('hdr-bench',0)), days=Math.max(1,num('dur-days',14));
+  const tankGal=Math.max(500,num('tank-gal',21000)), tankCnt=Math.max(1,Math.round(num('tank-cnt',1)));
+  const perim=2*((f.L+2*off)+(f.W+2*off));
+  const wpCount=Math.max(4,Math.ceil(perim/sp));
+  const gpmPerWp=f.qDesignGpm>0?f.qDesignGpm/wpCount:0;
+  const lift=Math.max(0,f.targetD-bench);
+  const liftStatus=lift<=15?'ok':(lift<=18?'warn':'fail');
+  const totalTankGal=tankGal*tankCnt;
+  const detMin=f.qDesignGpm>0?totalTankGal/f.qDesignGpm:Infinity;
+  const peakMgd=f.qGpd/1e6;
+  const totalGal=f.qGpd*days;
+  const totalMg=totalGal/1e6;
+  const annualAvgGpd=totalGal/365;
+  return {off,sp,bench,days,tankGal,tankCnt,perim,wpCount,gpmPerWp,lift,liftStatus,totalTankGal,detMin,peakMgd,totalGal,totalMg,annualAvgGpd};
+}
+
+function calcPermits(f,w){
+  const wmd=$('wmd').value, disch=$('disch').value;
+  const cgp=$('ck-cgp').checked, contam=$('ck-contam').checked, wetland=$('ck-wetland').checked;
+  const saline=$('ck-saline').checked, wwtp=$('ck-wwtp').checked, ofw=$('ck-ofw').checked;
+  const flags=[];
+  let wmdResult='';
+  if(f.s<=0){
+    wmdResult='No dewatering drawdown calculated (water table is below target excavation depth).';
+  }else if(wmd==='SWFWMD'){
+    wmdResult='Likely covered by SWFWMD General WUP by Rule (Rule 40D-2.041(3)(d), F.A.C.) for temporary construction / utility installation dewatering, subject to standard conditions (Rule 40D-2.381).';
+    if(w.annualAvgGpd>=100000||w.peakMgd>=1.0){
+      flags.push('Large-volume notice: verify with SWFWMD whether adverse-impact review (40D-2.041(6)(b)) or individual WUP applies (general thresholds: 100,000 gpd annual avg / 1,000,000 gpd capacity).');
+    }
+    if(contam)flags.push('Contamination flagged: check SWFWMD & FDEP before pumping so you do not mobilize a plume.');
+  }else if(wmd==='SFWMD'){
+    const fails=[];
+    if(w.peakMgd>=5)fails.push('peak daily pumpage ≥ 5 MG/day ('+fmt(w.peakMgd,3)+' MG/day)');
+    if(w.totalMg>=100)fails.push('total project pumpage ≥ 100 MG/yr ('+fmt(w.totalMg,2)+' MG)');
+    if(disch!=='onsite')fails.push('discharge is not retained on project site');
+    if(saline)fails.push('dewatering below 0.0 ft NGVD/NAVD within 1,000 ft of saline water');
+    if(wwtp)fails.push('within 100 ft of a Ch. 62-610 Part IV WWTP rapid-rate land application system');
+    if(contam)fails.push('within 1,000 ft of a known landfill or contamination');
+    if(wetland&&w.days>60)fails.push('within 1,000 ft of a freshwater wetland and duration > 60 days ('+w.days+' days)');
+    if(fails.length===0){
+      wmdResult='Meets all 6 SFWMD General Permit by Rule criteria for Short-Term Dewatering (Rule 40E-2.061(2), F.A.C.).';
+      if(wetland)flags.push('Freshwater wetland within 1,000 ft: dewatering MUST finish within 60 days to stay under 40E-2.061(2)(a)6.');
+    }else{
+      wmdResult='Does NOT qualify for SFWMD General Permit by Rule (40E-2.061(2)) — Individual SFWMD Water Use Permit required.';
+      fails.forEach(x=>flags.push('SFWMD 40E-2.061(2) fail: '+x+'.'));
+    }
+  }else{
+    wmdResult='Check SJRWMD (Ch. 40C-2), SRWMD (Ch. 40B-2) or NWFWMD (Ch. 40A-2) short-term dewatering rules before pumping.';
+  }
+
+  let fdepResult='';
+  if(f.s<=0){
+    fdepResult='No dewatering discharge expected.';
+  }else if(disch==='onsite'){
+    fdepResult='Retained on site: no NPDES surface-water discharge permit under Rule 62-621.300(2), F.A.C., provided zero runoff reaches storm sewers, ditches or waters of the State.';
+  }else{
+    if(contam){
+      fdepResult='Contamination within 500 ft: NOT eligible for CGP dewatering or uncontaminated Dewatering GP. Contact your FDEP District Office Industrial Wastewater Program (individual permit or Rule 62-621.300(1)).';
+      flags.push('Stop/verify: CGP and uncontaminated dewatering permits prohibit discharging contaminated groundwater.');
+    }else if(cgp){
+      fdepResult='Covered under your FDEP Construction Generic Permit (Rule 62-621.300(4), F.A.C.) — no separate Dewatering GP required per Rule 62-621.300(2)(c)4, provided dewatering was selected on the CGP NOI.';
+    }else{
+      fdepResult='FDEP Dewatering Generic Permit required (Rule 62-621.300(2), F.A.C.): file NOI Form 62-621.300(2)(b) at least 14 days before discharge, develop BMPs first, wait for written FDEP notification, and file NOT Form 62-621.300(2)(f) at completion.';
+    }
+  }
+  const turbLimit=ofw?'0 NTU above natural background (Outstanding Florida Water — no degradation under Rule 62-302.700, F.A.C.)':'≤ 29 NTU above natural background (Rule 62-302.530(70), F.A.C.)';
+  return {wmd,disch,wmdResult,fdepResult,turbLimit,flags};
+}
+
+function updateAll(){
+  const f=calcFlow(), w=calcWellpoints(f), p=calcPermits(f,w);
+
+  if(f.s<=0){
+    $('out-flow').innerHTML='<p class="ok">Water table ('+fmt(f.wtD,1)+' ft) is already at or below target depth ('+fmt(f.targetD,1)+' ft). Drawdown s = 0 ft — no active dewatering indicated.</p>';
+  }else{
+    let h='<p><b>Required drawdown (s):</b> '+fmt(f.s,1)+' ft (water table '+fmt(f.wtD,1)+' ft &rarr; target '+fmt(f.targetD,1)+' ft)</p>';
+    h+='<p><b>Equivalent pit radius (r<sub>e</sub>):</b> '+fmt(f.re,2)+' ft | <b>Sichardt R<sub>0</sub>:</b> '+fmt(f.R0,0)+' ft</p>';
+    h+='<p><b>Steady-state inflow:</b> '+fmt(f.qSteadyGpm,1)+' gpm</p>';
+    h+='<p><b>Design pumping rate (&times;'+fmt(f.sf,2)+' SF):</b> <span class="ok">'+fmt(f.qDesignGpm,1)+' gpm</span> ('+fmt(f.qGpd,0)+' gpd)</p>';
+    if(f.fullPen){
+      h+='<p class="flag">Flag: Drawdown ('+fmt(f.s,1)+' ft) meets or exceeds entered aquifer thickness H ('+fmt(f.H,1)+' ft). Verify confining-layer depth from soil borings.</p>';
+    }
+    $('out-flow').innerHTML=h;
+  }
+
+  let wh='<p><b>Header perimeter:</b> '+fmt(w.perim,0)+' ft &rarr; <b>'+w.wpCount+' wellpoints</b> at '+fmt(w.sp,1)+' ft spacing</p>';
+  wh+='<p><b>Est. load per wellpoint:</b> '+fmt(w.gpmPerWp,2)+' gpm/point</p>';
+  const liftCls=w.liftStatus==='ok'?'ok':'flag';
+  const liftNote=w.liftStatus==='ok'?'Within standard single-stage wellpoint lift (≤ 15 ft)':(w.liftStatus==='warn'?'Marginal single-stage vacuum lift (15–18 ft) — minimize air leaks and header friction':'Exceeds practical single-stage vacuum lift (> 18 ft) — bench header down, use 2-stage wellpoints or deep wells');
+  wh+='<p><b>Required suction lift:</b> <span class="'+liftCls+'">'+fmt(w.lift,1)+' ft</span> — '+liftNote+'</p>';
+  if(f.qDesignGpm>0){
+    const detCls=w.detMin>=30?'ok':'flag';
+    wh+='<p><b>Frac-tank detention ('+w.tankCnt+' &times; '+fmt(w.tankGal,0)+' gal):</b> <span class="'+detCls+'">'+fmt(w.detMin,0)+' min</span>'+(w.detMin<30?' (under 30 min — add baffle/second tank or dewatering bags for fine sand)':' (≥ 30 min baseline settling)')+'</p>';
+    wh+='<p><b>Volume over '+w.days+' days:</b> '+fmt(w.peakMgd,4)+' MG/day peak | <b>'+fmt(w.totalMg,3)+' MG total</b> ('+fmt(w.annualAvgGpd,0)+' gpd 365-day avg)</p>';
+  }else{
+    wh+='<p class="mut">No pumping volume calculated while drawdown = 0 ft.</p>';
+  }
+  $('out-wp').innerHTML=wh;
+
+  let ph='<p><b>WMD ('+p.wmd+'):</b> '+p.wmdResult+'</p>';
+  ph+='<p><b>FDEP discharge:</b> '+p.fdepResult+'</p>';
+  ph+='<p><b>Surface-water turbidity limit:</b> '+p.turbLimit+'</p>';
+  if(p.flags.length){
+    ph+='<ul>'+p.flags.map(x=>'<li class="flag">'+x+'</li>').join('')+'</ul>';
+  }
+  $('out-perm').innerHTML=ph;
+}
+
+function buildSheet(){
+  const f=calcFlow(), w=calcWellpoints(f), p=calcPermits(f,w);
+  const lines=[
+    'Bore411 — Bore Pit Dewatering Screening Sheet (bore411.com/dewater.html)',
+    'Note: Screening-level estimate only, not a hydrogeologic or geotechnical design.',
+    '',
+    '1. Pit & Inflow (Dupuit-Thiem + Sichardt)',
+    '- Pit: '+fmt(f.L,0)+' ft x '+fmt(f.W,0)+' ft (r_e = '+fmt(f.re,2)+' ft) | Depth: '+fmt(f.excD,1)+' ft | Static WT: '+fmt(f.wtD,1)+' ft',
+    '- Target drawdown: '+fmt(f.s,1)+' ft (to '+fmt(f.targetD,1)+' ft below grade) | Aquifer H: '+fmt(f.H,1)+' ft | K: '+fmt(f.K,1)+' ft/day',
+    '- Sichardt R_0: '+fmt(f.R0,0)+' ft | Steady inflow: '+fmt(f.qSteadyGpm,1)+' gpm | Design ('+fmt(f.sf,2)+'x): '+fmt(f.qDesignGpm,1)+' gpm ('+fmt(f.qGpd,0)+' gpd)',
+    '',
+    '2. Wellpoints, Lift & Sediment Control',
+    '- Header perimeter: '+fmt(w.perim,0)+' ft | Wellpoints: '+w.wpCount+' @ '+fmt(w.sp,1)+' ft ('+fmt(w.gpmPerWp,2)+' gpm/pt)',
+    '- Suction lift: '+fmt(w.lift,1)+' ft (header bench '+fmt(w.bench,1)+' ft) | Status: '+w.liftStatus.toUpperCase(),
+    '- Tanks: '+w.tankCnt+' x '+fmt(w.tankGal,0)+' gal | Detention: '+(Number.isFinite(w.detMin)?fmt(w.detMin,0)+' min':'n/a'),
+    '- Duration: '+w.days+' days | Peak: '+fmt(w.peakMgd,4)+' MG/day | Total: '+fmt(w.totalMg,3)+' MG',
+    '',
+    '3. Florida Permit & Turbidity Screening',
+    '- WMD ('+p.wmd+'): '+p.wmdResult,
+    '- FDEP: '+p.fdepResult,
+    '- Turbidity: '+p.turbLimit
+  ];
+  if(p.flags.length)lines.push('- Flags: '+p.flags.join(' | '));
+  return lines.join('\n');
+}
+
+document.querySelectorAll('input,select').forEach(el=>{
+  el.addEventListener('input',updateAll);
+  el.addEventListener('change',updateAll);
+});
+$('btn-copy').addEventListener('click',()=>{
+  const txt=buildSheet();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>{$('copy-msg').textContent='Copied to clipboard.';setTimeout(()=>$('copy-msg').textContent='',3000);});
+  }else{$('copy-msg').textContent='Copy unavailable in this browser.';}
+});
+$('btn-print').addEventListener('click',()=>window.print());
+updateAll();
+window.B411dewater={calcFlow,calcWellpoints,calcPermits,buildSheet};
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
