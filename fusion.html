@@ -1,0 +1,389 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HDPE butt fusion calculator: ASTM F2620 pressure, cool time &amp; string schedule — Bore411</title><meta name="description" content="Free Florida HDD HDPE butt fusion calculator: ASTM F2620 &amp; McElroy TEPA hydraulic gauge pressure, heater temp, melt bead size, max open/close time, 11 min/in cooling time, and full bore-string fusing schedule.">
+<link rel="canonical" href="https://bore411.com/fusion.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="HDPE butt fusion calculator: ASTM F2620 pressure, cool time &amp; string schedule — Bore411"><meta property="og:description" content="Calculate HDPE butt fusion gauge pressure (ASTM F2620 + McElroy TEPA + drag), melt bead size, max heater removal time, 11 min/in cooling time, and total fusing hours for your HDD bore string."><meta property="og:url" content="https://bore411.com/fusion.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}label.ck{display:block;margin:10px 0}label.ck input{width:auto;margin-right:6px}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row2{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}.tbl{overflow-x:auto}
+@media print{.apwa,header.top,footer,.btns,.warn{display:none!important}input,select{border:1px solid #999;background:#fff;color:#111}body{background:#fff;color:#111}.card{background:#fff;color:#111;border-color:#999}}</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header></div>
+<main class="wrap"><section style="border-top:0"><h1>HDPE butt fusion: gauge pressure, ASTM F2620 times &amp; string schedule</h1>
+<p class="mut">Field &amp; estimating calculator for directional drilling HDPE pipe strings (PE4710 / PE3608 / PE2708): hydraulic gauge pressure from ASTM F2620 interfacial pressure and McElroy cylinder TEPA, melt bead size, max heater removal time, 11 min/in cooling time, and full bore-string fusing hours. Everything stays in your browser.</p>
+<div class="warn"><b>Field &amp; estimating reference only — not a substitute for a qualified written joining procedure.</b> Always follow your pipe manufacturer&apos;s and fusion machine manufacturer&apos;s procedure (ASTM F2620 / PPI TR-33 / 49 CFR 192.283), verify heater plate temperature with a calibrated pyrometer, and measure actual carriage drag pressure before every joint. Pair with <a href="/calc.html">bore calculators</a>, <a href="/water.html">water mains</a>, <a href="/forcemain.html">force mains</a>, <a href="/gas.html">natural gas</a> and <a href="/cablepull.html">cable pulls</a>.</div>
+
+<section><h2>1. Pipe size, machine TEPA &amp; hydraulic gauge pressure</h2>
+<div class="grid two">
+<div class="card fields"><h3>Pipe &amp; fusion machine inputs</h3>
+<div class="row2">
+<div><label for="std">Pipe sizing system</label>
+<select id="std">
+<option value="IPS" selected>IPS (Iron Pipe Size — water, gas, conduit)</option>
+<option value="DIPS">DIPS (Ductile Iron Pipe Size — municipal water/sewer)</option>
+<option value="CUSTOM">Custom OD (inches)</option>
+</select></div>
+<div><label for="nom">Nominal pipe size</label><select id="nom"></select></div>
+</div>
+<div id="custom-od-wrap" style="display:none"><label for="custom-od">Custom pipe outside diameter OD (in)</label><input type="number" id="custom-od" value="8.625" min="0.5" max="65" step="0.005"></div>
+<div class="row2">
+<div><label for="dr">Dimension Ratio (DR / SDR)</label>
+<select id="dr">
+<option value="7">DR 7</option>
+<option value="9">DR 9</option>
+<option value="11" selected>DR 11 (common HDD water / gas / conduit)</option>
+<option value="13.5">DR 13.5</option>
+<option value="17">DR 17</option>
+<option value="21">DR 21</option>
+<option value="26">DR 26</option>
+<option value="32.5">DR 32.5</option>
+<option value="custom">Custom DR</option>
+</select></div>
+<div><label for="ifp">Interfacial pressure IFP (psi, 60–90)</label><input type="number" id="ifp" value="75" min="50" max="100" step="1"></div>
+</div>
+<div id="custom-dr-wrap" style="display:none"><label for="custom-dr">Custom DR</label><input type="number" id="custom-dr" value="11" min="5" max="41" step="0.5"></div>
+<label for="mach">Fusion machine / Total Effective Piston Area (TEPA)</label>
+<select id="mach">
+<option value="m28h" selected>McElroy 28 — High Force (TEPA 4.710 in², 2&quot; IPS–8&quot; DIPS)</option>
+<option value="m28l">McElroy 28 — Low Force / High Vel (TEPA 1.660 in², 2&quot; IPS–8&quot; DIPS)</option>
+<option value="m412h">McElroy 412 — High Force (TEPA 11.775 in², 4&quot; IPS–12&quot; DIPS)</option>
+<option value="m412m">McElroy 412 — Medium Force (TEPA 6.013 in², 4&quot; IPS–12&quot; DIPS)</option>
+<option value="m412l">McElroy 412 — Low Force (TEPA 3.142 in², 4&quot; IPS–12&quot; DIPS)</option>
+<option value="m618h">McElroy 618 — High Force (TEPA 11.775 in², 6&quot; IPS–18&quot; IPS)</option>
+<option value="m618m">McElroy 618 — Medium Force (TEPA 6.013 in², 6&quot; IPS–18&quot; IPS)</option>
+<option value="m618l">McElroy 618 — Low Force (TEPA 3.142 in², 6&quot; IPS–18&quot; IPS)</option>
+<option value="m824h">McElroy 824 — High Force (TEPA 29.440 in², 8&quot; IPS–24&quot; OD)</option>
+<option value="m824m">McElroy 824 — Medium Force (TEPA 15.320 in², 8&quot; IPS–24&quot; OD)</option>
+<option value="m1236h">McElroy 1236 — High Force (TEPA 29.440 in², 12&quot; IPS–36&quot; OD)</option>
+<option value="m1236m">McElroy 1236 — Medium Force (TEPA 15.320 in², 12&quot; IPS–36&quot; OD)</option>
+<option value="m1648h">McElroy 1648 — High Force (TEPA 31.420 in², 16&quot;–48&quot; OD)</option>
+<option value="custom">Custom machine TEPA (in²)</option>
+</select>
+<div id="custom-tepa-wrap" style="display:none"><label for="custom-tepa">Custom Total Effective Piston Area TEPA (in²)</label><input type="number" id="custom-tepa" value="4.71" min="0.5" max="100" step="0.01"></div>
+<label for="drag">Measured carriage drag pressure (psi)</label>
+<input type="number" id="drag" value="30" min="0" max="1000" step="5">
+</div>
+<div class="card res"><h3>Calculated gauge pressure &amp; pipe geometry</h3><div id="out-press"></div></div>
+</div></section>
+
+<section><h2>2. ASTM F2620 heating, bead size, open/close &amp; cooling times</h2>
+<div class="grid two">
+<div class="card fields"><h3>Jobsite conditions &amp; service</h3>
+<div class="row2">
+<div><label for="amb">Ambient jobsite temp (°F)</label><input type="number" id="amb" value="85" min="10" max="130" step="1"></div>
+<div><label for="svc">Utility service</label>
+<select id="svc">
+<option value="water" selected>Water / wastewater force main (AWWA C906 / FDEP)</option>
+<option value="gas">Natural gas main / service (49 CFR 192 / FL PSC 25-12)</option>
+<option value="duct">Conduit / fiber duct / gravity sewer</option>
+</select></div>
+</div>
+<label class="ck"><input type="checkbox" id="ck-debead"> Internal bead removal (debeading) required by spec</label>
+<label class="ck"><input type="checkbox" id="ck-log" checked> Electronic DataLogger &amp; first-joint destructive bend-back test required</label>
+</div>
+<div class="card res"><h3>ASTM F2620 parameters &amp; QA/QC</h3><div id="out-astm"></div></div>
+</div></section>
+
+<section><h2>3. Bore string fusing schedule &amp; weight estimator</h2>
+<div class="grid two">
+<div class="card fields"><h3>Bore length &amp; crew pace</h3>
+<div class="row2">
+<div><label for="bore-len">Bore length (ft)</label><input type="number" id="bore-len" value="600" min="20" max="20000" step="20"></div>
+<div><label for="tail-len">Pullback / entry-exit tail allowance (ft)</label><input type="number" id="tail-len" value="20" min="0" max="500" step="5"></div>
+</div>
+<div class="row2">
+<div><label for="stick-len">Pipe stick length (ft)</label>
+<select id="stick-len">
+<option value="40" selected>40 ft (standard HDPE sticks)</option>
+<option value="50">50 ft (long sticks)</option>
+<option value="20">20 ft (tight ROW / urban)</option>
+</select></div>
+<div><label for="extra-jts">Extra joints (pull head, tie-ins)</label><input type="number" id="extra-jts" value="1" min="0" max="50" step="1"></div>
+</div>
+<div class="row2">
+<div><label for="setup-min">Load, align &amp; face time / joint (min)</label><input type="number" id="setup-min" value="10" min="2" max="60" step="1"></div>
+<div><label for="shift-hr">Working hours per fusion shift (hr)</label><input type="number" id="shift-hr" value="8" min="2" max="16" step="0.5"></div>
+</div>
+</div>
+<div class="card res"><h3>String count, fusing hours &amp; weight</h3><div id="out-sched"></div></div>
+</div></section>
+
+<section><h2>Copyable ASTM F2620 fusion parameter sheet</h2>
+<div class="card">
+<p class="mut">Copy a clean parameter summary for your fusion tech, inspector, or bid file — or print this page.</p>
+<div class="btns"><button type="button" id="btn-copy">Copy fusion sheet</button><button type="button" id="btn-print">Print sheet</button><span id="copy-msg" class="mut" aria-live="polite"></span></div>
+</div></section>
+
+<section><h2>ASTM F2620 quick-reference tables</h2>
+<div class="grid two">
+<div class="card"><h3>Minimum melt bead size (ASTM F2620 Table 1)</h3>
+<div class="tbl"><table class="lg"><thead><tr><th>Pipe OD (in)</th><th>Min melt bead</th></tr></thead><tbody>
+<tr><td>&lt; 2.37&quot;</td><td>1/32&quot; (1 mm)</td></tr>
+<tr><td>2.37&quot; to 3.50&quot;</td><td>1/16&quot; (1.5 mm)</td></tr>
+<tr><td>&gt; 3.50&quot; to 8.62&quot;</td><td>3/16&quot; (5 mm)</td></tr>
+<tr><td>&gt; 8.62&quot; to 12.75&quot;</td><td>1/4&quot; (6 mm)</td></tr>
+<tr><td>&gt; 12.75&quot; to 24.00&quot;</td><td>3/8&quot; (10 mm)</td></tr>
+<tr><td>&gt; 24.00&quot; to 36.00&quot;</td><td>7/16&quot; (11 mm)</td></tr>
+<tr><td>&gt; 36.00&quot; to 65.00&quot;</td><td>9/16&quot; (14 mm)</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>Max heater removal time (ASTM F2620 / PP-750 Table 2)</h3>
+<div class="tbl"><table class="lg"><thead><tr><th>Pipe wall thickness t (in)</th><th>Max open/close</th></tr></thead><tbody>
+<tr><td>&lt; 0.17&quot; (½&quot; CTS–1½&quot; IPS)</td><td>4 sec</td></tr>
+<tr><td>0.17&quot; to 0.36&quot;</td><td>8 sec</td></tr>
+<tr><td>&gt; 0.36&quot; to 0.55&quot;</td><td>10 sec</td></tr>
+<tr><td>&gt; 0.55&quot; to 1.18&quot;</td><td>15 sec</td></tr>
+<tr><td>&gt; 1.18&quot; to 2.50&quot;</td><td>20 sec</td></tr>
+<tr><td>&gt; 2.50&quot; to 4.50&quot;</td><td>25 sec</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+<section><h2>Sources &amp; basis</h2>
+<div class="card"><ul class="mut" style="margin:0;padding-left:20px">
+<li><b>ASTM F2620 / PPI TR-33</b> (Standard Practice for Heat Fusion Joining of Polyethylene Pipe and Fittings; PPI Comparison of Procedures, Sep 2019; Performance Pipe Manual PP-750, Sep 2017): heater plate surface temperature 400–450°F (425°F nominal), interfacial fusion pressure 60–90 psi (75 psi nominal), minimum melt bead size Table 1, maximum heater plate removal time Table 2, ≥ 14&quot; minimum heat soak 4.5 min/in wall thickness, cooling time 11 min/in wall thickness (additional time may be needed at ambient ≥ 100°F; do not water-quench), and 30-min post-removal rough-handling delay (10 min for ≤ 1&quot; IPS).</li>
+<li><b>McElroy Manufacturing, Inc.</b> TracStar® 28 / 412 / 618 Operator&apos;s Manual (T1810001 Rev G, 06/14, p. 9-1): Total Effective Piston Area (TEPA) table, hydraulic gauge pressure equation <code>P_gauge = ((OD − t) × t × π × IFP) / TEPA + P_drag</code>, and primary pump pressure ratings (1,600 psi on Model 28; 2,000 psi on Models 412 &amp; 618).</li>
+<li><b>49 CFR § 192.283 &amp; § 192.285</b> (eCFR, current) &amp; <b>Florida PSC Chapter 25-12</b>: written qualified plastic joining procedure and annual operator re-qualification (intervals not exceeding 15 months, or after any production joint failure) for natural gas pipelines.</li>
+<li><b>AWWA C906</b> &amp; <b>FDEP Rules 62-555 / 62-604</b>: polyethylene pressure pipe for water and wastewater force mains; approximate PE4710 pipe weight uses density 0.960 g/cm³ (0.03468 lb/in³).</li>
+</ul></div></section>
+</main>
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+
+const SIZES={
+  IPS:[
+    {l:'2" IPS (2.375" OD)',od:2.375,nom:2},{l:'3" IPS (3.500" OD)',od:3.500,nom:3},
+    {l:'4" IPS (4.500" OD)',od:4.500,nom:4},{l:'6" IPS (6.625" OD)',od:6.625,nom:6},
+    {l:'8" IPS (8.625" OD)',od:8.625,nom:8},{l:'10" IPS (10.750" OD)',od:10.750,nom:10},
+    {l:'12" IPS (12.750" OD)',od:12.750,nom:12},{l:'14" IPS (14.000" OD)',od:14.000,nom:14},
+    {l:'16" IPS (16.000" OD)',od:16.000,nom:16},{l:'18" IPS (18.000" OD)',od:18.000,nom:18},
+    {l:'20" IPS (20.000" OD)',od:20.000,nom:20},{l:'24" IPS (24.000" OD)',od:24.000,nom:24},
+    {l:'30" IPS (30.000" OD)',od:30.000,nom:30},{l:'36" IPS (36.000" OD)',od:36.000,nom:36}
+  ],
+  DIPS:[
+    {l:'4" DIPS (4.800" OD)',od:4.800,nom:4},{l:'6" DIPS (6.900" OD)',od:6.900,nom:6},
+    {l:'8" DIPS (9.050" OD)',od:9.050,nom:8},{l:'10" DIPS (11.100" OD)',od:11.100,nom:10},
+    {l:'12" DIPS (13.200" OD)',od:13.200,nom:12},{l:'14" DIPS (15.300" OD)',od:15.300,nom:14},
+    {l:'16" DIPS (17.400" OD)',od:17.400,nom:16},{l:'18" DIPS (19.500" OD)',od:19.500,nom:18},
+    {l:'20" DIPS (21.600" OD)',od:21.600,nom:20},{l:'24" DIPS (25.800" OD)',od:25.800,nom:24},
+    {l:'30" DIPS (32.000" OD)',od:32.000,nom:30},{l:'36" DIPS (38.300" OD)',od:38.300,nom:36}
+  ]
+};
+
+const MACHINES={
+  m28h:{name:'McElroy 28 (High Force)',tepa:4.710,minOd:2.375,maxOd:9.05,maxPsi:1600},
+  m28l:{name:'McElroy 28 (Low Force)',tepa:1.660,minOd:2.375,maxOd:9.05,maxPsi:1600},
+  m412h:{name:'McElroy 412 (High Force)',tepa:11.775,minOd:4.5,maxOd:13.2,maxPsi:2000},
+  m412m:{name:'McElroy 412 (Medium Force)',tepa:6.013,minOd:4.5,maxOd:13.2,maxPsi:2000},
+  m412l:{name:'McElroy 412 (Low Force)',tepa:3.142,minOd:4.5,maxOd:13.2,maxPsi:2000},
+  m618h:{name:'McElroy 618 (High Force)',tepa:11.775,minOd:6.625,maxOd:18.0,maxPsi:2000},
+  m618m:{name:'McElroy 618 (Medium Force)',tepa:6.013,minOd:6.625,maxOd:18.0,maxPsi:2000},
+  m618l:{name:'McElroy 618 (Low Force)',tepa:3.142,minOd:6.625,maxOd:18.0,maxPsi:2000},
+  m824h:{name:'McElroy 824 (High Force)',tepa:29.440,minOd:8.625,maxOd:24.0,maxPsi:null},
+  m824m:{name:'McElroy 824 (Medium Force)',tepa:15.320,minOd:8.625,maxOd:24.0,maxPsi:null},
+  m1236h:{name:'McElroy 1236 (High Force)',tepa:29.440,minOd:12.75,maxOd:36.0,maxPsi:null},
+  m1236m:{name:'McElroy 1236 (Medium Force)',tepa:15.320,minOd:12.75,maxOd:36.0,maxPsi:null},
+  m1648h:{name:'McElroy 1648 (High Force)',tepa:31.420,minOd:16.0,maxOd:48.0,maxPsi:null}
+};
+
+function populateSizes(keepNom){
+  const std=$('std').value;
+  const sel=$('nom');
+  if(std==='CUSTOM'){
+    sel.disabled=true;
+    sel.innerHTML='<option value="custom">Using custom OD below</option>';
+    $('custom-od-wrap').style.display='block';
+    return;
+  }
+  sel.disabled=false;
+  $('custom-od-wrap').style.display='none';
+  const list=SIZES[std];
+  sel.innerHTML=list.map(s=>'<option value="'+s.od+'" data-nom="'+s.nom+'">'+s.l+'</option>').join('');
+  const target=keepNom||8;
+  const match=list.find(s=>s.nom===target)||list[0];
+  sel.value=String(match.od);
+}
+
+function beadSize(od){
+  if(od<2.37)return '1/32" (1 mm)';
+  if(od<=3.5)return '1/16" (1.5 mm)';
+  if(od<=8.62)return '3/16" (5 mm)';
+  if(od<=12.75)return '1/4" (6 mm)';
+  if(od<=24)return '3/8" (10 mm)';
+  if(od<=36)return '7/16" (11 mm)';
+  return '9/16" (14 mm)';
+}
+
+function maxRemovalSec(t){
+  if(t<0.17)return 4;
+  if(t<=0.36)return 8;
+  if(t<=0.55)return 10;
+  if(t<=1.18)return 15;
+  if(t<=2.50)return 20;
+  return 25;
+}
+
+function calcPress(){
+  const std=$('std').value;
+  const od=std==='CUSTOM'?Math.max(0.5,+$('custom-od').value||8.625):Math.max(0.5,+$('nom').value||8.625);
+  const drSel=$('dr').value;
+  $('custom-dr-wrap').style.display=drSel==='custom'?'block':'none';
+  const dr=drSel==='custom'?Math.max(5,+$('custom-dr').value||11):+drSel;
+  const ifp=Math.max(10,+$('ifp').value||75);
+  const machKey=$('mach').value;
+  $('custom-tepa-wrap').style.display=machKey==='custom'?'block':'none';
+  const mach=machKey==='custom'?{name:'Custom machine',tepa:Math.max(0.1,+$('custom-tepa').value||4.71),minOd:0,maxOd:999,maxPsi:null}:MACHINES[machKey];
+  const drag=Math.max(0,+$('drag').value||0);
+
+  const t=od/dr;
+  const id=Math.max(0,od-2*t);
+  const area=(od-t)*t*Math.PI;
+  const force=area*ifp;
+  const netPsi=force/mach.tepa;
+  const gaugePsi=netPsi+drag;
+  const gaugeMin=(area*60)/mach.tepa+drag;
+  const gaugeMax=(area*90)/mach.tepa+drag;
+
+  const flags=[];
+  if(ifp<60||ifp>90)flags.push('IFP '+fmt(ifp,0)+' psi is outside the standard ASTM F2620 60–90 psi window.');
+  if(mach.minOd&&od<mach.minOd-0.01)flags.push('Pipe OD ('+fmt(od,3)+'") is smaller than '+mach.name+' rated range ('+fmt(mach.minOd,3)+'"–'+fmt(mach.maxOd,2)+'").');
+  if(mach.maxOd&&od>mach.maxOd+0.01)flags.push('Pipe OD ('+fmt(od,3)+'") exceeds '+mach.name+' rated jaw capacity ('+fmt(mach.maxOd,2)+'" max). Step up to a larger machine.');
+  if(mach.maxPsi&&gaugePsi>mach.maxPsi)flags.push('Calculated gauge pressure ('+fmt(gaugePsi,0)+' psi) exceeds '+mach.name+' primary pump pressure ('+fmt(mach.maxPsi,0)+' psi). Switch to High Force cylinder or larger machine.');
+  else if(mach.maxPsi&&gaugePsi>mach.maxPsi*0.9)flags.push('Gauge pressure ('+fmt(gaugePsi,0)+' psi) is above 90% of '+mach.name+' pump rating ('+fmt(mach.maxPsi,0)+' psi).');
+  if(drag>netPsi&&netPsi>0)flags.push('Drag pressure ('+fmt(drag,0)+' psi) exceeds net fusion pressure ('+fmt(netPsi,0)+' psi). Add pipe rollers and check carriage alignment before fusing.');
+
+  const sizeLabel=std==='CUSTOM'?fmt(od,3)+'" OD (custom)':$('nom').options[$('nom').selectedIndex].text;
+  return {std,sizeLabel,od,dr,t,id,area,ifp,mach,drag,force,netPsi,gaugePsi,gaugeMin,gaugeMax,flags};
+}
+
+function calcAstm(p){
+  const amb=+$('amb').value||85;
+  const svc=$('svc').value;
+  const debead=$('ck-debead').checked;
+  const datalog=$('ck-log').checked;
+
+  const bead=beadSize(p.od);
+  const remSec=maxRemovalSec(p.t);
+  const isLarge=p.od>=14.0;
+  const minHeatMin=isLarge?4.5*p.t:null;
+  const estHeatMin=Math.max(1,4.5*p.t);
+  const coolMin=Math.max(0.5,11*p.t);
+  const roughMin=p.od<=1.315?10:30;
+
+  const flags=[];
+  if(amb>=100)flags.push('Ambient ≥ 100°F ('+fmt(amb,0)+'°F): ASTM F2620 notes additional cooling time may be needed. Shade the joint if possible — NEVER water-quench or use wet cloths.');
+  if(amb<40)flags.push('Cold ambient ('+fmt(amb,0)+'°F): shield the joint from wind and check heater plate surface temp across the entire face.');
+  if(svc==='gas')flags.push('Natural gas (49 CFR 192.283 / 192.285 & FL PSC 25-12): written qualified procedure required; fusion operator must be re-qualified each calendar year (≤ 15 months) or after any failed production joint.');
+  if(svc==='water')flags.push('Water / force main (AWWA C906 / FDEP Ch. 62-555 & 62-604): confirm utility pressure-test & disinfection spec and keep joint logs for inspector sign-off.');
+  if(svc==='duct'&&!debead)flags.push('Conduit / gravity sewer: standard butt fusion leaves an internal bead. Confirm whether internal debeading is required for cable clearance or gravity flow.');
+  if(debead)flags.push('Internal debeading selected: allow joint to cool adequately per tool manufacturer before pulling the debeader; inspect removed bead for voids or cold-fusion splits.');
+  if(datalog)flags.push('QA/QC: record electronic DataLogger trace for every joint and run first-joint destructive bend-back / bent-strap test if required by project spec.');
+
+  return {amb,svc,debead,datalog,bead,remSec,isLarge,minHeatMin,estHeatMin,coolMin,roughMin,flags};
+}
+
+function calcSched(p,a){
+  const boreLen=Math.max(20,+$('bore-len').value||600);
+  const tailLen=Math.max(0,+$('tail-len').value||0);
+  const stickLen=Math.max(10,+$('stick-len').value||40);
+  const extraJts=Math.max(0,+$('extra-jts').value||0);
+  const setupMin=Math.max(1,+$('setup-min').value||10);
+  const shiftHr=Math.max(1,+$('shift-hr').value||8);
+
+  const totalLen=boreLen+tailLen;
+  const sticks=Math.ceil(totalLen/stickLen);
+  const pipeJoints=Math.max(0,sticks-1);
+  const totalJoints=pipeJoints+extraJts;
+  const cycleMin=setupMin+a.estHeatMin+a.coolMin;
+  const totalMin=totalJoints*cycleMin;
+  const totalHr=totalMin/60;
+  const shifts=totalHr/shiftHr;
+  // PE4710 approx density 0.960 g/cm³ = 0.03468 lb/in³
+  const lbPerFt=p.area*12*0.03468;
+  const totalLb=lbPerFt*totalLen;
+  const totalTons=totalLb/2000;
+
+  return {boreLen,tailLen,stickLen,extraJts,setupMin,shiftHr,totalLen,sticks,pipeJoints,totalJoints,cycleMin,totalMin,totalHr,shifts,lbPerFt,totalLb,totalTons};
+}
+
+function updateAll(){
+  const p=calcPress();
+  const a=calcAstm(p);
+  const s=calcSched(p,a);
+
+  $('out-press').innerHTML=
+    '<p><b>Target gauge pressure (with drag): <span class="'+(p.flags.length?'flag':'ok')+'">'+fmt(p.gaugePsi,0)+' psi</span></b> (net '+fmt(p.netPsi,0)+' + '+fmt(p.drag,0)+' drag)</p>'+
+    '<p><b>ASTM F2620 60–90 psi window (with drag):</b> '+fmt(p.gaugeMin,0)+' to '+fmt(p.gaugeMax,0)+' psi</p>'+
+    '<p><b>Theoretical fusion force:</b> '+fmt(p.force,0)+' lbf &nbsp;|&nbsp; <b>TEPA:</b> '+fmt(p.mach.tepa,3)+' in²</p>'+
+    '<p><b>Pipe geometry:</b> OD '+fmt(p.od,3)+'&quot; &nbsp;|&nbsp; Min wall t = '+fmt(p.t,3)+'&quot; &nbsp;|&nbsp; Approx ID '+fmt(p.id,2)+'&quot; &nbsp;|&nbsp; Wall area '+fmt(p.area,2)+' in²</p>'+
+    (p.flags.length?'<ul>'+p.flags.map(f=>'<li class="flag">'+f+'</li>').join('')+'</ul>':'<p class="ok">Within '+p.mach.name+' capacity and ASTM F2620 interfacial pressure range.</p>');
+
+  $('out-astm').innerHTML=
+    '<p><b>Heater plate temperature:</b> 400–450°F (<b>425°F</b> nominal; verify with pyrometer)</p>'+
+    '<p><b>Minimum melt bead size:</b> '+a.bead+'</p>'+
+    '<p><b>Heat soak requirement:</b> '+(a.isLarge?'Melt bead <b>AND</b> min <b>'+fmt(a.minHeatMin,1)+' min</b> (4.5 min/in wall for ≥ 14&quot;)':'Melt bead size controls (&lt; 14&quot;; ~'+fmt(a.estHeatMin,1)+' min planning estimate)')+'</p>'+
+    '<p><b>Max heater removal (open/close) time:</b> <b>'+a.remSec+' seconds</b></p>'+
+    '<p><b>Min cooling time in machine (under pressure):</b> <b>'+fmt(a.coolMin,1)+' min</b> (11 min/in wall)</p>'+
+    '<p><b>Post-removal rough handling / pullback wait:</b> <b>'+a.roughMin+' min</b> after removing from machine</p>'+
+    (a.flags.length?'<ul>'+a.flags.map(f=>'<li class="'+(f.startsWith('Ambient')||f.startsWith('Natural gas')?'flag':'')+'">'+f+'</li>').join('')+'</ul>':'');
+
+  $('out-sched').innerHTML=
+    '<p><b>Pipe required:</b> '+fmt(s.totalLen,0)+' ft ('+s.sticks+' × '+s.stickLen+'-ft sticks) &nbsp;|&nbsp; <b>Total butt joints:</b> '+s.totalJoints+' ('+s.pipeJoints+' string + '+s.extraJts+' extra)</p>'+
+    '<p><b>Est. cycle time / joint:</b> '+fmt(s.cycleMin,1)+' min ('+fmt(s.setupMin,0)+' setup/face + ~'+fmt(a.estHeatMin,1)+' heat + '+fmt(a.coolMin,1)+' cool)</p>'+
+    '<p><b>Est. total fusing time:</b> <b>'+fmt(s.totalHr,1)+' hours</b> ('+fmt(s.shifts,2)+' × '+fmt(s.shiftHr,1)+'-hr shifts) + '+a.roughMin+' min final-joint wait before pullback</p>'+
+    '<p><b>Approx. PE4710 pipe weight:</b> '+fmt(s.lbPerFt,2)+' lb/ft &nbsp;|&nbsp; <b>Full string:</b> '+fmt(s.totalLb,0)+' lb ('+fmt(s.totalTons,2)+' tons)</p>'+
+    '<p class="mut">Planning estimate only: actual production depends on crew, rollers, pipe curvature, weather, and DataLogger/inspector pauses.</p>';
+}
+
+function buildSheet(){
+  const p=calcPress();
+  const a=calcAstm(p);
+  const s=calcSched(p,a);
+  const lines=[
+    'Bore411 HDPE Butt Fusion Parameter & String Sheet (ASTM F2620 / McElroy TEPA)',
+    'Reference only — verify against qualified written procedure and measured field drag.',
+    '',
+    '1. Pipe & Hydraulic Gauge Pressure',
+    '- Pipe: '+p.sizeLabel+' | DR '+fmt(p.dr,1)+' | OD '+fmt(p.od,3)+'" | Wall t '+fmt(p.t,3)+'" | Area '+fmt(p.area,2)+' in²',
+    '- Machine: '+p.mach.name+' (TEPA '+fmt(p.mach.tepa,3)+' in²) | IFP '+fmt(p.ifp,0)+' psi | Drag '+fmt(p.drag,0)+' psi',
+    '- Target gauge pressure: '+fmt(p.gaugePsi,0)+' psi (ASTM 60–90 psi window: '+fmt(p.gaugeMin,0)+'–'+fmt(p.gaugeMax,0)+' psi)',
+    '',
+    '2. ASTM F2620 Fusion Times & Temps',
+    '- Heater temp: 400–450°F (425°F nominal) | Min melt bead: '+a.bead,
+    '- Heat soak: '+(a.isLarge?'Bead + min '+fmt(a.minHeatMin,1)+' min (≥14")':'Bead size controls (<14")'),
+    '- Max heater removal (open/close): '+a.remSec+' sec',
+    '- Min cool in machine under pressure: '+fmt(a.coolMin,1)+' min (11 min/in wall)',
+    '- Rough handling / pullback wait after removal: '+a.roughMin+' min (no water quenching)',
+    '',
+    '3. Bore String Schedule & Weight (Est.)',
+    '- Total pipe: '+fmt(s.totalLen,0)+' ft ('+s.sticks+' x '+s.stickLen+'-ft sticks) | Total joints: '+s.totalJoints,
+    '- Est. cycle/joint: '+fmt(s.cycleMin,1)+' min | Total fusing: '+fmt(s.totalHr,1)+' hr ('+fmt(s.shifts,2)+' shifts)',
+    '- Approx. PE4710 weight: '+fmt(s.lbPerFt,2)+' lb/ft | Full string: '+fmt(s.totalLb,0)+' lb ('+fmt(s.totalTons,2)+' tons)'
+  ];
+  const allFlags=[...p.flags,...a.flags];
+  if(allFlags.length)lines.push('','- Notes / Flags: '+allFlags.join(' | '));
+  return lines.join('\n');
+}
+
+populateSizes(8);
+$('std').addEventListener('change',()=>{populateSizes(8);updateAll();});
+document.querySelectorAll('input,select').forEach(el=>{
+  if(el.id!=='std'){
+    el.addEventListener('input',updateAll);
+    el.addEventListener('change',updateAll);
+  }
+});
+$('btn-copy').addEventListener('click',()=>{
+  const txt=buildSheet();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>{$('copy-msg').textContent='Copied to clipboard.';setTimeout(()=>$('copy-msg').textContent='',3000);});
+  }else{$('copy-msg').textContent='Copy unavailable in this browser.';}
+});
+$('btn-print').addEventListener('click',()=>window.print());
+updateAll();
+window.B411fusion={calcPress,calcAstm,calcSched,buildSheet};
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
