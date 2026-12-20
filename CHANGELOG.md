@@ -1,5 +1,15 @@
 # Bore411 changelog
 
+## 2026-12-20
+- Live check first (Dec 20, 2026, ~3:28 AM ET): home, `dewater.html`, `liftstation.html`, `cablepull.html`, `leads.json` (17 leads, valid JSON), `common.js`, `style.css`, and `sitemap.xml` returned 200; nothing broken.
+- New `fusion.html` "HDPE butt fusion calculator: ASTM F2620 pressure, cool time & string schedule", pairing with `calc.html`, `water.html`, `forcemain.html`, `gas.html`, and `cablepull.html`.
+  - Hydraulic gauge pressure & McElroy TEPA: IPS (2"–36"), DIPS (4"–36") or custom OD and DR; ASTM F2620 60–90 psi (75 psi nominal) interfacial pressure; McElroy Operator's Manual (T1810001 Rev G, p. 9-1) TEPA presets for Models 28, 412, 618, 824, 1236, 1648 or custom TEPA + measured drag pressure; machine jaw-range, pump-pressure (1,600 / 2,000 psi), and high-drag flags.
+  - ASTM F2620 / PPI TR-33 / PP-750 parameters: 400–450°F (425°F nominal) heater plate temp, Table 1 minimum melt bead size, ≥ 14" 4.5 min/in minimum heat soak, Table 2 maximum heater plate removal time (4–25 sec), 11 min/in cooling time under pressure (with Florida ≥ 100°F ambient flag and no-water-quenching notice), 30-min post-removal rough-handling / pullback wait (10 min for ≤ 1" IPS), and Florida QA/QC notes (49 CFR 192.283/192.285 & FL PSC Ch. 25-12 15-month operator requalification, AWWA C906 / FDEP Ch. 62-555 & 62-604, internal debeading).
+  - Bore string fusing schedule & weight: sticks needed, butt joints + extra joints, estimated cycle time per joint, total fusing hours/shifts before pullback, and approximate PE4710 pipe weight (0.960 g/cm³). Copyable plain-text sheet and print view.
+- Tested locally (`node --check` clean, 19/19 controls labeled, headless Chrome verified at 1280 px desktop and 390 px mobile; verified exact McElroy manual benchmark: 8" IPS DR 11, IFP 75 psi, Model 28 High Force TEPA 4.710 in², 30 psi drag → 338 psi gauge, 15 sec max open/close, 8.6 min cool in machine).
+- Linked from home bid-desk list; `sitemap.xml`, `README.md` and `CHANGELOG.md` updated.
+- Files: `fusion.html` (new), `index.html`, `sitemap.xml`, `README.md`, `CHANGELOG.md`. No forms, analytics, CNAME or `leads.json` changed.
+
 ## 2026-12-19
 - Live check first (Dec 19, 2026, ~3:30 AM ET): home, `liftstation.html`, `cablepull.html`, `gas.html`, `tools.html`, `bids.html`, `calc.html`, `county/desoto.html`, `leads.json` (19 leads, valid JSON), `common.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200; nothing broken.
 - New `dewater.html` "Bore pit dewatering: wellpoint flow, suction lift, frac tank & Florida permits", pairing with `pits.html` and `liftstation.html` for Florida's high water table.
