@@ -1,0 +1,251 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bore pit &amp; trench restoration takeoff: flowable fill, base, asphalt, concrete &amp; sod — Bore411</title><meta name="description" content="Free Florida HDD restoration takeoff calculator for bore pits and trenches: flowable fill (FDOT Spec 121) in CY, limerock base (204) in SY, Superpave asphalt (334) in tons at the FDOT spread rate, concrete sidewalk and driveway (522) in SY and CY, curb (520) in LF, performance turf sod (570) in SY and pallets, plus spoil swell and haul-off loads.">
+<link rel="canonical" href="https://bore411.com/restore.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Bore pit &amp; trench restoration takeoff: flowable fill, base, asphalt, concrete &amp; sod — Bore411"><meta property="og:description" content="Work out restoration quantities for bore pits and trenches using FDOT FY 2026-27 pay units: flowable fill CY, base SY, Superpave tons, sidewalk SY, curb LF, sod SY, and spoil haul-off loads."><meta property="og:url" content="https://bore411.com/restore.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}label.ck{display:block;margin:10px 0}label.ck input{width:auto;margin-right:6px}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row2{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+#sheet{width:100%;min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;white-space:pre}
+@media print{.apwa,header.top,footer,.btns,.warn{display:none!important}input,select,textarea{border:1px solid #999;background:#fff;color:#111}body{background:#fff;color:#111}.card{background:#fff;color:#111;border-color:#999}.mut{color:#333}.big,.flag,.ok{color:#111}}</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header></div>
+<main class="wrap"><section style="border-top:0"><h1>Bore pit &amp; trench surface restoration takeoff</h1>
+<p class="mut">Estimate the restoration quantities for the entry and exit pits and any open trench on a bore job: excavation and spoil haul-off, flowable fill or soil backfill, limerock base, Superpave asphalt, concrete sidewalk or driveway, curb, and sod. Units follow how FDOT measures and pays each item in the FY 2026-27 Standard Specifications. Everything stays in your browser.</p>
+<div class="warn"><b>Estimating reference only.</b> Your plans, permit conditions, the road owner's restoration detail (FDOT district, county or city) and the Engineer's measurement govern. All quantities here are estimates. Pair with <a href="/pits.html">bore pit &amp; trench safety</a>, <a href="/dewater.html">bore pit dewatering</a>, <a href="/mot.html">work zone traffic control</a> and <a href="/fdot-bore.html">FDOT bore rules</a>.</div>
+
+<section><h2>1. Pits, trench &amp; excavation</h2>
+<div class="grid two">
+<div class="card fields"><h3>What you dig</h3>
+<div class="row2">
+<div><label for="np">Number of bore pits</label><input type="number" id="np" value="2" min="0" max="200" step="1" inputmode="numeric"></div>
+<div><label for="pl">Pit length, each (ft)</label><input type="number" id="pl" value="8" min="0" step="0.5" inputmode="decimal"></div>
+</div>
+<div class="row2">
+<div><label for="pw">Pit width, each (ft)</label><input type="number" id="pw" value="4" min="0" step="0.5" inputmode="decimal"></div>
+<div><label for="pd">Pit depth, each (ft)</label><input type="number" id="pd" value="5" min="0" step="0.5" inputmode="decimal"></div>
+</div>
+<div class="row2">
+<div><label for="tl">Open trench length (ft, 0 if none)</label><input type="number" id="tl" value="0" min="0" step="1" inputmode="decimal"></div>
+<div><label for="tw">Trench width (ft)</label><input type="number" id="tw" value="2" min="0" step="0.25" inputmode="decimal"></div>
+</div>
+<div class="row2">
+<div><label for="td">Trench depth (ft)</label><input type="number" id="td" value="3" min="0" step="0.25" inputmode="decimal"></div>
+<div><label for="os">Pavement / surface cut beyond each pit or trench edge (ft)</label><input type="number" id="os" value="1" min="0" step="0.25" inputmode="decimal"></div>
+</div>
+<p class="mut">Pits and trench are measured at the top, as rectangles or a straight trench. Sloped pit walls (OSHA sloping) dig more dirt at the top than the bottom; if your pit is sloped, use the average length and width. The cut beyond each edge is your restoration patch size (for example a saw-cut T-patch); use the offset your permit or the road owner requires.</p>
+</div>
+<div class="card res"><h3>Excavation &amp; restoration area</h3><div id="out-exc" aria-live="polite"></div></div>
+</div></section>
+
+<section><h2>2. Backfill &amp; spoil haul-off</h2>
+<div class="grid two">
+<div class="card fields"><h3>Backfill &amp; haul inputs</h3>
+<label for="bf">Backfill type</label>
+<select id="bf">
+<option value="ff" selected>Flowable fill (FDOT Spec 121), full depth</option>
+<option value="soil">Compacted soil from the excavation</option>
+<option value="import">Imported compacted fill</option>
+</select>
+<div class="row2">
+<div><label for="disp">Volume taken by pipe, conduit &amp; structures (CY, 0 if small)</label><input type="number" id="disp" value="0" min="0" step="0.1" inputmode="decimal"></div>
+<div><label for="ffw">Flowable fill order allowance for waste &amp; overdig (%)</label><input type="number" id="ffw" value="5" min="0" max="100" step="1" inputmode="decimal"></div>
+</div>
+<div class="row2">
+<div><label for="sw">Spoil swell, loose vs bank (%) — your estimate</label><input type="number" id="sw" value="25" min="0" max="100" step="5" inputmode="decimal"></div>
+<div><label for="trk">Truck capacity, loose (CY per load)</label><input type="number" id="trk" value="12" min="0.5" step="0.5" inputmode="decimal"></div>
+</div>
+<p class="mut">Swell depends on the soil; type the value from your own experience or soils report. With flowable fill, all excavated dirt usually leaves the site; with soil backfill, only the displaced volume plus the space the new base, asphalt or concrete takes up needs hauling (approximate).</p>
+</div>
+<div class="card res"><h3>Backfill &amp; haul-off (est.)</h3><div id="out-back" aria-live="polite"></div></div>
+</div></section>
+
+<section><h2>3. Surface restoration layers</h2>
+<div class="grid two">
+<div class="card fields"><h3>Surface &amp; layers</h3>
+<label for="surf">Existing surface to restore</label>
+<select id="surf">
+<option value="asph" selected>Asphalt pavement (base + Superpave)</option>
+<option value="conc">Concrete sidewalk or driveway</option>
+<option value="turf">Turf / sod only</option>
+</select>
+<div id="asph-fields">
+<label class="ck"><input type="checkbox" id="ck-base" checked> Replace limerock base (FDOT Spec 204)</label>
+<div class="row2">
+<div><label for="bt">Base thickness (in)</label><input type="number" id="bt" value="8" min="0" step="0.5" inputmode="decimal"></div>
+<div><label for="bd">Base compacted density for tons (lb/ft³, optional)</label><input type="number" id="bd" value="" min="0" step="1" placeholder="from supplier / Proctor" inputmode="decimal"></div>
+</div>
+<label class="ck"><input type="checkbox" id="ck-asp" checked> Replace Superpave asphalt (FDOT Spec 334)</label>
+<div class="row2">
+<div><label for="at">Asphalt thickness (in)</label><input type="number" id="at" value="2" min="0" step="0.25" inputmode="decimal"></div>
+<div><label for="gmm">Mix maximum specific gravity Gmm</label><input type="number" id="gmm" value="2.540" min="1.5" max="3.5" step="0.001" inputmode="decimal"></div>
+</div>
+<p class="mut">Gmm 2.540 is the value FDOT uses for plan quantities (110 lb/yd² per inch). Use the Gmm on the verified mix design if you have it.</p>
+</div>
+<div id="conc-fields" style="display:none">
+<div class="row2">
+<div><label for="ct">Concrete thickness (in)</label><input type="number" id="ct" value="4" min="0" step="0.5" inputmode="decimal"></div>
+<div><label for="cw">Concrete order allowance for waste (%)</label><input type="number" id="cw" value="5" min="0" max="100" step="1" inputmode="decimal"></div>
+</div>
+<label for="cl">Curb &amp; gutter to replace (LF, FDOT Spec 520)</label><input type="number" id="cl" value="0" min="0" step="1" inputmode="decimal">
+<label for="ca">Curb &amp; gutter cross-section area (ft², optional, for CY)</label><input type="number" id="ca" value="" min="0" step="0.05" placeholder="from the plan detail" inputmode="decimal">
+</div>
+<label class="ck"><input type="checkbox" id="ck-sod"> Also sod disturbed turf around the pits (FDOT Spec 570)</label>
+<div class="row2">
+<div><label for="sa">Extra sod area beyond the restoration patches (SY)</label><input type="number" id="sa" value="0" min="0" step="1" inputmode="decimal"></div>
+<div><label for="sp">Sod per pallet (SY, from your sod supplier)</label><input type="number" id="sp" value="" min="0" step="1" placeholder="supplier's pallet size" inputmode="decimal"></div>
+</div>
+<p class="mut">Match existing thickness where the permit says so. Thicknesses above are starting values you can change, not FDOT minimums.</p>
+</div>
+<div class="card res"><h3>Restoration quantities (est.)</h3><div id="out-rest" aria-live="polite"></div></div>
+</div></section>
+
+<section><h2>Copyable restoration takeoff</h2>
+<div class="card">
+<p class="mut">Copy a plain-text takeoff for your estimate, supplier order or bid file, or print this page.</p>
+<label for="sheet" class="mut">Plain-text takeoff</label>
+<textarea id="sheet" readonly></textarea>
+<div class="btns"><button type="button" id="btn-copy">Copy takeoff</button><button type="button" id="btn-print">Print takeoff</button><span id="copy-msg" class="mut" aria-live="polite"></span></div>
+</div></section>
+
+<section><h2>FDOT pay units &amp; sources</h2>
+<div class="card"><div class="tbl"><table class="lg"><caption>FDOT Standard Specifications for Road and Bridge Construction, FY 2026-27</caption><thead><tr><th>Item</th><th>Section</th><th>Measured / paid</th></tr></thead><tbody>
+<tr><td>Flowable Fill</td><td>121 (121-7; Item 121-70)</td><td>Cubic yard, in place; nothing outside neat line limits or wasted</td></tr>
+<tr><td>Limerock base (Optional Base)</td><td>204 (204-11.1; Item 285-7-)</td><td>Square yard, plan quantity area; compacted to ≥ 100% of max density by FM 1-T 180, Method D (98% shoulders / shared use paths) (204-6.3)</td></tr>
+<tr><td>Superpave Asphaltic Concrete</td><td>334 (334-1.4)</td><td>Ton. Spread rate (lb/yd²) = t × Gmm × 43.3; plan quantities use Gmm 2.540 = 110 lb/yd²-in</td></tr>
+<tr><td>Concrete Sidewalks and Driveways</td><td>522 (522-10; Item 522-)</td><td>Square yard, plan quantity</td></tr>
+<tr><td>Concrete curb &amp; gutter</td><td>520 (520-11)</td><td>Feet, measured along the face of the curb</td></tr>
+<tr><td>Performance Turf (sod)</td><td>570 (570-8.1; Item 570-1-)</td><td>Square yard, plan quantity</td></tr>
+<tr><td>Conduit (directional bore)</td><td>630 (630-4)</td><td>Per foot; the unit price includes spoils removal, flowable fill and restoration materials</td></tr>
+</tbody></table></div>
+<ul class="mut" style="padding-left:20px">
+<li><b>FDOT Standard Specifications for Road and Bridge Construction, FY 2026-27 edition</b>, Sections 120-5 (surplus excavated material), 121, 125-6, 125-10 (site restoration), 204, 334, 520, 522, 570 and 630, read Dec 21, 2026.</li>
+<li><b>Geometry:</b> cubic yards = cubic feet ÷ 27; square yards = square feet ÷ 9; tons = pounds ÷ 2,000. Swell, waste allowances, truck size, base density and sod pallet size are your inputs.</li>
+<li>On FDOT conduit work the per-foot conduit price already includes flowable fill and restoration (630-4), so price restoration inside that item rather than as a separate pay item unless the plans say otherwise.</li>
+</ul></div></section>
+</main>
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)&&v>0?v:0;};
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+
+function calc(){
+  const np=Math.floor(num('np')),pl=num('pl'),pw=num('pw'),pd=num('pd');
+  const tl=num('tl'),tw=num('tw'),td=num('td'),os=num('os');
+  const pitCF=np*pl*pw*pd, trCF=tl*tw*td;
+  const bankCY=(pitCF+trCF)/27;
+  const pitTop=np*pl*pw, trTop=tl*tw;
+  const pitPatch=np*(pl+2*os)*(pw+2*os);
+  const trPatch=tl>0?(tl+2*os)*(tw+2*os):0;
+  const topSF=pitTop+trTop, patchSF=pitPatch+trPatch;
+  const patchSY=patchSF/9;
+  const surf=$('surf').value;
+  const disp=num('disp');
+  const bf=$('bf').value;
+  const base=surf==='asph'&&$('ck-base').checked, asp=surf==='asph'&&$('ck-asp').checked;
+  const bt=base?num('bt'):0, at=asp?num('at'):0, ct=surf==='conc'?num('ct'):0;
+  const baseCY=patchSF*(bt/12)/27, aspCY=patchSF*(at/12)/27, concCY=patchSF*(ct/12)/27;
+  const bd=num('bd');
+  const baseTons=bd>0?baseCY*27*bd/2000:null;
+  const gmm=num('gmm')||2.540;
+  const spread=at*gmm*43.3;
+  const aspTons=patchSY*spread/2000;
+  const concOrder=concCY*(1+num('cw')/100);
+  const cl=surf==='conc'?num('cl'):0, ca=num('ca');
+  const curbCY=cl>0&&ca>0?cl*ca/27:null;
+  const sodOn=surf==='turf'||$('ck-sod').checked;
+  const sodSY=sodOn?patchSY+num('sa'):0;
+  const sp=num('sp');
+  const pallets=sp>0?sodSY/sp:null;
+  const ffNet=Math.max(0,bankCY-disp);
+  const ffOrder=ffNet*(1+num('ffw')/100);
+  let spoilBank;
+  if(bf==='soil'){spoilBank=Math.min(bankCY,disp+(baseCY+aspCY+concCY+(curbCY||0)));}
+  else{spoilBank=bankCY;}
+  const swell=num('sw');
+  const looseCY=spoilBank*(1+swell/100);
+  const trk=num('trk');
+  const loads=trk>0?Math.ceil(looseCY/trk-1e-9):null;
+  return {np,pl,pw,pd,tl,tw,td,os,pitCF,trCF,bankCY,topSF,patchSF,patchSY,surf,disp,bf,base,asp,bt,at,ct,baseCY,aspCY,concCY,bd,baseTons,gmm,spread,aspTons,concOrder,cl,ca,curbCY,sodOn,sodSY,sp,pallets,ffNet,ffOrder,spoilBank,swell,looseCY,trk,loads};
+}
+
+function render(){
+  const r=calc();
+  $('asph-fields').style.display=r.surf==='asph'?'':'none';
+  $('conc-fields').style.display=r.surf==='conc'?'':'none';
+  let h='<p class="mut">Bank excavation</p><div class="big">'+fmt(r.bankCY)+' CY</div>';
+  h+='<ul><li>Pits: '+r.np+' × '+fmt(r.pl,1)+' × '+fmt(r.pw,1)+' × '+fmt(r.pd,1)+' ft = '+fmt(r.pitCF/27)+' CY</li>';
+  if(r.trCF>0)h+='<li>Trench: '+fmt(r.tl,1)+' × '+fmt(r.tw,1)+' × '+fmt(r.td,1)+' ft = '+fmt(r.trCF/27)+' CY</li>';
+  h+='<li>Top opening area: '+fmt(r.topSF,0)+' ft² ('+fmt(r.topSF/9)+' SY)</li>';
+  h+='<li>Restoration patch area (with '+fmt(r.os,2)+' ft beyond each edge): <b>'+fmt(r.patchSF,0)+' ft² = '+fmt(r.patchSY)+' SY</b></li></ul>';
+  $('out-exc').innerHTML=h;
+
+  let b='';
+  if(r.bf==='ff'){
+    b+='<p class="mut">Flowable fill (Spec 121, paid per CY)</p><div class="big">'+fmt(r.ffNet)+' CY neat</div><p>Order about <b>'+fmt(r.ffOrder)+' CY</b> with your waste allowance. FDOT pays only flowable fill inside the neat line limits (121-7).</p>';
+  }else if(r.bf==='soil'){
+    b+='<p class="mut">Compacted soil backfill from the excavation</p><div class="big">'+fmt(Math.max(0,r.bankCY-r.spoilBank))+' CY kept</div><p>Reuse suitable excavated material for backfill (125-6) and compact it to the spec for the work.</p>';
+  }else{
+    b+='<p class="mut">Imported compacted fill</p><div class="big">'+fmt(r.ffNet)+' CY neat</div><p>Estimate; order by the supplier\'s loose or compacted measure.</p>';
+  }
+  b+='<p class="mut">Spoil to haul off (est.)</p><p><b>'+fmt(r.spoilBank)+' CY bank → '+fmt(r.looseCY)+' CY loose</b> at '+fmt(r.swell,0)+'% swell</p>';
+  if(r.loads!==null)b+='<p>About <b>'+r.loads+' truck load'+(r.loads===1?'':'s')+'</b> at '+fmt(r.trk,1)+' CY loose per load.</p>';
+  b+='<p class="mut">Dispose of surplus excavated material as the plans show, or take ownership and dispose of it outside the right-of-way (120-5.1).</p>';
+  $('out-back').innerHTML=b;
+
+  let s='<p class="mut">Restoration area: '+fmt(r.patchSY)+' SY ('+fmt(r.patchSF,0)+' ft²)</p><ul>';
+  if(r.surf==='asph'){
+    if(r.base)s+='<li><b>Limerock base (204):</b> '+fmt(r.patchSY)+' SY at '+fmt(r.bt,1)+' in = '+fmt(r.baseCY)+' CY'+(r.baseTons!==null?' ≈ '+fmt(r.baseTons)+' tons at '+fmt(r.bd,0)+' lb/ft³':' (enter base density for tons)')+'</li>';
+    if(r.asp)s+='<li><b>Superpave asphalt (334):</b> '+fmt(r.at,2)+' in × Gmm '+fmt(r.gmm,3)+' × 43.3 = '+fmt(r.spread,0)+' lb/yd² → <b>'+fmt(r.aspTons)+' tons</b></li>';
+    if(!r.base&&!r.asp)s+='<li class="flag">No base or asphalt layer selected.</li>';
+  }else if(r.surf==='conc'){
+    s+='<li><b>Concrete sidewalk / driveway (522):</b> '+fmt(r.patchSY)+' SY at '+fmt(r.ct,1)+' in = <b>'+fmt(r.concCY)+' CY</b> neat, about '+fmt(r.concOrder)+' CY to order</li>';
+    if(r.cl>0)s+='<li><b>Curb &amp; gutter (520):</b> '+fmt(r.cl,0)+' LF'+(r.curbCY!==null?' ≈ '+fmt(r.curbCY)+' CY at '+fmt(r.ca,2)+' ft² section':'')+'</li>';
+  }
+  if(r.sodOn)s+='<li><b>Performance turf / sod (570):</b> <b>'+fmt(r.sodSY)+' SY</b>'+(r.pallets!==null?' ≈ '+fmt(r.pallets,1)+' pallets ('+Math.ceil(r.pallets-1e-9)+' to order) at '+fmt(r.sp,0)+' SY/pallet':'')+'</li>';
+  s+='</ul><p class="mut">Estimates only; match the existing section and the road owner\'s restoration detail.</p>';
+  $('out-rest').innerHTML=s;
+  $('sheet').value=sheet(r);
+}
+
+function sheet(r){
+  const L=['Bore411 — Bore pit & trench restoration takeoff (estimates)','',
+  '1. Excavation',
+  '- Pits: '+r.np+' x '+fmt(r.pl,1)+' x '+fmt(r.pw,1)+' x '+fmt(r.pd,1)+' ft = '+fmt(r.pitCF/27)+' CY'];
+  if(r.trCF>0)L.push('- Trench: '+fmt(r.tl,1)+' x '+fmt(r.tw,1)+' x '+fmt(r.td,1)+' ft = '+fmt(r.trCF/27)+' CY');
+  L.push('- Bank excavation: '+fmt(r.bankCY)+' CY',
+  '- Restoration patch area ('+fmt(r.os,2)+' ft beyond edges): '+fmt(r.patchSF,0)+' sq ft = '+fmt(r.patchSY)+' SY','',
+  '2. Backfill & haul-off');
+  if(r.bf==='ff')L.push('- Flowable fill (FDOT 121, per CY): '+fmt(r.ffNet)+' CY neat; order ~'+fmt(r.ffOrder)+' CY');
+  else if(r.bf==='soil')L.push('- Compacted soil backfill from excavation: '+fmt(Math.max(0,r.bankCY-r.spoilBank))+' CY kept');
+  else L.push('- Imported compacted fill: '+fmt(r.ffNet)+' CY neat');
+  L.push('- Spoil haul-off: '+fmt(r.spoilBank)+' CY bank = '+fmt(r.looseCY)+' CY loose ('+fmt(r.swell,0)+'% swell)'+(r.loads!==null?'; ~'+r.loads+(r.loads===1?' load':' loads')+' at '+fmt(r.trk,1)+' CY':''),'',
+  '3. Surface restoration');
+  if(r.surf==='asph'){
+    if(r.base)L.push('- Limerock base (FDOT 204, per SY): '+fmt(r.patchSY)+' SY, '+fmt(r.bt,1)+' in = '+fmt(r.baseCY)+' CY'+(r.baseTons!==null?' ~'+fmt(r.baseTons)+' tons':''));
+    if(r.asp)L.push('- Superpave asphalt (FDOT 334, per ton): '+fmt(r.at,2)+' in, spread '+fmt(r.spread,0)+' lb/yd2 (t x Gmm '+fmt(r.gmm,3)+' x 43.3) = '+fmt(r.aspTons)+' tons');
+  }else if(r.surf==='conc'){
+    L.push('- Concrete sidewalk/driveway (FDOT 522, per SY): '+fmt(r.patchSY)+' SY, '+fmt(r.ct,1)+' in = '+fmt(r.concCY)+' CY (~'+fmt(r.concOrder)+' CY to order)');
+    if(r.cl>0)L.push('- Curb & gutter (FDOT 520, per LF): '+fmt(r.cl,0)+' LF'+(r.curbCY!==null?' ~'+fmt(r.curbCY)+' CY':''));
+  }
+  if(r.sodOn)L.push('- Sod / performance turf (FDOT 570, per SY): '+fmt(r.sodSY)+' SY'+(r.pallets!==null?' ~'+Math.ceil(r.pallets-1e-9)+(Math.ceil(r.pallets-1e-9)===1?' pallet':' pallets'):''));
+  L.push('','Sources: FDOT Standard Specifications FY 2026-27, Sections 120, 121, 125, 204, 334, 520, 522, 570, 630. Estimates only; plans, permit and Engineer govern.','bore411.com/restore.html');
+  return L.join('\n');
+}
+
+document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',render);el.addEventListener('change',render);});
+$('btn-copy').addEventListener('click',()=>{
+  const t=$('sheet');
+  const done=()=>{$('copy-msg').textContent='Copied to clipboard.';setTimeout(()=>$('copy-msg').textContent='',3000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,()=>{t.select();document.execCommand('copy');done();});}
+  else{t.select();document.execCommand('copy');done();}
+});
+$('btn-print').addEventListener('click',()=>window.print());
+render();
+window.B411restore={calc,sheet};
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
