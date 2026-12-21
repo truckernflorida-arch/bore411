@@ -1,5 +1,16 @@
 # Bore411 changelog
 
+## 2026-12-21
+- Live check first (Dec 21, 2026, ~3:30 AM ET): home, `fusion.html`, `leads.json` (valid JSON), `common.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200; nothing broken.
+- New `restore.html` "Bore pit & trench surface restoration takeoff: flowable fill, base, asphalt, concrete & sod", pairing with `pits.html`, `dewater.html` and `mot.html`. Chosen over a bore-profile planner because `calc.html` already has a setback-to-depth planner (card 5) and a rod-by-rod bore log (card 6).
+  - Excavation: bore pits (count × L × W × D) plus optional trench → bank CY; restoration patch area with a user-entered cut beyond each edge, in SY.
+  - Backfill & haul-off: flowable fill (FDOT 121, paid per CY) neat and with an order allowance; or soil / imported fill; spoil haul-off with user swell % and truck loads.
+  - Surface: limerock base (204, SY / CY / optional tons), Superpave asphalt (334: spread rate = t × Gmm × 43.3 lb/yd²; plan Gmm 2.540 = 110 lb/yd²-in), concrete sidewalk/driveway (522, SY / CY), curb & gutter (520, LF), performance turf sod (570, SY / pallets). Copyable plain-text takeoff and print view.
+  - Sources: FDOT Standard Specifications for Road and Bridge Construction, FY 2026-27 (Sections 120-5, 121-7, 125-6, 125-10, 204-6.3, 204-11, 334-1.4, 520-11, 522-10, 570-8.1, 630-4). All outputs labeled estimates.
+- Tested locally (`node --check` clean, all 28 controls labeled, headings in order, `<main>` landmark, headless Chrome at 1280 px and 390 px with no horizontal overflow and no page errors). Benchmark: 2 pits 8 × 4 × 5 ft = 11.85 CY; patch with 1 ft offset 120 ft² = 13.33 SY; base 8 in = 2.96 CY; asphalt 2 in → 220 lb/yd² → 1.47 tons; 25% swell → 14.81 CY loose = 2 loads at 12 CY.
+- Linked from home bid-desk list; `sitemap.xml`, `README.md` and `CHANGELOG.md` updated. `tools.html` not changed (it does not link `fusion.html` or `dewater.html` either).
+- Files: `restore.html` (new), `index.html`, `sitemap.xml`, `README.md`, `CHANGELOG.md`. No forms, analytics, CNAME or `leads.json` changed.
+
 ## 2026-12-20
 - Live check first (Dec 20, 2026, ~3:28 AM ET): home, `dewater.html`, `liftstation.html`, `cablepull.html`, `leads.json` (17 leads, valid JSON), `common.js`, `style.css`, and `sitemap.xml` returned 200; nothing broken.
 - New `fusion.html` "HDPE butt fusion calculator: ASTM F2620 pressure, cool time & string schedule", pairing with `calc.html`, `water.html`, `forcemain.html`, `gas.html`, and `cablepull.html`.
