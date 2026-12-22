@@ -1,5 +1,16 @@
 # Bore411 changelog
 
+## 2026-12-22
+- Live check first (Dec 22, 2026, ~3:29 AM ET): home, `restore.html`, `leads.json` (18 leads, valid JSON), `common.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200; nothing broken.
+- New `compaction.html` "Trench & bore pit compaction, Proctor & moisture calculator", pairing with `restore.html`, `pits.html`, `dewater.html`, `water.html`, `forcemain.html`, and `gravity.html`.
+  - Field density & Proctor check: computes dry density (`wet / (1 + w/100)`) and % MDD against FDOT FY 2026-27 presets — trench/bore pit/structure backfill (100% Standard Proctor, FM 1-T 099, 125-9.2 / 120-10.2.2), pipe cover zone with >15 in cover (95% Standard Proctor, 125-9.2), stabilized subgrade (98% Modified Proctor, FM 1-T 180, 160-4.2.2), roadway base (100% Modified Proctor, 204-6.3), shoulder/shared-use path base (98% Modified Proctor, 204-6.3), or custom. Automatically flags >105% MDD per FDOT 120-10.1.2 (triggers IV test within 5 ft) and checks moisture against OMC window.
+  - Water truck & moisture conditioning: trench/pit dimensions or direct compacted CY → dry soil tons, neat water gallons (8.345 lb/gal at 60°F), evaporation-adjusted gallons, gal/CY, and water-truck loads (or excess moisture to aerate/blend when wet of target).
+  - Lift count & FDOT testing frequency: checks planned compacted lift thickness against FDOT Table 125-1 & 125-8 limits (4 in hand tamper, 6 in soil envelope/structures, 12 in Group 1 above envelope, Group 2 1-LOT / 5-test control section flag per 125-8.1.6.1), wet-trench A-3 / Type D-4 wrapped stone rules (125-8.2.5 & 125-8.3.4), and QC/Verification test counts (Tables 120-3 & 125-2, 125-9.1.1 reduced frequency). Copyable plain-text summary and print view.
+  - Sources: FDOT Standard Specifications for Road and Bridge Construction, FY 2026-27 (Sections 120-9, 120-10, 125-8, 125-9, 160-4.2.2, 204-6.3; FM 1-T 099, FM 1-T 180, FM 1-T 310, FM 5-507, ASTM D4643). All outputs labeled screening estimates.
+- Tested locally (`node --check` exit 0, all 26 controls labeled, headings `[1,2,2,2,2,2]`, `<main>` landmark, headless Chrome DOM check). Benchmarks: wet 128.5 pcf @ 10.5% moisture vs 115.0 pcf MDD → 116.3 pcf dry (101.1%, PASS); 100 × 4 × 4 ft (59.3 CY, 92.0 dry tons) from 6% to 11% moisture → 1,102 gal neat / 1,213 gal w/ 10% evap (20.5 gal/CY, 1 load @ 2,000 gal); 4 ft depth @ 6 in lifts → 8 lifts (~7.5 in loose), 4 LOTs → 4 QC / 1 Verification.
+- Linked from home bid-desk list; `sitemap.xml`, `README.md` and `CHANGELOG.md` updated.
+- Files: `compaction.html` (new), `index.html`, `sitemap.xml`, `README.md`, `CHANGELOG.md`. No forms, analytics, CNAME or `leads.json` changed.
+
 ## 2026-12-21
 - Live check first (Dec 21, 2026, ~3:30 AM ET): home, `fusion.html`, `leads.json` (valid JSON), `common.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200; nothing broken.
 - New `restore.html` "Bore pit & trench surface restoration takeoff: flowable fill, base, asphalt, concrete & sod", pairing with `pits.html`, `dewater.html` and `mot.html`. Chosen over a bore-profile planner because `calc.html` already has a setback-to-depth planner (card 5) and a rod-by-rod bore log (card 6).
