@@ -1,0 +1,335 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trench &amp; bore pit compaction, Proctor &amp; moisture calculator — Bore411</title><meta name="description" content="Free Florida trench and bore pit compaction calculator: dry density and % Proctor check (FDOT 120-10.2, 125-9.2, 160-4.2, 204-6.3), >105% IV flag, water-truck moisture conditioning gallons, FDOT Table 125-1 lift limits and testing frequency.">
+<link rel="canonical" href="https://bore411.com/compaction.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Trench &amp; bore pit compaction, Proctor &amp; moisture calculator — Bore411"><meta property="og:description" content="Check nuclear gauge dry density against FDOT Standard and Modified Proctor limits, figure water-truck gallons to reach optimum moisture, and verify FDOT Section 125 lift thickness and testing frequency."><meta property="og:url" content="https://bore411.com/compaction.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.bad{color:#ff6b6b;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}label.ck{display:block;margin:10px 0}label.ck input{width:auto;margin-right:6px}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row2{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+#sheet{width:100%;min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;white-space:pre}
+@media print{.apwa,header.top,footer,.btns,.warn{display:none!important}input,select,textarea{border:1px solid #999;color:#000;background:#fff}body{background:#fff;color:#000}.card{border:1px solid #ccc;background:#fff;break-inside:avoid}}</style>
+</head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header>
+
+<main>
+<div class="kicker">Bore pit &amp; trench backfill QC · FDOT Sections 120, 125, 160 &amp; 204</div>
+<h1>Trench &amp; bore pit compaction, Proctor &amp; moisture calculator</h1>
+<p class="sub">Check field nuclear gauge readings against FDOT Standard and Modified Proctor requirements, estimate water-truck gallons needed to hit optimum moisture, and verify lift thickness and testing frequency under FDOT FY 2026-27 specs. Pairs with <a href="/restore.html">restoration takeoff</a>, <a href="/pits.html">bore pit safety</a>, and <a href="/dewater.html">dewatering</a>. Everything runs in your browser; nothing is uploaded.</p>
+
+<div class="warn" role="note"><strong>Screening estimates only.</strong> Project plans, county or municipal utility standards, geotechnical reports, and the Engineer of Record govern. Official acceptance requires calibrated testing (FM 1-T 310, FM 1-T 099, FM 1-T 180) and Engineer verification.</div>
+
+<section class="card fields">
+<h2>1. Field density &amp; Proctor pass/fail check</h2>
+<p class="muted">Enter the lab Proctor (MDD &amp; OMC) and field nuclear gauge wet density and moisture content. Dry density is computed as wet density &divide; (1 + w / 100).</p>
+<label for="spec">Specification preset</label>
+<select id="spec">
+  <option value="fdot125" selected>FDOT 125-9.2 / 120-10.2 — Trench, bore pit &amp; structure backfill (100% Standard Proctor, FM 1-T 099)</option>
+  <option value="fdot125cov">FDOT 125-9.2 — Pipe cover zone, &gt;15 in cover below base/grade (95% Standard Proctor, FM 1-T 099)</option>
+  <option value="fdot160">FDOT 160-4.2.2 — Stabilized subgrade (98% Modified Proctor, FM 1-T 180)</option>
+  <option value="fdot204">FDOT 204-6.3 — Roadway base course (100% Modified Proctor, FM 1-T 180 Method D)</option>
+  <option value="fdot204sh">FDOT 204-6.3 — Shoulder / shared-use path base (98% Modified Proctor, FM 1-T 180 Method D)</option>
+  <option value="custom">Custom agency / municipal specification</option>
+</select>
+<div class="row2">
+  <div><label for="req">Required minimum compaction (%)</label><input id="req" type="number" min="70" max="105" step="0.5" value="100"></div>
+  <div><label for="mwin">Moisture tolerance around OMC (&plusmn;%)</label><input id="mwin" type="number" min="0" max="10" step="0.5" value="2"></div>
+</div>
+<div class="row2">
+  <div><label for="mdd">Lab Maximum Dry Density, MDD (lb/ft&sup3;)</label><input id="mdd" type="number" min="60" max="160" step="0.1" value="115.0"></div>
+  <div><label for="omc">Lab Optimum Moisture Content, OMC (%)</label><input id="omc" type="number" min="0" max="40" step="0.1" value="11.0"></div>
+</div>
+<div class="row2">
+  <div><label for="wet">Field wet (bulk) density (lb/ft&sup3;)</label><input id="wet" type="number" min="60" max="175" step="0.1" value="128.5"></div>
+  <div><label for="moist">Field moisture content (%)</label><input id="moist" type="number" min="0" max="50" step="0.1" value="10.5"></div>
+</div>
+<div class="res" id="out-proctor" aria-live="polite"></div>
+</section>
+
+<section class="card fields">
+<h2>2. Water truck &amp; moisture conditioning estimate</h2>
+<p class="muted">Estimate gallons of water required to raise backfill from its current moisture to target moisture (water weight at 60&deg;F = 8.345 lb/gal). If soil is wetter than target, shows excess moisture to dry or blend.</p>
+<label for="vmode">Backfill volume input</label>
+<select id="vmode">
+  <option value="dim" selected>By trench or bore pit dimensions (count &times; L &times; W &times; D)</option>
+  <option value="cy">Direct compacted volume (CY)</option>
+</select>
+<div id="dim-box">
+  <div class="row2">
+    <div><label for="cnt">Number of pits / trench segments</label><input id="cnt" type="number" min="1" max="500" step="1" value="1"></div>
+    <div><label for="len">Length each (ft)</label><input id="len" type="number" min="0" max="50000" step="1" value="100"></div>
+  </div>
+  <div class="row2">
+    <div><label for="wid">Width each (ft)</label><input id="wid" type="number" min="0" max="200" step="0.5" value="4"></div>
+    <div><label for="dep">Backfill depth to condition (ft)</label><input id="dep" type="number" min="0" max="50" step="0.25" value="4"></div>
+  </div>
+</div>
+<div id="cy-box" style="display:none">
+  <label for="dcy">Compacted backfill volume (CY)</label><input id="dcy" type="number" min="0" max="100000" step="1" value="60">
+</div>
+<div class="row2">
+  <div><label for="gd">Soil dry unit weight (lb/ft&sup3;)</label><input id="gd" type="number" min="60" max="155" step="0.5" value="115.0"></div>
+  <div><label for="evap">Evaporation &amp; field loss allowance (%)</label><input id="evap" type="number" min="0" max="50" step="1" value="10"></div>
+</div>
+<div class="row2">
+  <div><label for="wcur">Current soil moisture (%)</label><input id="wcur" type="number" min="0" max="50" step="0.1" value="6.0"></div>
+  <div><label for="wtgt">Target soil moisture (%)</label><input id="wtgt" type="number" min="0" max="40" step="0.1" value="11.0"></div>
+</div>
+<label for="truck">Water truck tank size (gal)</label><input id="truck" type="number" min="100" max="10000" step="100" value="2000">
+<div class="res" id="out-water" aria-live="polite"></div>
+</section>
+
+<section class="card fields">
+<h2>3. Lift count, FDOT Table 125-1 lift limits &amp; testing frequency</h2>
+<p class="muted">Check your planned compacted lift thickness against FDOT Section 125-8 / Table 125-1 limits and estimate QC and Verification density test counts (Tables 120-3 &amp; 125-2).</p>
+<label for="zone">Backfill zone &amp; AASHTO soil group</label>
+<select id="zone">
+  <option value="env" selected>Within pipe soil envelope (bedding &amp; cover to 12 in above pipe) or around structures — max 6 in</option>
+  <option value="g1">Above soil envelope — Group 1 (A-3, or A-2-4 with &le;15% passing No. 200) — up to 12 in</option>
+  <option value="g2">Above soil envelope — Group 2 (A-1, A-2-4 &gt;15% fines, A-2-5/6/7, A-4/5/6, A-7 LL&lt;50) — 6 in (12 in w/ test section)</option>
+  <option value="hand">Limited area / hand tamping only (tamper face &le;100 in&sup2;) — max 4 in</option>
+</select>
+<div class="row2">
+  <div><label for="ldep">Total backfill depth to compact (ft)</label><input id="ldep" type="number" min="0.5" max="50" step="0.25" value="4.0"></div>
+  <div><label for="lift">Planned compacted lift thickness (in)</label><input id="lift" type="number" min="2" max="24" step="1" value="6"></div>
+</div>
+<div class="row2">
+  <div><label for="bulk">Loose-to-compacted thickness factor</label><input id="bulk" type="number" min="1.05" max="1.60" step="0.05" value="1.25"></div>
+  <div><label for="lots">Planned LOTs on run / project</label><input id="lots" type="number" min="1" max="500" step="1" value="4"></div>
+</div>
+<label class="ck"><input id="shldr" type="checkbox"> Shoulder-only area, shared-use path, or sidewalk (FDOT Table 120-3: Verification 1 per 2 LOTs; no reduced QC frequency)</label>
+<label class="ck"><input id="wetcond" type="checkbox"> Wet trench / groundwater below mechanical tamper elevation (show FDOT 125-8.2.5 &amp; 125-8.3.4 options)</label>
+<div class="res" id="out-lifts" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>4. Copyable compaction QC &amp; water-conditioning sheet</h2>
+<p class="muted">Plain-text summary you can paste into <a href="/dailylog.html">Daily Bore Log</a>, an inspector email, or a field notebook.</p>
+<textarea id="sheet" readonly aria-label="Copyable compaction QC summary"></textarea>
+<div class="btns"><button type="button" id="btn-copy">Copy summary</button><button type="button" id="btn-print">Print / save PDF</button><span id="copy-msg" class="ok" role="status" aria-live="polite"></span></div>
+</section>
+
+<section class="card">
+<h2>FDOT FY 2026-27 compaction reference &amp; sources</h2>
+<div style="overflow-x:auto">
+<table class="lg">
+<thead><tr><th>Zone / Material</th><th>FDOT Spec</th><th>Min. Density</th><th>Max Compacted Lift</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Trench, bore pit &amp; embankment backfill</td><td>120-10.2.2, 125-9.2</td><td>100% Standard Proctor (FM 1-T 099)</td><td>6 in (or 12 in above soil envelope for Group 1)</td><td>&gt;105% triggers IV test within 5 ft (120-10.1.2).</td></tr>
+<tr><td>Pipe cover zone (&gt;15 in cover below base/concrete/unpaved)</td><td>125-8.3.3.3, 125-9.2</td><td>95% Standard Proctor (FM 1-T 099)</td><td>6 in (both sides evenly)</td><td>Soil envelope: A-1, A-2, or A-3 (A-4 allowed for concrete pipe, 125-8.3.2.2).</td></tr>
+<tr><td>Around drainage structures</td><td>125-8.1.6, 125-9.2</td><td>100% Standard Proctor (FM 1-T 099)</td><td>6 in (4 in hand tamper)</td><td>Applies 1 pipe diameter, min 3 ft from outside face of structure.</td></tr>
+<tr><td>Stabilized subgrade</td><td>160-4.2.2</td><td>98% Modified Proctor (FM 1-T 180)</td><td>Per plans / Section 160</td><td>Upper 6 in to be grassed compacted to reasonably firm condition.</td></tr>
+<tr><td>Graded aggregate / limerock base</td><td>204-6.3</td><td>100% Modified Proctor (FM 1-T 180 Method D)</td><td>Per 200-6.1.2</td><td>98% Modified Proctor for shoulder-only areas &amp; shared-use paths.</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>FDOT Standard Specifications for Road and Bridge Construction, FY 2026-27</strong>: Sections 120-9 (Compaction Requirements), 120-10 (Acceptance Program, Table 120-3, 120-10.1.2 &gt;105% rule, 120-10.6.1 4.5 lb/ft&sup3; Proctor tolerance), 125-8 (Backfilling, Table 125-1, 125-8.2.5 &amp; 125-8.3.4 wet conditions), 125-9 (Acceptance Program, Table 125-2, 125-9.1.1 reduced frequency), 160-4.2.2 (Stabilized Subgrade), 204-6.3 (Base Density).</li>
+<li><strong>Florida Methods &amp; ASTM/AASHTO</strong>: FM 1-T 099 (Standard Proctor / AASHTO T 99), FM 1-T 180 (Modified Proctor / AASHTO T 180), FM 1-T 310 (Nuclear Density), FM 5-507 (Speedy Moisture), ASTM D4643 (Microwave Moisture).</li>
+<li><strong>Formulas</strong>: Dry density &gamma;<sub>d</sub> = &gamma;<sub>w</sub> / (1 + w/100); Relative compaction = (&gamma;<sub>d</sub> / MDD) &times; 100; Water mass = W<sub>dry</sub> &times; (w<sub>target</sub> &minus; w<sub>current</sub>) / 100; Gallons = lb / 8.345 (water density at 60&deg;F).</li>
+</ul>
+</section>
+</main>
+
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>&copy; 2026 Bore411</div></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:0;};
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const SPECS={
+  fdot125:{req:100,label:'FDOT 125-9.2 / 120-10.2 (100% Standard Proctor, FM 1-T 099)'},
+  fdot125cov:{req:95,label:'FDOT 125-9.2 Pipe cover zone >15 in cover (95% Standard Proctor, FM 1-T 099)'},
+  fdot160:{req:98,label:'FDOT 160-4.2.2 Stabilized subgrade (98% Modified Proctor, FM 1-T 180)'},
+  fdot204:{req:100,label:'FDOT 204-6.3 Roadway base (100% Modified Proctor, FM 1-T 180 Method D)'},
+  fdot204sh:{req:98,label:'FDOT 204-6.3 Shoulder/shared-use path base (98% Modified Proctor, FM 1-T 180 Method D)'},
+  custom:{req:null,label:'Custom specification'}
+};
+const ZONES={
+  env:{max:6,hardMax:6,label:'Within pipe soil envelope or around structures (FDOT 125-8.1.6 / 125-8.3.3)'},
+  g1:{max:12,hardMax:12,label:'Above soil envelope — Group 1: A-3 or A-2-4 <=15% passing #200 (Table 125-1)'},
+  g2:{max:6,hardMax:12,label:'Above soil envelope — Group 2 soils (Table 125-1; 6 in standard, up to 12 in with 5-test control section)'},
+  hand:{max:4,hardMax:4,label:'Limited area / hand tamping only, tamper face <=100 in2 (FDOT 125-8.2.3)'}
+};
+
+function calc(){
+  const specKey=$('spec').value;
+  const req=Math.max(0,num('req'));
+  const mwin=Math.max(0,num('mwin'));
+  const mdd=Math.max(0.01,num('mdd'));
+  const omc=Math.max(0,num('omc'));
+  const wet=Math.max(0,num('wet'));
+  const moist=Math.max(0,num('moist'));
+  const dry=wet/(1+moist/100);
+  const pct=(dry/mdd)*100;
+  const reqDry=mdd*(req/100);
+  const diffDry=dry-reqDry;
+  const diffPct=pct-req;
+  const pass=pct>=req-1e-9;
+  const over105=pct>105;
+  const dOmc=moist-omc;
+  const inMwin=Math.abs(dOmc)<=mwin+1e-9;
+
+  const vmode=$('vmode').value;
+  const cnt=Math.max(0,num('cnt'));
+  const len=Math.max(0,num('len'));
+  const wid=Math.max(0,num('wid'));
+  const dep=Math.max(0,num('dep'));
+  const volCF=vmode==='dim'?(cnt*len*wid*dep):(Math.max(0,num('dcy'))*27);
+  const volCY=volCF/27;
+  const gd=Math.max(0,num('gd'));
+  const evap=Math.max(0,num('evap'));
+  const wcur=Math.max(0,num('wcur'));
+  const wtgt=Math.max(0,num('wtgt'));
+  const truck=Math.max(1,num('truck'));
+  const dryLb=volCF*gd;
+  const dryTons=dryLb/2000;
+  const dW=wtgt-wcur;
+  const waterLbNeat=dryLb*(dW/100);
+  const waterGalNeat=waterLbNeat/8.345;
+  const waterGalOrder=dW>0?waterGalNeat*(1+evap/100):0;
+  const galPerCY=volCY>0?(waterGalOrder/volCY):0;
+  const truckLoads=dW>0?Math.ceil(waterGalOrder/truck):0;
+
+  const zoneKey=$('zone').value;
+  const z=ZONES[zoneKey];
+  const ldep=Math.max(0,num('ldep'));
+  const lift=Math.max(0.5,num('lift'));
+  const bulk=Math.max(1,num('bulk'));
+  const lots=Math.max(1,Math.round(num('lots')));
+  const shldr=$('shldr').checked;
+  const wetcond=$('wetcond').checked;
+  const liftCount=ldep>0?Math.ceil((ldep*12)/lift-1e-9):0;
+  const looseIn=lift*bulk;
+  const liftStatus=lift<=z.max?'ok':(lift<=z.hardMax?'testsec':'over');
+  const qcTests=lots;
+  const verDiv=shldr?2:4;
+  const verTests=Math.ceil(lots/verDiv);
+
+  return {
+    specKey,specLabel:SPECS[specKey].label,req,mwin,mdd,omc,wet,moist,dry,pct,reqDry,diffDry,diffPct,pass,over105,dOmc,inMwin,
+    vmode,cnt,len,wid,dep,volCF,volCY,gd,evap,wcur,wtgt,truck,dryLb,dryTons,dW,waterLbNeat,waterGalNeat,waterGalOrder,galPerCY,truckLoads,
+    zoneKey,z,ldep,lift,bulk,lots,shldr,wetcond,liftCount,looseIn,liftStatus,qcTests,verDiv,verTests
+  };
+}
+
+function render(){
+  $('dim-box').style.display=$('vmode').value==='dim'?'block':'none';
+  $('cy-box').style.display=$('vmode').value==='cy'?'block':'none';
+  const r=calc();
+
+  let pHtml='<p><strong>Computed dry density (estimate):</strong> '+fmt(r.dry,1)+' lb/ft&sup3; &nbsp;|&nbsp; <strong>Relative compaction:</strong> '+fmt(r.pct,1)+'% of MDD ('+fmt(r.req,1)+'% required = '+fmt(r.reqDry,1)+' lb/ft&sup3;)</p>';
+  if(r.pass){
+    pHtml+='<p class="ok">PASSES density threshold by '+fmt(r.diffPct,1)+' percentage points (+'+fmt(r.diffDry,1)+' lb/ft&sup3;).</p>';
+  }else{
+    pHtml+='<p class="bad">FAILS density threshold — short by '+fmt(Math.abs(r.diffPct),1)+' percentage points ('+fmt(Math.abs(r.diffDry),1)+' lb/ft&sup3;). Rework moisture/compaction and retest.</p>';
+  }
+  if(r.over105){
+    pHtml+='<p class="flag">FDOT 120-10.1.2 flag (&gt;105% MDD): dry density exceeds 105% of Proctor MDD. FDOT requires an Independent Verification (IV) density test within 5 ft and review of the Proctor / material classification.</p>';
+  }
+  const mSign=r.dOmc>=0?'+':'';
+  if(r.inMwin){
+    pHtml+='<p class="ok">Moisture check: '+mSign+fmt(r.dOmc,1)+'% from OMC (within &plusmn;'+fmt(r.mwin,1)+'% window).</p>';
+  }else if(r.dOmc<0){
+    pHtml+='<p class="flag">Dry of OMC by '+fmt(Math.abs(r.dOmc),1)+'% (outside &plusmn;'+fmt(r.mwin,1)+'%). Add water and mix uniformly before rolling (FDOT 120-9.1).</p>';
+  }else{
+    pHtml+='<p class="flag">Wet of OMC by '+fmt(r.dOmc,1)+'% (outside &plusmn;'+fmt(r.mwin,1)+'%). Scarify/aerate to dry or blend drier approved material (FDOT 120-9.1).</p>';
+  }
+  $('out-proctor').innerHTML=pHtml;
+
+  let wHtml='<p><strong>Backfill volume:</strong> '+fmt(r.volCY,1)+' compacted CY ('+fmt(r.volCF,0)+' ft&sup3;) &nbsp;|&nbsp; <strong>Dry soil mass:</strong> '+fmt(r.dryTons,1)+' tons ('+fmt(r.dryLb,0)+' lb)</p>';
+  if(r.dW>0.001){
+    wHtml+='<p><strong>Estimated water to add:</strong> '+fmt(r.waterGalNeat,0)+' gal neat &rarr; <strong>'+fmt(r.waterGalOrder,0)+' gal</strong> with '+fmt(r.evap,0)+'% evaporation allowance ('+fmt(r.galPerCY,1)+' gal/CY, ~'+r.truckLoads+' '+(r.truckLoads===1?'load':'loads')+' at '+fmt(r.truck,0)+' gal/truck).</p>';
+  }else if(r.dW<-0.001){
+    wHtml+='<p class="flag">Soil is '+fmt(Math.abs(r.dW),1)+'% wetter than target — do not add water. Excess moisture is ~'+fmt(Math.abs(r.waterGalNeat),0)+' gal ('+fmt(Math.abs(r.waterLbNeat),0)+' lb) to dry out by aerating/scarifying or blending dry material.</p>';
+  }else{
+    wHtml+='<p class="ok">Current soil moisture already matches target moisture (0 gal water needed).</p>';
+  }
+  $('out-water').innerHTML=wHtml;
+
+  let lHtml='<p><strong>Estimated lifts:</strong> '+r.liftCount+' compacted '+(r.liftCount===1?'lift':'lifts')+' at '+fmt(r.lift,1)+' in compacted (~'+fmt(r.looseIn,1)+' in loose spread at '+fmt(r.bulk,2)+'&times; factor) for '+fmt(r.ldep,2)+' ft depth.</p>';
+  if(r.liftStatus==='ok'){
+    lHtml+='<p class="ok">Lift thickness fits FDOT limit (&le;'+r.z.max+' in compacted) for selected zone.</p>';
+  }else if(r.liftStatus==='testsec'){
+    lHtml+='<p class="flag">Group 2 thick lift (&gt;6 in up to 12 in): requires written notice to the Engineer and a 1-LOT control test section passing 5 random QC density tests verified by FDOT (125-8.1.6.1, Table 125-1).</p>';
+  }else{
+    lHtml+='<p class="bad">Planned lift ('+fmt(r.lift,1)+' in) exceeds FDOT max ('+r.z.hardMax+' in compacted) for this zone. Reduce lift thickness.</p>';
+  }
+  lHtml+='<ul><li><strong>Minimum FDOT testing (Tables 120-3 &amp; 125-2) for '+r.lots+' LOT'+(r.lots===1?'':'s')+':</strong> '+r.qcTests+' QC density test'+(r.qcTests===1?'':'s')+' (1/LOT) and '+r.verTests+' Verification density test'+(r.verTests===1?'':'s')+' (1/'+r.verDiv+' LOTs). Plus 1 Standard Proctor &amp; Soil Classification/Organic test per soil type (QC &amp; Verification; Proctor tolerance &plusmn;4.5 lb/ft&sup3;, 120-10.6.1).</li>';
+  if(!r.shldr){
+    lHtml+='<li><strong>Reduced QC option (125-9.1.1):</strong> After 6 consecutive verified LOTs without adverse Resolution, with Engineer written approval, QC may reduce to 1 per 2 LOTs (or 1 per 4 LOTs for trench box operations); never on first or last lift of pipe.</li>';
+  }else{
+    lHtml+='<li><strong>Shoulder/path/sidewalk rule (120-10.4):</strong> Reduced testing frequency is not allowed in shoulder-only areas, shared-use paths, sidewalks, or first and last lifts.</li>';
+  }
+  if(r.wetcond){
+    lHtml+='<li class="flag"><strong>Wet trench backfill (125-8.2.5 &amp; 125-8.3.4):</strong> Below mechanical-tamper elevation (with written Engineer authorization), use either (a) A-3 sand only, hand/timber tamped until mechanical tamping is practical, or (b) Section 901 coarse aggregate (#89, #8, #78, #7, #68, #6, or #57) fully wrapped in Type D-4 geotextile (Section 514), kept at least 4 ft from trench/ditch ends. Verification tests the first lift not affected by water (Table 125-2).</li>';
+  }
+  lHtml+='</ul>';
+  $('out-lifts').innerHTML=lHtml;
+
+  $('sheet').value=sheet(r);
+}
+
+function sheet(r){
+  const L=[
+    'BORE411 COMPACTION QC & MOISTURE ESTIMATE (screening only)',
+    'Spec: '+r.specLabel,
+    '',
+    '1. FIELD DENSITY & PROCTOR CHECK',
+    '- Lab Proctor: MDD '+fmt(r.mdd,1)+' lb/ft3 | OMC '+fmt(r.omc,1)+'%',
+    '- Field gauge: Wet density '+fmt(r.wet,1)+' lb/ft3 | Moisture '+fmt(r.moist,1)+'%',
+    '- Computed dry density: '+fmt(r.dry,1)+' lb/ft3 ('+fmt(r.pct,1)+'% of MDD vs '+fmt(r.req,1)+'% req)',
+    '- Verdict: '+(r.pass?'PASS':'FAIL')+' ('+(r.diffPct>=0?'+':'')+fmt(r.diffPct,1)+'% pts / '+(r.diffDry>=0?'+':'')+fmt(r.diffDry,1)+' lb/ft3)',
+    '- Moisture vs OMC: '+(r.dOmc>=0?'+':'')+fmt(r.dOmc,1)+'% (window +/-'+fmt(r.mwin,1)+'%)',
+  ];
+  if(r.over105)L.push('- FLAG (FDOT 120-10.1.2): >105% MDD triggers IV test within 5 ft and Proctor review.');
+  L.push(
+    '',
+    '2. MOISTURE CONDITIONING ESTIMATE',
+    '- Volume: '+fmt(r.volCY,1)+' compacted CY ('+fmt(r.dryTons,1)+' dry tons at '+fmt(r.gd,1)+' lb/ft3)',
+    '- Moisture move: '+fmt(r.wcur,1)+'% -> '+fmt(r.wtgt,1)+'%'
+  );
+  if(r.dW>0.001){
+    L.push('- Water to add: '+fmt(r.waterGalNeat,0)+' gal neat | '+fmt(r.waterGalOrder,0)+' gal w/ '+fmt(r.evap,0)+'% evap ('+fmt(r.galPerCY,1)+' gal/CY, ~'+r.truckLoads+' loads @ '+fmt(r.truck,0)+' gal)');
+  }else if(r.dW<-0.001){
+    L.push('- Excess moisture to dry/blend: ~'+fmt(Math.abs(r.waterGalNeat),0)+' gal ('+fmt(Math.abs(r.waterLbNeat),0)+' lb)');
+  }else{
+    L.push('- Water to add: 0 gal (at target moisture)');
+  }
+  L.push(
+    '',
+    '3. LIFTS & FDOT TESTING FREQUENCY',
+    '- Zone: '+r.z.label,
+    '- Backfill depth: '+fmt(r.ldep,2)+' ft -> '+r.liftCount+' lifts @ '+fmt(r.lift,1)+' in compacted (~'+fmt(r.looseIn,1)+' in loose)',
+    '- Lift check: '+(r.liftStatus==='ok'?'Within FDOT limit':(r.liftStatus==='testsec'?'Requires 1-LOT, 5-test control section (125-8.1.6.1)':'EXCEEDS FDOT max ('+r.z.hardMax+' in)')),
+    '- Testing for '+r.lots+' LOT(s): '+r.qcTests+' QC (1/LOT) | '+r.verTests+' Verification (1/'+r.verDiv+' LOTs) | 1 Proctor & class per soil type',
+    '',
+    'Sources: FDOT Standard Specifications FY 2026-27 (Sections 120-9, 120-10, 125-8, 125-9, 160-4, 204-6). Screening estimates only; plans & Engineer govern.',
+    'bore411.com/compaction.html'
+  );
+  return L.join('\n');
+}
+
+$('spec').addEventListener('change',()=>{
+  const s=SPECS[$('spec').value];
+  if(s&&s.req!==null)$('req').value=s.req;
+  render();
+});
+document.querySelectorAll('input,select').forEach(el=>{
+  if(el.id!=='spec'){el.addEventListener('input',render);el.addEventListener('change',render);}
+});
+$('btn-copy').addEventListener('click',()=>{
+  const t=$('sheet');
+  const done=()=>{$('copy-msg').textContent='Copied to clipboard.';setTimeout(()=>$('copy-msg').textContent='',3000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,()=>{t.select();document.execCommand('copy');done();});}
+  else{t.select();document.execCommand('copy');done();}
+});
+$('btn-print').addEventListener('click',()=>window.print());
+render();
+window.B411compaction={calc,sheet};
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
