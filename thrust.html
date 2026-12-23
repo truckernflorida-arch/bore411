@@ -1,0 +1,530 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thrust block, restrained joint &amp; HDPE anchor calculator — Bore411</title><meta name="description" content="Free Florida water main and force main thrust restraint calculator: hydraulic thrust force, concrete bearing and gravity thrust blocks (dry vs submerged), DIPRA restrained joint lengths, and HDPE-to-DI/PVC Poisson and thermal pullout checks.">
+<link rel="canonical" href="https://bore411.com/thrust.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Thrust block, restrained joint &amp; HDPE anchor calculator — Bore411"><meta property="og:description" content="Size concrete thrust blocks (including Florida high-water-table submerged gravity blocks), estimate DIPRA restrained joint lengths, and check HDPE-to-DI/PVC Poisson and thermal pullout forces."><meta property="og:url" content="https://bore411.com/thrust.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.bad{color:#ff6b6b;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}label.ck{display:block;margin:10px 0}label.ck input{width:auto;margin-right:6px}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row2{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+#sheet{width:100%;min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;white-space:pre}
+@media print{.apwa,header.top,footer,.btns,.warn{display:none!important}input,select,textarea{border:1px solid #999;color:#000;background:#fff}body{background:#fff;color:#000}.card{border:1px solid #ccc;background:#fff;break-inside:avoid}}</style>
+</head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header>
+
+<main>
+<div class="kicker">Pressure-pipe tie-ins &amp; fittings</div>
+<h1>Thrust block, restrained joint &amp; HDPE anchor calculator</h1>
+<p class="mut">Estimate hydraulic thrust force, concrete bearing and gravity thrust blocks (dry vs. Florida high water table), DIPRA restrained joint lengths, and HDPE-to-DI/PVC transition Poisson &amp; thermal pullout forces. Runs in your browser; nothing is sent or saved.</p>
+<div class="warn"><b>Screening estimates only — not a stamped design.</b> Soil bearing capacities and restraint lengths vary sharply with Florida groundwater, organic muck, and trench backfill. Project plans, geotechnical reports, utility standards, and the Engineer of Record govern every installation.</div>
+
+<section>
+<h2>1. Thrust force &amp; concrete thrust block</h2>
+<div class="grid two">
+<div class="card fields">
+<h3>Fitting &amp; soil inputs</h3>
+<div class="row2">
+<div><label for="sz">Pipe size (DIPS / C900 / DI)</label><select id="sz">
+<option value="4">4 in (OD 4.80 in)</option>
+<option value="6">6 in (OD 6.90 in)</option>
+<option value="8" selected>8 in (OD 9.05 in)</option>
+<option value="10">10 in (OD 11.10 in)</option>
+<option value="12">12 in (OD 13.20 in)</option>
+<option value="14">14 in (OD 15.30 in)</option>
+<option value="16">16 in (OD 17.40 in)</option>
+<option value="18">18 in (OD 19.50 in)</option>
+<option value="20">20 in (OD 21.60 in)</option>
+<option value="24">24 in (OD 25.80 in)</option>
+<option value="30">30 in (OD 32.00 in)</option>
+<option value="36">36 in (OD 38.30 in)</option>
+</select></div>
+<div><label for="fit">Fitting configuration</label><select id="fit">
+<option value="h90" selected>90° horizontal bend</option>
+<option value="h45">45° horizontal bend</option>
+<option value="h22">22.5° horizontal bend</option>
+<option value="h11">11.25° horizontal bend</option>
+<option value="dead">Dead end / cap / closed valve</option>
+<option value="tee">Tee (branch)</option>
+<option value="red">Reducer</option>
+<option value="vd45">45° vertical down bend (gravity block)</option>
+<option value="vd22">22.5° vertical down bend (gravity block)</option>
+<option value="vd11">11.25° vertical down bend (gravity block)</option>
+</select></div>
+</div>
+<div class="row2" id="red-row" style="display:none">
+<div><label for="sz2">Reducer smaller size</label><select id="sz2">
+<option value="4">4 in (OD 4.80 in)</option>
+<option value="6" selected>6 in (OD 6.90 in)</option>
+<option value="8">8 in (OD 9.05 in)</option>
+<option value="10">10 in (OD 11.10 in)</option>
+<option value="12">12 in (OD 13.20 in)</option>
+<option value="14">14 in (OD 15.30 in)</option>
+<option value="16">16 in (OD 17.40 in)</option>
+<option value="18">18 in (OD 19.50 in)</option>
+<option value="20">20 in (OD 21.60 in)</option>
+<option value="24">24 in (OD 25.80 in)</option>
+<option value="30">30 in (OD 32.00 in)</option>
+</select></div>
+<div><label for="tee-lr-pad" class="mut">Smaller end must be &lt; main size</label><div id="tee-lr-pad" class="mut" style="font-size:.85rem;padding-top:6px">Thrust = P × (A₁ − A₂)</div></div>
+</div>
+<div class="row2">
+<div><label for="psi">Test / design pressure P (psi)</label><input type="number" id="psi" value="150" min="10" max="500" step="5"></div>
+<div><label for="sf">Safety factor S<sub>f</sub></label><input type="number" id="sf" value="1.5" min="1.0" max="3.0" step="0.1"></div>
+</div>
+<label for="sb-preset">Soil horizontal bearing strength S<sub>b</sub> (DIPRA Table 1)</label>
+<select id="sb-preset">
+<option value="0">Muck / peat / organic (0 psf — do not use bearing block)</option>
+<option value="1000">Soft clay (1,000 psf)</option>
+<option value="1500">Silt / loose Florida fine sand (1,500 psf)</option>
+<option value="3000" selected>Sandy silt / typical FL compacted sand (3,000 psf)</option>
+<option value="4000">Sand — well-graded / dense (4,000 psf)</option>
+<option value="6000">Sandy clay (6,000 psf)</option>
+<option value="9000">Hard clay (9,000 psf)</option>
+<option value="custom">Custom bearing strength (psf)</option>
+</select>
+<div class="row2">
+<div><label for="sb">Bearing strength S<sub>b</sub> (psf)</label><input type="number" id="sb" value="3000" min="0" max="20000" step="100"></div>
+<div><label for="cov">Cover depth H to top of pipe (ft)</label><input type="number" id="cov" value="3.5" min="1" max="30" step="0.5"></div>
+</div>
+<div class="row2">
+<div><label for="bthk">Est. bearing block thickness (ft)</label><input type="number" id="bthk" value="1.5" min="0.5" max="8" step="0.25"></div>
+<div><label for="subm" style="margin-top:28px"><input type="checkbox" id="subm" style="width:auto;margin-right:6px" checked>High water table (submerged 87.6 pcf)</label></div>
+</div>
+</div>
+<div class="card res">
+<h3>Thrust &amp; block sizing</h3>
+<div id="out-block"></div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>2. Restrained joint length (DIPRA 7th Ed. method)</h2>
+<p class="mut">When a thrust block isn't practical (Florida muck, high groundwater, tight urban ROW, or adjacent utilities), restrain the pipe joints on each side of the fitting. Uses DIPRA Table 2 pipe/water weights and Table 3 saturated soil parameters for Ductile Iron Pipe (commonly used as a screening baseline for C900 PVC as well; verify PVC manufacturer factors).</p>
+<div class="grid two">
+<div class="card fields">
+<h3>Trench &amp; soil parameters</h3>
+<label for="soil3">DIPRA Table 3 soil designation (saturated)</label>
+<select id="soil3">
+<option value="clay1">Clay 1 — CL/CL-ML, &lt;25% coarse (φ=0°, Cs=300 psf)</option>
+<option value="silt1">Silt 1 — ML/ML-CL, &lt;25% coarse (φ=29°, Cs=0)</option>
+<option value="clay2">Clay 2 — CL w/ sand, 25–50% coarse (φ=0°, Cs=300 psf)</option>
+<option value="silt2">Silt 2 — ML w/ sand, 25–50% coarse (φ=29°, Cs=0)</option>
+<option value="cohgran">Coh-gran — GC/SC, &gt;50% coarse (φ=20°, Cs=200 psf)</option>
+<option value="sandsilt" selected>Sand Silt — GM/SM, &gt;50% coarse (φ=30°, Cs=0)</option>
+<option value="goodsand">Good Sand &amp; Gravel — SW/SP/GW, &gt;95% coarse (φ=36°, Cs=0)</option>
+</select>
+<div class="row2">
+<div><label for="lay">AWWA C150 Laying Condition</label><select id="lay">
+<option value="2">Type 2 — Flat bottom, lightly consolidated to CL</option>
+<option value="3">Type 3 — 4" loose bedding, consolidated to top</option>
+<option value="4" selected>Type 4 — Granular bedding, ~80% Std Proctor</option>
+<option value="5">Type 5 — Compacted granular to CL, ~90% Std Proctor</option>
+</select></div>
+<div><label for="stick">Pipe stick length (ft)</label><select id="stick">
+<option value="18">18 ft (DI standard)</option>
+<option value="20" selected>20 ft (DI / C900 PVC)</option>
+</select></div>
+</div>
+<div class="row2" id="tee-row" style="display:none">
+<div><label for="teerun">Tee run size (in)</label><select id="teerun">
+<option value="4">4 in</option><option value="6">6 in</option><option value="8" selected>8 in</option><option value="10">10 in</option><option value="12">12 in</option><option value="14">14 in</option><option value="16">16 in</option><option value="18">18 in</option><option value="20">20 in</option><option value="24">24 in</option><option value="30">30 in</option><option value="36">36 in</option>
+</select></div>
+<div><label for="teelr">Tee run length L<sub>r</sub> between 1st joints (ft)</label><input type="number" id="teelr" value="3" min="0" max="40" step="0.5"></div>
+</div>
+<label class="ck"><input type="checkbox" id="poly">Polyethylene encasement (polywrap) — applies 0.70 friction factor (F<sub>f</sub> = 0.70 F<sub>s</sub>)</label>
+<p class="mut" style="font-size:.86rem">Uses the pipe size, fitting, pressure P, safety factor S<sub>f</sub>, and cover depth H from Section 1.</p>
+</div>
+<div class="card res">
+<h3>Restrained length result</h3>
+<div id="out-rj"></div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>3. HDPE-to-DI / PVC transition anchor check (Poisson &amp; thermal pullout)</h2>
+<p class="mut">When a butt-fused PE4710 HDPE bore ties into an unrestrained bell-and-spigot PVC or ductile iron main, internal pressure makes the HDPE expand radially and shorten axially (Poisson effect, Performance Pipe PP 813-TN) and cooling makes it shrink thermally. Conventional concrete thrust blocks at bends do <b>not</b> stop axial pullout.</p>
+<div class="grid two">
+<div class="card fields">
+<h3>HDPE bore string inputs</h3>
+<div class="row2">
+<div><label for="h-ser">OD series</label><select id="h-ser">
+<option value="dips" selected>DIPS (ductile iron OD)</option>
+<option value="ips">IPS (iron pipe size)</option>
+</select></div>
+<div><label for="h-sz">Nominal HDPE size</label><select id="h-sz">
+<option value="2">2 in</option><option value="3">3 in</option><option value="4">4 in</option><option value="6">6 in</option><option value="8" selected>8 in</option><option value="10">10 in</option><option value="12">12 in</option><option value="14">14 in</option><option value="16">16 in</option><option value="18">18 in</option><option value="20">20 in</option><option value="24">24 in</option>
+</select></div>
+</div>
+<div class="row2">
+<div><label for="h-dr">Dimension Ratio (DR)</label><select id="h-dr">
+<option value="7">DR 7</option><option value="9">DR 9</option><option value="11" selected>DR 11</option><option value="13.5">DR 13.5</option><option value="17">DR 17</option><option value="21">DR 21</option>
+</select></div>
+<div><label for="h-psi">HDPE internal pressure (psi)</label><input type="number" id="h-psi" value="150" min="10" max="350" step="5"></div>
+</div>
+<div class="row2">
+<div><label for="h-mu">Poisson ratio μ (PE4710)</label><select id="h-mu">
+<option value="0.45" selected>0.45 — Long-term steady pressure</option>
+<option value="0.35">0.35 — Short-term pressure test / surge</option>
+</select></div>
+<div><label for="h-dt">Temperature drop ΔT (°F)</label><input type="number" id="h-dt" value="20" min="0" max="80" step="5"></div>
+</div>
+<div class="row2">
+<div><label for="h-emod">PE4710 apparent modulus E (psi)</label><select id="h-emod">
+<option value="110000">110,000 psi — Short-term (fast cooling)</option>
+<option value="50000" selected>50,000 psi — ~10-hr / daily cycle</option>
+<option value="35000">35,000 psi — ~100-hr / seasonal</option>
+<option value="28000">28,000 psi — Long-term (50-yr relaxed)</option>
+</select></div>
+<div><label for="h-len">Unrestrained string length (ft)</label><input type="number" id="h-len" value="300" min="10" max="5000" step="10"></div>
+</div>
+</div>
+<div class="card res">
+<h3>Transition pullout &amp; anchor check</h3>
+<div id="out-hdpe"></div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>4. Field summary (copy or print)</h2>
+<div class="card">
+<label for="sheet" style="font-weight:700;display:block;margin-bottom:6px">Plain-text thrust &amp; restraint summary</label>
+<textarea id="sheet" readonly></textarea>
+<div class="btns"><button type="button" id="btn-copy">Copy summary</button><button type="button" id="btn-print">Print</button><span id="copy-msg" class="ok" style="margin-left:8px"></span></div>
+</div>
+</section>
+
+<section>
+<h2>Field notes &amp; sources</h2>
+<div class="tbl"><table><caption>Quick reference: DIPRA Table 1 horizontal bearing strengths</caption>
+<thead><tr><th>Soil type</th><th>Allowable S<sub>b</sub> (psf)</th><th>Florida field note</th></tr></thead>
+<tbody>
+<tr><td>Muck / peat</td><td>0</td><td>Do not pour unrestrained thrust blocks in Florida muck; use restrained joints or structural anchor.</td></tr>
+<tr><td>Soft clay</td><td>1,000</td><td>Check groundwater; keep block below frost/disturbed zone.</td></tr>
+<tr><td>Silt</td><td>1,500</td><td>Conservative baseline for loose saturated Florida fine sand when geotech is absent.</td></tr>
+<tr><td>Sandy silt</td><td>3,000</td><td>Requires undisturbed trench wall or backfill compacted to ≥90% Standard Proctor (DIPRA).</td></tr>
+<tr><td>Sand</td><td>4,000</td><td>Clean, dense undisturbed sand; verify with project geotech report.</td></tr>
+<tr><td>Sandy clay / Hard clay</td><td>6,000 / 9,000</td><td>Rare in coastal SW Florida; confirm by boring log before relying on high bearing values.</td></tr>
+</tbody></table></div>
+<ul>
+<li><a href="https://assets.ctfassets.net/e4roza01bro8/M1NA6QRV8qTMveRDF0AuJ/a27e8c8d7f528b1d997a384d06033a75/Thrust_Restraint_Design_for_Ductile_Iron_Pipe__English_.pdf" target="_blank" rel="noopener">DIPRA — Thrust Restraint Design for Ductile Iron Pipe (7th Edition, May 2016)</a> (thrust equations, Tables 1–3, Laying Conditions Type 2–5, polyethylene encasement 0.70 factor, gravity thrust block equation).</li>
+<li><a href="https://hdpe.ca/wp-content/uploads/2026/02/PP813-TN-Mechanical-Restraint-and-Poisson-Effects.pdf" target="_blank" rel="noopener">Performance Pipe — Bulletin PP 813-TN: PE Pressure Water Piping Systems, Mechanical Restraint and Poisson Effects</a> (Poisson ratio μ = 0.45 long-term / 0.35 short-term, MJ/flange adapter &amp; stiffener guidance).</li>
+<li>Plastics Pipe Institute (PPI) — <i>Handbook of Polyethylene Pipe</i>, Ch. 3 &amp; Ch. 6 (PE4710 thermal expansion coefficient α = 1.0 × 10<sup>−4</sup> in/in/°F and time-dependent apparent modulus E).</li>
+<li>ANSI/AWWA C150/A21.50, C151/A21.51 &amp; C600 — Ductile iron pipe outside diameters, laying conditions, and installation requirements.</li>
+</ul>
+<p class="mut">Equations and tables verified December 23, 2026. Screening tool only; plans, utility standards, and Engineer of Record govern.</p>
+</section>
+
+<section>
+<h2>Same job, other tools</h2>
+<p><a class="btn s" href="/water.html">Water main bores</a><a class="btn s" href="/forcemain.html">Sewer force mains</a><a class="btn s" href="/fusion.html">HDPE butt fusion</a><a class="btn s" href="/compaction.html">Compaction &amp; Proctor</a><a class="btn s" href="/restore.html">Pit &amp; trench restoration</a></p>
+</section>
+</main></div>
+
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>© 2026 Bore411</div></footer>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const D2R=Math.PI/180;
+
+const DI={
+  4:{odIn:4.80,dFt:0.40,A:18.1,w:18},
+  6:{odIn:6.90,dFt:0.58,A:37.3,w:31},
+  8:{odIn:9.05,dFt:0.75,A:64.3,w:48},
+  10:{odIn:11.10,dFt:0.93,A:96.7,w:67},
+  12:{odIn:13.20,dFt:1.10,A:136.8,w:92},
+  14:{odIn:15.30,dFt:1.28,A:183.8,w:119},
+  16:{odIn:17.40,dFt:1.45,A:237.7,w:151},
+  18:{odIn:19.50,dFt:1.63,A:298.6,w:185},
+  20:{odIn:21.60,dFt:1.80,A:366.4,w:225},
+  24:{odIn:25.80,dFt:2.15,A:522.7,w:305},
+  30:{odIn:32.00,dFt:2.67,A:804.2,w:452},
+  36:{odIn:38.30,dFt:3.19,A:1152.0,w:636}
+};
+
+const SOILS={
+  clay1:{name:'Clay 1 (CL/CL-ML, <25% coarse)',phi:0,fphi2:0,fphi:0,cs:300,fc2:0.50,fc:0.80,gam:90,kn:{2:0.20,3:0.40,4:0.60,5:0.85}},
+  silt1:{name:'Silt 1 (ML/ML-CL, <25% coarse)',phi:29,fphi2:0.50,fphi:0.75,cs:0,fc2:0,fc:0,gam:90,kn:{2:0.20,3:0.40,4:0.60,5:0.85}},
+  clay2:{name:'Clay 2 (CL w/ sand, 25-50% coarse)',phi:0,fphi2:0,fphi:0,cs:300,fc2:0.50,fc:0.80,gam:90,kn:{2:0.40,3:0.60,4:0.85,5:1.0}},
+  silt2:{name:'Silt 2 (ML w/ sand, 25-50% coarse)',phi:29,fphi2:0.50,fphi:0.75,cs:0,fc2:0,fc:0,gam:90,kn:{2:0.40,3:0.60,4:0.85,5:1.0}},
+  cohgran:{name:'Coh-gran (GC/SC, >50% coarse)',phi:20,fphi2:0.40,fphi:0.65,cs:200,fc2:0.40,fc:0.40,gam:90,kn:{2:0.40,3:0.60,4:0.85,5:1.0}},
+  sandsilt:{name:'Sand Silt (GM/SM, >50% coarse)',phi:30,fphi2:0.50,fphi:0.75,cs:0,fc2:0,fc:0,gam:90,kn:{2:0.40,3:0.60,4:0.85,5:1.0}},
+  goodsand:{name:'Good Sand & Gravel (SW/SP/GW, >95% coarse)',phi:36,fphi2:0.75,fphi:0.80,cs:0,fc2:0,fc:0,gam:100,kn:{2:0.40,3:0.60,4:0.85,5:1.0}}
+};
+
+const HDPE_OD={
+  dips:{2:2.50,3:3.96,4:4.80,6:6.90,8:9.05,10:11.10,12:13.20,14:15.30,16:17.40,18:19.50,20:21.60,24:25.80},
+  ips:{2:2.375,3:3.500,4:4.500,6:6.625,8:8.625,10:10.750,12:12.750,14:14.000,16:16.000,18:18.000,20:20.000,24:24.000}
+};
+
+const FITS={
+  h90:{label:'90° horizontal bend',kind:'hbend',ang:90},
+  h45:{label:'45° horizontal bend',kind:'hbend',ang:45},
+  h22:{label:'22.5° horizontal bend',kind:'hbend',ang:22.5},
+  h11:{label:'11.25° horizontal bend',kind:'hbend',ang:11.25},
+  dead:{label:'Dead end / cap / closed valve',kind:'dead',ang:0},
+  tee:{label:'Tee (branch)',kind:'tee',ang:0},
+  red:{label:'Reducer',kind:'red',ang:0},
+  vd45:{label:'45° vertical down bend',kind:'vdown',ang:45},
+  vd22:{label:'22.5° vertical down bend',kind:'vdown',ang:22.5},
+  vd11:{label:'11.25° vertical down bend',kind:'vdown',ang:11.25}
+};
+
+function calc(){
+  const sz=Number($('sz').value), p1=DI[sz];
+  const fitKey=$('fit').value, fit=FITS[fitKey];
+  const sz2=Number($('sz2').value), p2=DI[sz2];
+  const P=Math.max(0,Number($('psi').value)||0);
+  const Sf=Math.max(1,Number($('sf').value)||1.5);
+  const Sb=Math.max(0,Number($('sb').value)||0);
+  const H=Math.max(0.5,Number($('cov').value)||3.5);
+  const bthk=Math.max(0.5,Number($('bthk').value)||1.5);
+  const subm=$('subm').checked;
+
+  let T=0, Ty=0, Tx=0, redErr=false;
+  if(fit.kind==='hbend'){
+    T=2*P*p1.A*Math.sin((fit.ang/2)*D2R);
+  }else if(fit.kind==='vdown'){
+    T=2*P*p1.A*Math.sin((fit.ang/2)*D2R);
+    Ty=P*p1.A*Math.sin(fit.ang*D2R);
+    Tx=P*p1.A*(1-Math.cos(fit.ang*D2R));
+  }else if(fit.kind==='dead'||fit.kind==='tee'){
+    T=P*p1.A;
+  }else if(fit.kind==='red'){
+    if(sz2>=sz){redErr=true;T=0;}
+    else T=P*(p1.A-p2.A);
+  }
+
+  let Ab=0, hRec=0, bRec=0, blockCy=0, ratioFlag=false, hFlag=false;
+  let gravDryCf=0, gravSubCf=0, gravUseCy=0, gravDryCy=0, gravSubCy=0;
+  if(fit.kind==='vdown'){
+    gravDryCf=(Sf*Ty)/150;
+    gravSubCf=(Sf*Ty)/87.6;
+    gravDryCy=gravDryCf/27;
+    gravSubCy=gravSubCf/27;
+    gravUseCy=subm?gravSubCy:gravDryCy;
+  }else if(Sb>0 && T>0){
+    Ab=(Sf*T)/Sb;
+    const hMin=Math.max(p1.dFt+0.5, p1.dFt);
+    const hIdeal=Math.max(hMin, Math.sqrt(Ab/1.5));
+    hRec=Math.ceil(hIdeal*4)/4;
+    bRec=Math.ceil((Ab/hRec)*4)/4;
+    const Ht=H + p1.dFt/2 + hRec/2;
+    if(hRec > Ht/2) hFlag=true;
+    if(bRec/hRec > 2.05) ratioFlag=true;
+    blockCy=(hRec*bRec*bthk)/27;
+  }
+
+  const sKey=$('soil3').value, soil=SOILS[sKey];
+  const lay=Number($('lay').value)||4;
+  const poly=$('poly').checked;
+  const stick=Number($('stick').value)||20;
+  const teeRunSz=Number($('teerun').value)||sz, pRun=DI[teeRunSz];
+  const teeLr=Math.max(0,Number($('teelr').value)||0);
+
+  const fphi=(lay===2)?soil.fphi2:soil.fphi;
+  const fc=(lay===2)?soil.fc2:soil.fc;
+  const kn=soil.kn[lay];
+  const C=fc*soil.cs;
+  const del=fphi*soil.phi;
+  const We=H*soil.gam*p1.dFt;
+  const W=2*We + p1.w;
+  const FsBend=(Math.PI*p1.dFt*C)/2 + W*Math.tan(del*D2R);
+  const FsFull=(Math.PI*p1.dFt*C) + W*Math.tan(del*D2R);
+  const polyMult=poly?0.70:1.0;
+  const FfBend=FsBend*polyMult;
+  const FfFull=FsFull*polyMult;
+
+  const Hc=H + p1.dFt/2;
+  const Nphi=Math.pow(Math.tan((45 + soil.phi/2)*D2R),2);
+  const Pp=soil.gam*Hc*Nphi + 2*soil.cs*Math.sqrt(Nphi);
+  const Rs=kn*Pp*p1.dFt;
+
+  let rjL=0, rjNote='', rjSides='each side of fitting';
+  if(fit.kind==='hbend'){
+    rjL=(Sf*P*p1.A*Math.tan((fit.ang/2)*D2R))/(FfBend + 0.5*Rs);
+    rjSides='each side of bend';
+  }else if(fit.kind==='vdown'){
+    rjL=(Sf*P*p1.A*Math.tan((fit.ang/2)*D2R))/FfBend;
+    rjSides='each side of vertical down bend';
+    rjNote='Vertical down bend omits passive soil bearing Rs (DIPRA Fig. 10).';
+  }else if(fit.kind==='dead'){
+    rjL=(Sf*P*p1.A)/FfFull;
+    rjSides='back from dead end / valve';
+  }else if(fit.kind==='tee'){
+    const HcRun=H + pRun.dFt/2;
+    const PpRun=soil.gam*HcRun*Nphi + 2*soil.cs*Math.sqrt(Nphi);
+    const RsRun=kn*PpRun*pRun.dFt;
+    rjL=Math.max(0,(Sf*P*p1.A - 0.5*RsRun*teeLr)/FfFull);
+    rjSides='along tee branch';
+    rjNote='Tee run bearing credit: 0.5 × Rs(run) × Lr = '+fmt(0.5*RsRun*teeLr,0)+' lb.';
+  }else if(fit.kind==='red'){
+    if(!redErr){
+      rjL=(Sf*P*(p1.A-p2.A))/FfFull;
+      rjSides='on large-diameter side of reducer';
+    }
+  }
+  const rjCeil=Math.ceil(rjL);
+  const rjSticks=rjCeil>0?Math.ceil(rjCeil/stick):0;
+
+  const hSer=$('h-ser').value;
+  const hSz=Number($('h-sz').value);
+  const hDr=Number($('h-dr').value);
+  const hPsi=Math.max(0,Number($('h-psi').value)||0);
+  const hMu=Number($('h-mu').value)||0.45;
+  const hDt=Math.max(0,Number($('h-dt').value)||0);
+  const hE=Number($('h-emod').value)||50000;
+  const hLen=Math.max(0,Number($('h-len').value)||0);
+
+  const hOd=HDPE_OD[hSer][hSz];
+  const hWall=hOd/hDr;
+  const hId=hOd - 2*hWall;
+  const hAw=Math.PI*(hOd*hOd - hId*hId)/4;
+  const hHoop=hPsi*(hDr-1)/2;
+  const fPoisson=hMu*hHoop*hAw;
+  const alpha=1.0e-4;
+  const fThermal=hE*alpha*hDt*hAw;
+  const fTotal=fPoisson + fThermal;
+  const freeShrinkIn=alpha*(hLen*12)*hDt;
+
+  return {
+    sz,p1,fitKey,fit,sz2,p2,redErr,P,Sf,Sb,H,bthk,subm,
+    T,Ty,Tx,Ab,hRec,bRec,blockCy,ratioFlag,hFlag,
+    gravDryCf,gravSubCf,gravDryCy,gravSubCy,gravUseCy,
+    soil,lay,poly,stick,teeRunSz,teeLr,We,FsBend,FsFull,FfBend,FfFull,Pp,Rs,rjL,rjCeil,rjSticks,rjSides,rjNote,
+    hSer,hSz,hDr,hPsi,hMu,hDt,hE,hLen,hOd,hWall,hAw,hHoop,fPoisson,fThermal,fTotal,freeShrinkIn
+  };
+}
+
+function render(){
+  const fk=$('fit').value;
+  $('red-row').style.display=(fk==='red')?'grid':'none';
+  $('tee-row').style.display=(fk==='tee')?'grid':'none';
+  const r=calc();
+
+  let bHtml='';
+  if(r.redErr){
+    bHtml='<p class="bad">Reducer smaller size must be smaller than the main pipe size.</p>';
+  }else if(r.fit.kind==='vdown'){
+    bHtml='<p><b>Resultant thrust T:</b> '+fmt(r.T,0)+' lb ('+fmt(r.T/1000,2)+' kips)</p>'
+      +'<p><b>Vertical upward component T<sub>y</sub> = P·A·sin(θ):</b> '+fmt(r.Ty,0)+' lb</p>'
+      +'<p><b>Horizontal component T<sub>x</sub> = P·A·(1−cos θ):</b> '+fmt(r.Tx,0)+' lb (check soil bearing on outer side)</p>'
+      +'<p><b>Gravity concrete block (S<sub>f</sub>='+fmt(r.Sf,1)+'):</b></p>'
+      +'<ul>'
+      +'<li><span class="'+(r.subm?'flag':'ok')+'">Submerged (Florida high water table, 87.6 pcf):</span> <b>'+fmt(r.gravSubCy,2)+' CY</b> ('+fmt(r.gravSubCf,1)+' ft³)</li>'
+      +'<li>Dry concrete (150 pcf): <b>'+fmt(r.gravDryCy,2)+' CY</b> ('+fmt(r.gravDryCf,1)+' ft³)</li>'
+      +'</ul>'
+      +'<p class="mut">Vertical down bends pull upward on the fitting; strap fitting to concrete block with corrosion-resistant rods (e.g. stainless or epoxy-coated) and do not bury bolts/glands in concrete.</p>';
+  }else{
+    bHtml='<p><b>Hydraulic thrust force T:</b> <span style="font-size:1.15rem">'+fmt(r.T,0)+' lb</span> ('+fmt(r.T/1000,2)+' kips)</p>'
+      +'<p><b>Design load (T × S<sub>f</sub>):</b> '+fmt(r.T*r.Sf,0)+' lb (S<sub>f</sub> = '+fmt(r.Sf,1)+', A = '+fmt(r.p1.A,1)+' in²)</p>';
+    if(r.Sb<=0){
+      bHtml+='<p class="bad">S<sub>b</sub> = 0 psf (muck/peat): do NOT rely on an unrestrained bearing thrust block. Use restrained joints (Section 2) or an engineered structural anchor.</p>';
+    }else{
+      bHtml+='<p><b>Min. bearing area A<sub>b</sub>:</b> <span class="ok">'+fmt(r.Ab,1)+' ft²</span> against undisturbed trench wall</p>'
+        +'<p><b>Suggested block face:</b> '+fmt(r.hRec,2)+' ft high × '+fmt(r.bRec,2)+' ft wide (b/h = '+fmt(r.bRec/r.hRec,2)+')</p>'
+        +'<p><b>Est. concrete volume (@ '+fmt(r.bthk,2)+' ft thick):</b> <b>'+fmt(r.blockCy,2)+' CY</b> (order ≥3,000 psi concrete)</p>';
+      if(r.hFlag) bHtml+='<p class="flag">Note: Suggested block height ('+fmt(r.hRec,2)+' ft) exceeds half the depth to bottom of block (H<sub>t</sub>/2); consider deeper cover, a wider block, or restrained joints.</p>';
+      if(r.ratioFlag) bHtml+='<p class="flag">Note: Width-to-height ratio exceeds 2:1 (DIPRA recommends 1 ≤ b/h ≤ 2). Consider restrained joints.</p>';
+      bHtml+='<p class="mut">Pour against undisturbed soil (or backfill compacted to ≥90% Std Proctor). Wrap fitting in poly film so concrete stays off MJ bolts, glands and joints.</p>';
+    }
+  }
+  $('out-block').innerHTML=bHtml;
+
+  let rjHtml='';
+  if(r.redErr){
+    rjHtml='<p class="bad">Select a smaller reducer outlet size above to compute restrained length.</p>';
+  }else{
+    const FfShow=(r.fit.kind==='hbend'||r.fit.kind==='vdown')?r.FfBend:r.FfFull;
+    rjHtml='<p><b>Min. restrained length L:</b> <span class="ok" style="font-size:1.15rem">'+r.rjCeil+' ft</span> ('+fmt(r.rjL,1)+' ft calc) '+r.rjSides+'</p>'
+      +'<p><b>Approx. full pipe sticks (@ '+r.stick+' ft):</b> <b>'+r.rjSticks+' stick'+(r.rjSticks===1?'':'s')+'</b> ('+(r.rjSticks*r.stick)+' ft) '+r.rjSides+'</p>'
+      +'<ul>'
+      +'<li>Earth prism load W<sub>e</sub>: '+fmt(r.We,0)+' lb/ft (cover H = '+fmt(r.H,1)+' ft, γ = '+r.soil.gam+' pcf)</li>'
+      +'<li>Unit frictional resistance F<sub>f</sub>: '+fmt(FfShow,0)+' lb/ft'+(r.poly?' (includes 0.70 polywrap factor)':'')+'</li>'
+      +'<li>Passive soil pressure P<sub>p</sub>: '+fmt(r.Pp,0)+' psf | Unit bearing R<sub>s</sub>: '+fmt(r.Rs,0)+' lb/ft</li>'
+      +'</ul>';
+    if(r.rjNote) rjHtml+='<p class="mut">'+r.rjNote+'</p>';
+    if(r.H<2.5) rjHtml+='<p class="flag">Shallow cover (&lt;2.5 ft) reduces friction and passive soil resistance sharply; verify minimum cover and compaction.</p>';
+    if(r.fit.kind==='hbend'||r.fit.kind==='vdown') rjHtml+='<p class="mut">If another fitting sits within '+(r.rjCeil*2)+' ft, restrained zones encroach — restrain all pipe between fittings and verify outer legs per DIPRA.</p>';
+  }
+  $('out-rj').innerHTML=rjHtml;
+
+  const hHtml='<p><b>HDPE wall area A<sub>w</sub>:</b> '+fmt(r.hAw,2)+' in² (OD '+fmt(r.hOd,3)+' in, wall '+fmt(r.hWall,3)+' in)</p>'
+    +'<p><b>Hoop stress S:</b> '+fmt(r.hHoop,0)+' psi (@ '+fmt(r.hPsi,0)+' psi, DR '+r.hDr+')</p>'
+    +'<ul>'
+    +'<li><b>Poisson pullout force F<sub>p</sub>:</b> <span class="flag">'+fmt(r.fPoisson,0)+' lb</span> (μ = '+r.hMu+')</li>'
+    +'<li><b>Restrained thermal pullout F<sub>t</sub>:</b> '+fmt(r.fThermal,0)+' lb (ΔT = '+r.hDt+'°F, E = '+r.hE.toLocaleString()+' psi)</li>'
+    +'<li><b>Combined pullout load (F<sub>p</sub> + F<sub>t</sub>):</b> <span class="bad">'+fmt(r.fTotal,0)+' lb</span> ('+fmt(r.fTotal/1000,2)+' kips)</li>'
+    +'<li><b>Unrestrained free thermal shrinkage:</b> '+fmt(r.freeShrinkIn,2)+' in over '+r.hLen+' ft (α = 1.0×10⁻⁴ in/in/°F)</li>'
+    +'</ul>'
+    +'<p class="'+(r.fTotal>5000?'bad':'flag')+'"><b>Transition warning:</b> Never connect a long fused HDPE bore directly into an unrestrained PVC or DI bell-and-spigot joint. Use a fused HDPE MJ adapter with mechanical joint restraint (or restrain adjacent DI/PVC joints per Section 2) and/or install an in-line concrete wall anchor near the transition. If using a mechanical clamp on plain-end HDPE, install an internal stainless stiffener (PP 813-TN).</p>';
+  $('out-hdpe').innerHTML=hHtml;
+
+  $('sheet').value=buildSheet(r);
+}
+
+function buildSheet(r){
+  const L=[
+    'BORE411 THRUST RESTRAINT & HDPE ANCHOR SUMMARY (SCREENING ESTIMATE)',
+    '==================================================================',
+    '1. FITTING & CONCRETE THRUST BLOCK (DIPRA 7th Ed. / AWWA C600)',
+    '- Pipe: '+r.sz+' in DIPS/DI (OD '+fmt(r.p1.odIn,2)+' in, A = '+fmt(r.p1.A,1)+' in^2)',
+    '- Fitting: '+r.fit.label+(r.fit.kind==='red'?' ('+r.sz+' in to '+r.sz2+' in)':''),
+    '- Design/Test Pressure P: '+fmt(r.P,0)+' psi | Safety Factor Sf: '+fmt(r.Sf,1)+' | Cover H: '+fmt(r.H,1)+' ft',
+    '- Resultant Thrust T: '+fmt(r.T,0)+' lb ('+fmt(r.T/1000,2)+' kips)'
+  ];
+  if(r.fit.kind==='vdown'){
+    L.push('- Vertical upward Ty: '+fmt(r.Ty,0)+' lb | Horizontal Tx: '+fmt(r.Tx,0)+' lb');
+    L.push('- Gravity block: '+fmt(r.gravSubCy,2)+' CY submerged (87.6 pcf) | '+fmt(r.gravDryCy,2)+' CY dry (150 pcf)');
+  }else if(r.Sb<=0){
+    L.push('- Soil Sb = 0 psf (muck): DO NOT use bearing thrust block; use restrained joints or structural anchor.');
+  }else{
+    L.push('- Soil Bearing Sb: '+fmt(r.Sb,0)+' psf -> Min bearing area Ab = '+fmt(r.Ab,1)+' ft^2');
+    L.push('- Suggested block face: '+fmt(r.hRec,2)+' ft H x '+fmt(r.bRec,2)+' ft W | Est. concrete (@ '+fmt(r.bthk,2)+' ft thick): '+fmt(r.blockCy,2)+' CY');
+  }
+  L.push(
+    '',
+    '2. RESTRAINED JOINT LENGTH (DIPRA 7th Ed.)',
+    '- Soil: '+r.soil.name+' | Laying Condition: Type '+r.lay+(r.poly?' | Polywrap (0.70x)':''),
+    '- Min restrained length L: '+r.rjCeil+' ft ('+fmt(r.rjL,1)+' ft calc, ~'+r.rjSticks+' x '+r.stick+'-ft sticks) '+r.rjSides,
+    '- Unit friction Ff: '+fmt((r.fit.kind==='hbend'||r.fit.kind==='vdown')?r.FfBend:r.FfFull,0)+' lb/ft | Bearing Rs: '+fmt(r.Rs,0)+' lb/ft',
+    '',
+    '3. HDPE-TO-DI / PVC TRANSITION PULLOUT (PP 813-TN & PPI)',
+    '- HDPE: '+r.hSz+' in '+r.hSer.toUpperCase()+' DR '+r.hDr+' (OD '+fmt(r.hOd,3)+' in, Aw = '+fmt(r.hAw,2)+' in^2)',
+    '- Pressure: '+fmt(r.hPsi,0)+' psi (mu = '+r.hMu+') | Thermal drop: '+r.hDt+' degF (E = '+r.hE.toLocaleString()+' psi)',
+    '- Poisson pullout Fp: '+fmt(r.fPoisson,0)+' lb | Thermal pullout Ft: '+fmt(r.fThermal,0)+' lb | Combined: '+fmt(r.fTotal,0)+' lb',
+    '- Unrestrained free thermal contraction over '+r.hLen+' ft: '+fmt(r.freeShrinkIn,2)+' in',
+    '- Action: Restrain transition (fused MJ adapter / restrained joints / in-line wall anchor); conventional thrust block does not resist pullout.',
+    '',
+    'Sources: DIPRA Thrust Restraint Design (7th Ed., 2016); Performance Pipe PP 813-TN; PPI Handbook of PE Pipe.',
+    'Screening estimates only; project plans, geotech report & Engineer of Record govern.',
+    'bore411.com/thrust.html'
+  );
+  return L.join('\n');
+}
+
+$('sb-preset').addEventListener('change',()=>{
+  const v=$('sb-preset').value;
+  if(v!=='custom') $('sb').value=v;
+  render();
+});
+$('sb').addEventListener('input',()=>{$('sb-preset').value='custom';render();});
+document.querySelectorAll('input,select').forEach(el=>{
+  if(el.id!=='sb-preset'&&el.id!=='sb'){el.addEventListener('input',render);el.addEventListener('change',render);}
+});
+$('btn-copy').addEventListener('click',()=>{
+  const t=$('sheet');
+  const done=()=>{$('copy-msg').textContent='Copied to clipboard.';setTimeout(()=>$('copy-msg').textContent='',3000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,()=>{t.select();document.execCommand('copy');done();});}
+  else{t.select();document.execCommand('copy');done();}
+});
+$('btn-print').addEventListener('click',()=>window.print());
+render();
+window.B411thrust={calc,buildSheet};
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

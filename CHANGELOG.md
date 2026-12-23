@@ -1,5 +1,14 @@
 # Bore411 changelog
 
+## 2026-12-23
+- Live check first (Dec 23, 2026, ~3:28 AM ET): home, `compaction.html`, `leads.json` (18 leads, valid JSON), `common.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200; nothing broken.
+- New `thrust.html` "Thrust block, restrained joint & HDPE anchor calculator", pairing with `water.html`, `forcemain.html`, `fusion.html`, `compaction.html`, and `restore.html`.
+  - Thrust force & concrete thrust block: computes hydraulic thrust `T` for 4"–36" DI/C900 DIPS pipe across 90°/45°/22.5°/11.25° horizontal bends, vertical down bends, tees, dead ends/valves, and reducers; sizes bearing area `Ab = Sf*T/Sb` against DIPRA Table 1 soil presets (muck 0 psf warning through hard clay 9,000 psf), checks DIPRA height/width proportions (`h <= Ht/2`, `1 <= b/h <= 2`), estimates bearing-block CY, and sizes vertical down-bend gravity blocks for both submerged Florida high water table (87.6 pcf) and dry concrete (150 pcf).
+  - DIPRA 7th Ed. restrained joint length: implements DIPRA Tables 2 & 3 across all 7 saturated soil designations and AWWA C150 Laying Conditions Type 2–5, with polyethylene encasement 0.70 friction factor, tee run bearing credit, and 18-ft/20-ft stick count.
+  - HDPE-to-DI / PVC transition anchor check: computes Poisson effect pullout (`Fp = mu * S * Aw`, Performance Pipe PP 813-TN), restrained thermal pullout (`Ft = E * alpha * dT * Aw`, PPI Handbook of PE Pipe), combined pullout load, and unrestrained thermal shrinkage over the bore string, flagging required transition restraint and internal stiffeners. Copyable plain-text summary and print view.
+  - Sources: DIPRA *Thrust Restraint Design for Ductile Iron Pipe* (7th Ed., May 2016); Performance Pipe Bulletin PP 813-TN; PPI *Handbook of Polyethylene Pipe*; ANSI/AWWA C150/C151/C600.
+- Linked `thrust.html` from the home bid-desk list (`index.html`), added it to `sitemap.xml`, and documented it in `README.md`.
+
 ## 2026-12-22
 - Live check first (Dec 22, 2026, ~3:29 AM ET): home, `restore.html`, `leads.json` (18 leads, valid JSON), `common.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200; nothing broken.
 - New `compaction.html` "Trench & bore pit compaction, Proctor & moisture calculator", pairing with `restore.html`, `pits.html`, `dewater.html`, `water.html`, `forcemain.html`, and `gravity.html`.
