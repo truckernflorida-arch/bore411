@@ -1,5 +1,15 @@
 # Bore411 changelog
 
+## 2026-12-24
+- Live check first (Dec 24, 2026, ~3:30 AM ET): home, `thrust.html`, `leads.json` (18 leads, valid JSON), `common.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200; nothing broken.
+- New `casing.html` "Jack & bore, steel casing & crossing calculator", pairing with `fdot-bore.html`, `pits.html`, `dewater.html`, `compaction.html`, `restore.html`, `thrust.html`, and `site.html`.
+  - Steel casing sizing & minimum wall thickness: implements AREMA Manual for Railway Engineering (2017) Ch. 1, Pt. 5 Table 1-5-1 (Cooper E80, 35,000 psi SMYS, coated vs. bare +0.063" for >=14" NPS across 6"–72" NPS) and SUDAS Design Manual Sec. 9C-1 roadway minimums; checks both FDOT 556-2.1(1) (>=6" over max carrier OD including bells/restraints) and AREMA 5.1.5.1 (ID clearance + 3%+0.5" vertical deflection), computes ASME B36.10M plain-end steel weight, total tonnage, 20-ft joints, AWS D1.1 welds (with AREMA 5.1.6.3 100% RT flag), and casing spacer counts.
+  - Pit length, cover depth & FDOT 556 auger limits: sizes entry jacking pit interior length (joint + auger track + backstop + lead clearance) and receiving pit, checks cover depth against AREMA 5.1.6.2.1 (5.5 ft mainline, 4.5 ft secondary/industry, 3.0 ft ditch/ROW) and roadway minimums, notes AREMA 5.1.5.2 casing extension lengths, and computes FDOT 556-4.2 cutting-head lead (<=D/3, max 8" in cohesive soil; retracted in granular Florida sand), 20-ft full-diameter lead auger, 75% trailing auger, and 2-ft water injection limits.
+  - Screening thrust, backstop & spoil/grout volumes: computes screening-level skin friction + face resistance thrust across Florida soil presets, factored machine capacity, backstop wall bearing area (FDOT 556-5.1), bank/loose excavated spoil CY, overcut annular grout volume (flagging AREMA 5.1.6.1(b) >1" overcut trigger), and carrier-to-casing inner annular volume (FDOT 556-4.7 failed-bore flowable fill).
+  - FDOT Section 556 (FY 2026-27) deadline calculator & compliance checklist: computes 48-hr Engineer advance notice (556-4.1), 48-hr fluid/spoil cleanup (556-3.1), 14-day Bore Path Report (556-6.1 / 556-7 payment hold), and 30-day As-Built PDF plans (556-6.2), plus tone wire (556-4.4), pH 6.0 bentonite (556-4.5), and 5 psi/6-hr air test (556-4.3.2) rules. Copyable plain-text summary and print view.
+  - Sources: FDOT FY 2026-27 Standard Specifications Section 556 (pp. 800–808); AREMA Manual for Railway Engineering (2017) Ch. 1, Pt. 5; SUDAS Design Manual Sec. 9C-1 (Table 9C-1.01, 2018 Ed.); ASME B36.10M; ASCE MOP 106 / NUCA Auger Boring Guidelines.
+- Linked `casing.html` from the home bid-desk list (`index.html`), added it to `sitemap.xml`, and documented it in `README.md`.
+
 ## 2026-12-23
 - Live check first (Dec 23, 2026, ~3:28 AM ET): home, `compaction.html`, `leads.json` (18 leads, valid JSON), `common.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200; nothing broken.
 - New `thrust.html` "Thrust block, restrained joint & HDPE anchor calculator", pairing with `water.html`, `forcemain.html`, `fusion.html`, `compaction.html`, and `restore.html`.
