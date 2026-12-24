@@ -1,0 +1,451 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jack &amp; bore, steel casing &amp; railroad/FDOT crossing calculator — Bore411</title><meta name="description" content="Free Florida jack and bore &amp; steel casing calculator: AREMA E80 and highway steel casing wall thickness, FDOT Section 556 clearance and auger limits, jacking pit length, screening thrust force, overcut grout volume, and Section 556 deadlines.">
+<link rel="canonical" href="https://bore411.com/casing.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Jack &amp; bore, steel casing &amp; railroad/FDOT crossing calculator — Bore411"><meta property="og:description" content="Size steel casing pipe under AREMA E80 and FDOT Section 556, check carrier clearance and cover depth, estimate jacking thrust, backstop area, pit length, spoil and overcut grout, and track FDOT 556 deadlines."><meta property="og:url" content="https://bore411.com/casing.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.bad{color:#ff6b6b;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}label.ck{display:block;margin:10px 0}label.ck input{width:auto;margin-right:6px}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row2{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+#sheet{width:100%;min-height:280px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;white-space:pre}
+@media print{.apwa,header.top,footer,.btns,.warn{display:none!important}input,select,textarea{border:1px solid #999;color:#000;background:#fff}body{background:#fff;color:#000}.card{border:1px solid #ccc;background:#fff;break-inside:avoid}}</style>
+</head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header>
+
+<main>
+<div class="kicker">FDOT Section 556 &amp; AREMA railroad crossings</div>
+<h1>Jack &amp; bore, steel casing &amp; crossing calculator</h1>
+<p class="mut">Size steel casing pipe and minimum wall thickness for Florida roadway (FDOT Section 556) and railroad (AREMA Chapter 1, Part 5, Cooper E80) crossings, check carrier clearance and cover depth, estimate jacking pit length, screening thrust force, backstop bearing area, spoil and overcut grout, and track Section 556 notice and as-built deadlines. Runs in your browser; nothing leaves your device.</p>
+
+<div class="warn"><b>Screening &amp; estimating aid only — not a structural, railroad or geotechnical design.</b> Individual railroads (CSX, FEC, shortlines), FDOT District permits, and project plans may require thicker wall, deeper cover, longer casing, or PE-stamped jacking-pit shoring and backstop designs. Always verify exact carrier bell/restraint OD and casing wall thickness against the approved permit and plans.</div>
+
+<section style="border-top:0">
+<h2>1. Steel casing sizing, wall thickness &amp; carrier clearance</h2>
+<p class="mut">Checks both <b>FDOT 556-2.1(1)</b> (steel casing at least 6&Prime; larger than the largest carrier OD including bells/restraints) and <b>AREMA 5.1.5.1</b> (ID clearance + 3% diameter + 0.5&Prime; deflection allowance), using <b>AREMA Table 1-5-1</b> (E80 loading, 35,000 psi SMYS) and <b>SUDAS 9C-1</b> roadway minimum wall thicknesses.</p>
+<div class="grid two">
+<div class="card fields">
+<h3>Crossing &amp; pipe inputs</h3>
+<label for="crossing">Crossing governing standard</label>
+<select id="crossing">
+  <option value="fdot">FDOT / Highway roadway (FDOT Sec. 556 &amp; SUDAS 9C-1)</option>
+  <option value="rr_main">Railroad — Mainline track (AREMA Ch. 1, Pt. 5, E80)</option>
+  <option value="rr_sec">Railroad — Secondary / industry track (AREMA E80)</option>
+</select>
+<label class="ck"><input type="checkbox" id="coated"> Steel casing is coated or cathodically protected <span class="mut">(bare/uncoated adds +0.063&Prime; under AREMA for &ge; 14&Prime; NPS)</span></label>
+<div class="row2">
+<div><label for="carrier-type">Carrier pipe type</label>
+<select id="carrier-type">
+  <option value="dips_bell">DI / C900 DIPS (bell / MJ restrained)</option>
+  <option value="hdpe_dips">HDPE DIPS (butt-fused, no bells)</option>
+  <option value="hdpe_ips">HDPE IPS (butt-fused, no bells)</option>
+  <option value="custom">Custom carrier OD</option>
+</select></div>
+<div><label for="carrier-nps">Nominal carrier size</label>
+<select id="carrier-nps">
+  <option value="4">4&Prime;</option><option value="6">6&Prime;</option><option value="8" selected>8&Prime;</option><option value="10">10&Prime;</option><option value="12">12&Prime;</option><option value="14">14&Prime;</option><option value="16">16&Prime;</option><option value="18">18&Prime;</option><option value="20">20&Prime;</option><option value="24">24&Prime;</option><option value="30">30&Prime;</option><option value="36">36&Prime;</option>
+</select></div></div>
+<div class="row2">
+<div><label for="carrier-od">Max carrier OD incl. bell / restraint (in)</label><input type="number" id="carrier-od" value="11.15" min="1" max="60" step="0.05"></div>
+<div><label for="casing-nps">Steel casing NPS</label>
+<select id="casing-nps">
+  <option value="auto" selected>Auto-pick smallest compliant casing</option>
+  <option value="10">10&Prime; (10.750&Prime; OD)</option><option value="12">12&Prime; (12.750&Prime; OD)</option><option value="14">14&Prime; (14.000&Prime; OD)</option><option value="16">16&Prime; (16.000&Prime; OD)</option><option value="18">18&Prime; (18.000&Prime; OD)</option><option value="20">20&Prime; (20.000&Prime; OD)</option><option value="22">22&Prime; (22.000&Prime; OD)</option><option value="24">24&Prime; (24.000&Prime; OD)</option><option value="26">26&Prime; (26.000&Prime; OD)</option><option value="28">28&Prime; (28.000&Prime; OD)</option><option value="30">30&Prime; (30.000&Prime; OD)</option><option value="32">32&Prime; (32.000&Prime; OD)</option><option value="34">34&Prime; (34.000&Prime; OD)</option><option value="36">36&Prime; (36.000&Prime; OD)</option><option value="38">38&Prime; (38.000&Prime; OD)</option><option value="40">40&Prime; (40.000&Prime; OD)</option><option value="42">42&Prime; (42.000&Prime; OD)</option><option value="44">44&Prime; (44.000&Prime; OD)</option><option value="46">46&Prime; (46.000&Prime; OD)</option><option value="48">48&Prime; (48.000&Prime; OD)</option><option value="54">54&Prime; (54.000&Prime; OD)</option><option value="60">60&Prime; (60.000&Prime; OD)</option><option value="66">66&Prime; (66.000&Prime; OD)</option><option value="72">72&Prime; (72.000&Prime; OD)</option>
+</select></div></div>
+<div class="row2">
+<div><label for="bore-len">Casing length (ft)</label><input type="number" id="bore-len" value="120" min="10" max="1000" step="1"></div>
+<div><label for="spacer-sp">Casing spacer spacing (ft)</label><input type="number" id="spacer-sp" value="8" min="4" max="15" step="0.5"></div>
+</div>
+<p class="mut" style="font-size:.82rem;margin-top:8px">Typical bell/MJ allowance is pre-filled for DI/C900; replace with the exact bell or MegaLug/restraint gland OD from your pipe submittal.</p>
+</div>
+<div class="card res" id="out-casing"></div>
+</div></section>
+
+<section>
+<h2>2. Jacking pit length, minimum cover &amp; FDOT 556 auger limits</h2>
+<p class="mut">Sizes the entry jacking pit for your casing joint length and auger machine track, checks cover depth against AREMA 5.1.6.2.1 and typical roadway minimums, and computes FDOT 556-4.2 cutting-head lead and auger length limits.</p>
+<div class="grid two">
+<div class="card fields">
+<h3>Pit &amp; geometry inputs</h3>
+<div class="row2">
+<div><label for="joint-len">Casing joint length (ft)</label><input type="number" id="joint-len" value="20" min="5" max="40" step="1"></div>
+<div><label for="track-len">Auger machine / track length (ft)</label><input type="number" id="track-len" value="10" min="4" max="25" step="0.5"></div>
+</div>
+<div class="row2">
+<div><label for="backstop-t">Backstop wall thickness (ft)</label><input type="number" id="backstop-t" value="2" min="1" max="8" step="0.5"></div>
+<div><label for="lead-clr">Front entry / head clearance (ft)</label><input type="number" id="lead-clr" value="3" min="1" max="10" step="0.5"></div>
+</div>
+<div class="row2">
+<div><label for="cover-ft">Planned cover to top of casing (ft)</label><input type="number" id="cover-ft" value="6.0" min="1" max="40" step="0.5"></div>
+<div><label for="soil-stab">Bore face soil stability</label>
+<select id="soil-stab">
+  <option value="granular" selected>Unstable / granular Florida sand (retract head)</option>
+  <option value="cohesive">Stable cohesive clay (head may lead up to D/3, max 8&Prime;)</option>
+</select></div></div>
+<label class="ck"><input type="checkbox" id="rr-sealed" checked> Casing ends sealed (AREMA: 30 ft min each side of outside track CL vs. 45 ft open)</label>
+</div>
+<div class="card res" id="out-pit"></div>
+</div></section>
+
+<section>
+<h2>3. Screening jacking thrust, backstop area &amp; spoil / grout volumes</h2>
+<p class="mut"><b>Screening-level estimate</b> of skin friction plus face resistance for auger boring, required machine thrust capacity, backstop bearing area, excavated spoil haul-off, and overcut / annular grout volume.</p>
+<div class="grid two">
+<div class="card fields">
+<h3>Soil, overcut &amp; backstop inputs</h3>
+<label for="soil-preset">Soil friction preset (screening range, editable below)</label>
+<select id="soil-preset">
+  <option value="200" selected>Lubricated Florida sand / silty sand (bentonite slurry ~200 psf)</option>
+  <option value="450">Unlubricated sand / silty sand (~450 psf)</option>
+  <option value="350">Stiff clay / sandy clay, lubricated (~350 psf)</option>
+  <option value="650">Dense sand / limerock / marl (~650 psf)</option>
+  <option value="custom">Custom skin friction</option>
+</select>
+<div class="row2">
+<div><label for="fs-psf">Casing skin friction f<sub>s</sub> (psf)</label><input type="number" id="fs-psf" value="200" min="50" max="2000" step="10"></div>
+<div><label for="qface-tsf">Face resistance allowance (tons/ft&sup2;)</label><input type="number" id="qface-tsf" value="1.5" min="0" max="15" step="0.25"></div>
+</div>
+<div class="row2">
+<div><label for="overcut-in">Total diameter overcut (in)</label><input type="number" id="overcut-in" value="1.0" min="0" max="6" step="0.25"></div>
+<div><label for="sf-thrust">Machine thrust safety factor</label><input type="number" id="sf-thrust" value="1.5" min="1.0" max="3.0" step="0.1"></div>
+</div>
+<div class="row2">
+<div><label for="q-backstop">Backstop soil allowable bearing (psf)</label><input type="number" id="q-backstop" value="2000" min="500" max="12000" step="250"></div>
+<div><label for="swell-pct">Spoil swell factor (%)</label><input type="number" id="swell-pct" value="25" min="0" max="60" step="5"></div>
+</div>
+</div>
+<div class="card res" id="out-thrust"></div>
+</div></section>
+
+<section>
+<h2>4. FDOT Section 556 deadlines &amp; field compliance checklist</h2>
+<p class="mut">Enter planned start and completion dates to get the exact FDOT FY 2026-27 Section 556 notice, cleanup, Bore Path Report, and As-Built deadlines.</p>
+<div class="grid two">
+<div class="card fields">
+<h3>Schedule dates</h3>
+<div class="row2">
+<div><label for="dt-start">Planned jack &amp; bore start date</label><input type="date" id="dt-start"></div>
+<div><label for="dt-end">Bore completion date</label><input type="date" id="dt-end"></div>
+</div>
+<div class="res" id="out-dates" style="margin-top:12px"></div>
+</div>
+<div class="card res">
+<h3>Key FDOT Section 556 (FY 2026-27) field rules</h3>
+<ul>
+<li><b>No open-ended conduit (556-1.2):</b> Do not leave a J&amp;B conduit open ended without Engineer approval.</li>
+<li><b>Welding &amp; couplings (556-2.1, 556-2.4):</b> Square-cut steel casing, air-tight full circumferential welds per <b>AWS D1.1</b>. Couplings must not project &gt; <b>3/4&Prime;</b> radially from casing OD.</li>
+<li><b>Tracking wire (556-4.4):</b> Non-conductive installations require <b>2 separate continuous green solid copper wires</b> (min #12 AWG external on opposite sides, or #14 AWG internal), extending <b>2 ft</b> past bore termini; strip last 6&Prime; on passing wires.</li>
+<li><b>Auger fluids (556-4.5):</b> Bentonite mixed with potable water (&ge; <b>pH 6.0</b>). No polymers/surfactants without written Engineer consent.</li>
+<li><b>Uncased drainage under pavement (556-4.3.2):</b> Air test at <b>5 psi for 6 hours</b> (&le; 0.5 psi drop allowed), or approved dragnet leak detector.</li>
+<li><b>Failed bore path (556-4.7, 556-5.3, 556-7):</b> Immediately fill abandoned product/annular space with <b>excavatable flowable fill</b> at no cost to FDOT; show failed bore on as-builts.</li>
+</ul></div></div></section>
+
+<section>
+<h2>Copyable crossing &amp; jack-and-bore summary</h2>
+<p class="mut">Plain-text summary for your estimate, permit submittal prep, or bore crew sheet. Everything updates live.</p>
+<div class="card">
+<textarea id="sheet" readonly aria-label="Plain-text jack and bore summary"></textarea>
+<div class="btns">
+<button type="button" id="btn-copy">Copy summary</button>
+<button type="button" id="btn-print">Print / Save PDF</button>
+<span id="copy-msg" class="ok" style="margin-left:8px"></span>
+</div></div></section>
+
+<section>
+<h2>AREMA Table 1-5-1 &amp; Roadway steel casing reference</h2>
+<div class="card" style="overflow-x:auto">
+<table class="lg">
+<thead><tr><th>Nominal Size</th><th>Pipe OD (in)</th><th>Roadway Min Wall* (in)</th><th>AREMA E80 Coated (in)</th><th>AREMA E80 Bare (in)</th><th>Bare Wt (lb/ft)</th></tr></thead>
+<tbody id="ref-body"></tbody>
+</table>
+<p class="mut" style="font-size:.82rem;margin-top:8px">*Roadway column shows SUDAS Design Manual Table 9C-1.01 (2018 Ed.) common industry minimums (&ge; 4.5 ft cover); under FDOT 556-2.1, verify thickness against FDOT Drainage Manual Ch. 6 service-life &amp; project plans. AREMA columns are verbatim from AREMA Manual for Railway Engineering (2017), Ch. 1, Pt. 5, Table 1-5-1 (35,000 psi SMYS, E80 loading).</p>
+</div></section>
+
+<section>
+<h2>Sources &amp; related Bore411 tools</h2>
+<ul>
+<li><b>FDOT Standard Specifications for Road and Bridge Construction (FY 2026-27), Section 556 — Jack and Bore</b> (pp. 800–808): 556-2.1 steel casing sizing (&ge; 6&Prime; over max carrier OD) &amp; AWS D1.1 welds, 556-2.4 couplings (&le; 3/4&Prime; projection), 556-3.1 48-hr cleanup, 556-4.1 48-hr notice, 556-4.2 cutting-head lead (&le; D/3, max 8&Prime;), 20-ft full auger &amp; 2-ft water injection, 556-4.3.2 5 psi/6-hr air test, 556-4.4 tone wires, 556-4.5 pH 6.0 fluid, 556-4.7/556-5.3 failed bore flowable fill, 556-6.1 14-day Bore Path Report, 556-6.2 30-day As-Built PDF plans, 556-7 no payment until Bore Path Report submitted.</li>
+<li><b>AREMA Manual for Railway Engineering (2017), Chapter 1, Part 5</b>: Table 1-5-1 minimum steel casing wall thickness (Cooper E80, 35,000 psi SMYS, +0.063&Prime; bare allowance for &ge; 14&Prime; NPS), 5.1.5.1 flexible casing clearance &amp; 3% + 0.5&Prime; deflection, 5.1.5.2 casing length (30 ft sealed / 45 ft open from track CL), 5.1.6.1(b) 1&Prime; overcut remediation trigger, 5.1.6.2.1 cover depth (5.5 ft mainline / 4.5 ft secondary / 3.0 ft ditch/ROW), 5.1.6.3 100% radiographic weld inspection, 5.1.6.5 &ge; 2&Prime; vent pipe.</li>
+<li><b>SUDAS Design Manual Section 9C-1 (Table 9C-1.01, 2018 Ed.)</b>: Roadway minimum steel casing wall thickness reference.</li>
+<li><b>ASME B36.10M</b>: Standard carbon steel pipe ODs and plain-end weight formula <code>W = 10.69 &times; (OD &minus; t) &times; t</code> lb/ft.</li>
+<li><b>ASCE MOP 106 / NUCA Auger Boring Guidelines</b>: Screening-level skin friction and jacking thrust methodology (label: screening estimate only).</li>
+</ul>
+<p class="mut">Pair with: <a href="/fdot-bore.html">FDOT Sec. 555 directional bore</a> &middot; <a href="/pits.html">Bore pit &amp; trench safety</a> &middot; <a href="/dewater.html">Bore pit dewatering</a> &middot; <a href="/compaction.html">Compaction &amp; Proctor</a> &middot; <a href="/restore.html">Pit restoration takeoff</a> &middot; <a href="/thrust.html">Thrust blocks &amp; restraint</a> &middot; <a href="/site.html">Job site check (rail &amp; road owner)</a>.</p>
+</section></main></div>
+
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>&copy; 2026 Bore411</div></footer>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+
+const CASINGS=[
+  {nps:6,od:6.625,rd:0.250,rrC:0.188,rrB:0.188},
+  {nps:8,od:8.625,rd:0.250,rrC:0.188,rrB:0.188},
+  {nps:10,od:10.750,rd:0.250,rrC:0.188,rrB:0.188},
+  {nps:12,od:12.750,rd:0.250,rrC:0.188,rrB:0.188},
+  {nps:14,od:14.000,rd:0.250,rrC:0.188,rrB:0.250},
+  {nps:16,od:16.000,rd:0.250,rrC:0.219,rrB:0.281},
+  {nps:18,od:18.000,rd:0.250,rrC:0.250,rrB:0.312},
+  {nps:20,od:20.000,rd:0.250,rrC:0.281,rrB:0.344},
+  {nps:22,od:22.000,rd:0.281,rrC:0.281,rrB:0.344},
+  {nps:24,od:24.000,rd:0.281,rrC:0.312,rrB:0.375},
+  {nps:26,od:26.000,rd:0.312,rrC:0.344,rrB:0.406},
+  {nps:28,od:28.000,rd:0.312,rrC:0.375,rrB:0.438},
+  {nps:30,od:30.000,rd:0.312,rrC:0.406,rrB:0.469},
+  {nps:32,od:32.000,rd:0.344,rrC:0.438,rrB:0.500},
+  {nps:34,od:34.000,rd:0.344,rrC:0.469,rrB:0.531},
+  {nps:36,od:36.000,rd:0.344,rrC:0.469,rrB:0.531},
+  {nps:38,od:38.000,rd:0.344,rrC:0.500,rrB:0.562},
+  {nps:40,od:40.000,rd:0.344,rrC:0.531,rrB:0.594},
+  {nps:42,od:42.000,rd:0.344,rrC:0.562,rrB:0.625},
+  {nps:44,od:44.000,rd:0.344,rrC:0.594,rrB:0.656},
+  {nps:46,od:46.000,rd:0.344,rrC:0.594,rrB:0.656},
+  {nps:48,od:48.000,rd:0.344,rrC:0.625,rrB:0.688},
+  {nps:54,od:54.000,rd:null,rrC:0.719,rrB:0.781},
+  {nps:60,od:60.000,rd:null,rrC:0.781,rrB:0.844},
+  {nps:66,od:66.000,rd:null,rrC:0.875,rrB:0.938},
+  {nps:72,od:72.000,rd:null,rrC:0.938,rrB:1.000}
+];
+
+const DIPS={4:4.80,6:6.90,8:9.05,10:11.10,12:13.20,14:15.30,16:17.40,18:19.50,20:21.60,24:25.80,30:32.00,36:38.30};
+const IPS={4:4.50,6:6.625,8:8.625,10:10.75,12:12.75,14:14.00,16:16.00,18:18.00,20:20.00,24:24.00,30:30.00,36:36.00};
+const BELL_ADD={4:1.7,6:1.9,8:2.1,10:2.3,12:2.5,14:2.8,16:3.0,18:3.2,20:3.5,24:4.0,30:4.8,36:5.5};
+
+function defaultCarrierOd(type,nps){
+  if(type==='dips_bell') return +((DIPS[nps]||nps)+(BELL_ADD[nps]||2.5)).toFixed(2);
+  if(type==='hdpe_dips') return DIPS[nps]||nps;
+  if(type==='hdpe_ips') return IPS[nps]||nps;
+  return parseFloat($('carrier-od').value)||10;
+}
+function aremaMinClearance(n){return n<8?2.0:(n<=16?3.25:4.5);}
+function wallFor(c,crossing,coated){
+  if(crossing==='fdot') return c.rd!==null?c.rd:(coated?c.rrC:c.rrB);
+  return coated?c.rrC:c.rrB;
+}
+function meetsClearance(c,wall,carrierNps,carrierOd,crossing){
+  const id=c.od-2*wall;
+  const fdotReq=carrierOd+6.0;
+  const aremaClr=aremaMinClearance(carrierNps);
+  const aremaDefl=0.03*c.od+0.5;
+  const aremaReq=carrierOd+Math.max(aremaClr,aremaDefl);
+  const fdotOk=c.od>=fdotReq-1e-6;
+  const fdotIdOk=id>=carrierOd+4.0-1e-6;
+  const aremaOk=id>=aremaReq-1e-6;
+  return {id,fdotReq,aremaClr,aremaDefl,aremaReq,fdotOk,fdotIdOk,aremaOk,ok:crossing==='fdot'?(fdotOk&&fdotIdOk):aremaOk};
+}
+function addDays(iso,days){
+  if(!iso) return null;
+  const p=iso.split('-').map(Number);
+  const dt=new Date(Date.UTC(p[0],p[1]-1,p[2]+days));
+  return dt.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric',year:'numeric'});
+}
+
+function calc(){
+  const crossing=$('crossing').value;
+  const coated=$('coated').checked;
+  const carrierType=$('carrier-type').value;
+  const carrierNps=parseInt($('carrier-nps').value,10)||8;
+  const carrierOd=Math.max(1,parseFloat($('carrier-od').value)||11.15);
+  const casingPick=$('casing-nps').value;
+  const boreLen=Math.max(10,parseFloat($('bore-len').value)||120);
+  const spacerSp=Math.max(4,parseFloat($('spacer-sp').value)||8);
+
+  let c=null;
+  if(casingPick==='auto'){
+    for(const cand of CASINGS){
+      const w=wallFor(cand,crossing,coated);
+      if(meetsClearance(cand,w,carrierNps,carrierOd,crossing).ok){c=cand;break;}
+    }
+    if(!c) c=CASINGS[CASINGS.length-1];
+  }else{
+    const n=parseInt(casingPick,10);
+    c=CASINGS.find(x=>x.nps===n)||CASINGS[4];
+  }
+  const wall=wallFor(c,crossing,coated);
+  const clr=meetsClearance(c,wall,carrierNps,carrierOd,crossing);
+  const wtPerFt=10.69*(c.od-wall)*wall;
+  const totalTons=(wtPerFt*boreLen)/2000;
+  const jointLen=Math.max(5,parseFloat($('joint-len').value)||20);
+  const joints=Math.ceil(boreLen/jointLen);
+  const welds=Math.max(0,joints-1);
+  const spacers=Math.max(2,Math.ceil(Math.max(0,boreLen-4)/spacerSp)+2);
+  const radialClr=(clr.id-carrierOd)/2;
+
+  const trackLen=Math.max(4,parseFloat($('track-len').value)||10);
+  const backstopT=Math.max(1,parseFloat($('backstop-t').value)||2);
+  const leadClr=Math.max(1,parseFloat($('lead-clr').value)||3);
+  const pitLen=jointLen+trackLen+backstopT+leadClr;
+  const recvPitLen=Math.max(10,Math.ceil(c.od/12+8));
+  const coverFt=Math.max(0,parseFloat($('cover-ft').value)||6);
+  const soilStab=$('soil-stab').value;
+  const rrSealed=$('rr-sealed').checked;
+  const minCover=crossing==='rr_main'?5.5:(crossing==='rr_sec'?4.5:3.0);
+  const coverOk=coverFt>=minCover-1e-6;
+  const maxHeadLeadIn=soilStab==='granular'?0:Math.min(c.od/3,8.0);
+  const minTrailAugerIn=0.75*clr.id;
+  const aremaMinLenSide=rrSealed?30:45;
+
+  const fsPsf=Math.max(50,parseFloat($('fs-psf').value)||200);
+  const qfaceTsf=Math.max(0,parseFloat($('qface-tsf').value)||1.5);
+  const overcutIn=Math.max(0,parseFloat($('overcut-in').value)||1.0);
+  const sfThrust=Math.max(1,parseFloat($('sf-thrust').value)||1.5);
+  const qBackstop=Math.max(500,parseFloat($('q-backstop').value)||2000);
+  const swellPct=Math.max(0,parseFloat($('swell-pct').value)||25);
+
+  const dCasFt=c.od/12, dBoreFt=(c.od+overcutIn)/12, dIdFt=clr.id/12, dCarFt=carrierOd/12;
+  const skinTons=(Math.PI*dCasFt*boreLen*fsPsf)/2000;
+  const faceAreaFt2=(Math.PI/4)*dBoreFt*dBoreFt;
+  const faceTons=faceAreaFt2*qfaceTsf;
+  const unfactoredTons=skinTons+faceTons;
+  const reqMachTons=unfactoredTons*sfThrust;
+  const backstopAreaFt2=(reqMachTons*2000)/qBackstop;
+  const spoilBankCy=(faceAreaFt2*boreLen)/27;
+  const spoilLooseCy=spoilBankCy*(1+swellPct/100);
+  const overcutCf=(Math.PI/4)*(dBoreFt*dBoreFt-dCasFt*dCasFt)*boreLen;
+  const overcutCy=overcutCf/27;
+  const annInnerCf=Math.max(0,(Math.PI/4)*(dIdFt*dIdFt-dCarFt*dCarFt)*boreLen);
+  const annInnerCy=annInnerCf/27;
+  const overcutFlag=overcutIn>1.001;
+
+  const dtStart=$('dt-start').value, dtEnd=$('dt-end').value;
+  return {
+    crossing,coated,carrierType,carrierNps,carrierOd,casingPick,boreLen,spacerSp,
+    c,wall,clr,wtPerFt,totalTons,jointLen,joints,welds,spacers,radialClr,
+    trackLen,backstopT,leadClr,pitLen,recvPitLen,coverFt,soilStab,rrSealed,minCover,coverOk,
+    maxHeadLeadIn,minTrailAugerIn,aremaMinLenSide,
+    fsPsf,qfaceTsf,overcutIn,sfThrust,qBackstop,swellPct,
+    skinTons,faceTons,unfactoredTons,reqMachTons,backstopAreaFt2,
+    spoilBankCy,spoilLooseCy,overcutCf,overcutCy,annInnerCf,annInnerCy,overcutFlag,
+    dtStart,dtEnd,
+    noticeBy:addDays(dtStart,-2),cleanupBy:addDays(dtEnd,2),bprBy:addDays(dtEnd,14),asbuiltBy:addDays(dtEnd,30)
+  };
+}
+
+function buildSheet(r){
+  const stdLabel=r.crossing==='fdot'?'FDOT Sec. 556 / Highway':(r.crossing==='rr_main'?'AREMA Railroad (Mainline, E80)':'AREMA Railroad (Secondary/Industry, E80)');
+  const lines=[
+    'BORE411 — JACK & BORE / STEEL CASING SCREENING SUMMARY',
+    'Informational screening only — verify against approved permit, plans & PE design.',
+    '----------------------------------------------------------------',
+    'Governing standard:    '+stdLabel+' ('+(r.coated?'Coated / Cathodically Protected':'Bare / Uncoated')+')',
+    'Carrier pipe:          '+r.carrierNps+'" nominal (max OD incl. bell/restraint = '+fmt(r.carrierOd,2)+'")',
+    'Selected steel casing: '+r.c.nps+'" NPS ('+fmt(r.c.od,3)+'" OD x '+fmt(r.wall,3)+'" min wall, ID = '+fmt(r.clr.id,3)+'")',
+    'Clearance check:       '+(r.clr.ok?'PASS':'FAIL')+' (ID - max carrier OD = '+fmt(r.clr.id-r.carrierOd,2)+'", radial = '+fmt(r.radialClr,2)+'")',
+    'Casing length / wt:    '+fmt(r.boreLen,0)+' ft | '+fmt(r.wtPerFt,1)+' lb/ft | '+fmt(r.totalTons,2)+' tons total',
+    'Joints & welds:        '+r.joints+' joints @ '+fmt(r.jointLen,0)+' ft ('+r.welds+' full-pen AWS D1.1 welds'+(r.crossing!=='fdot'?' — AREMA 5.1.6.3: 100% RT':'')+')',
+    'Casing spacers:        ~'+r.spacers+' spacers @ '+fmt(r.spacerSp,1)+' ft OC (+ end seals'+(r.crossing!=='fdot'?' & >=2" vent pipe':'')+')',
+    '',
+    'PIT, COVER & AUGER LIMITS',
+    'Jacking pit length:    '+fmt(r.pitLen,1)+' ft interior ('+r.jointLen+' ft joint + '+r.trackLen+' ft track + '+r.backstopT+' ft backstop + '+r.leadClr+' ft lead)',
+    'Receiving pit length:  ~'+fmt(r.recvPitLen,0)+' ft typical (verify equipment & carrier tie-in)',
+    'Cover depth check:     '+fmt(r.coverFt,1)+' ft planned vs '+fmt(r.minCover,1)+' ft min -> '+(r.coverOk?'PASS':'BELOW MINIMUM'),
+    'FDOT 556-4.2 head:     '+(r.soilStab==='granular'?'Retract inside casing (unstable/granular sand)':'Max '+fmt(r.maxHeadLeadIn,1)+'" ahead of casing (D/3, max 8")'),
+    'FDOT 556-4.2 auger:    Min 20 ft full-diameter lead auger; trailing >= '+fmt(r.minTrailAugerIn,1)+'" (75%); water >= 2 ft back',
+    '',
+    'SCREENING THRUST, BACKSTOP & VOLUMES (ESTIMATE ONLY)',
+    'Estimated thrust:      '+fmt(r.unfactoredTons,1)+' tons unfactored (skin '+fmt(r.skinTons,1)+' t + face '+fmt(r.faceTons,1)+' t @ '+r.fsPsf+' psf)',
+    'Factored capacity:     '+fmt(r.reqMachTons,1)+' tons required (SF = '+fmt(r.sfThrust,1)+')',
+    'Backstop bearing area: '+fmt(r.backstopAreaFt2,1)+' sq ft min @ '+fmt(r.qBackstop,0)+' psf allowable soil bearing',
+    'Excavated spoil:       '+fmt(r.spoilBankCy,1)+' bank CY ('+fmt(r.spoilLooseCy,1)+' loose CY @ +'+r.swellPct+'% swell)',
+    'Overcut grout vol:     '+fmt(r.overcutCy,2)+' CY ('+fmt(r.overcutCf,1)+' CF) for '+fmt(r.overcutIn,2)+'" dia overcut'+(r.overcutFlag?' [EXCEEDS 1" AREMA TRIGGER]':''),
+    'Inner annular vol:     '+fmt(r.annInnerCy,2)+' CY ('+fmt(r.annInnerCf,1)+' CF) between casing ID & carrier OD'
+  ];
+  if(r.noticeBy||r.bprBy){
+    lines.push('','FDOT SECTION 556 DEADLINES');
+    if(r.noticeBy) lines.push('48-hr Engineer notice: '+r.noticeBy+' (start '+r.dtStart+')');
+    if(r.cleanupBy) lines.push('48-hr site cleanup:    '+r.cleanupBy);
+    if(r.bprBy) lines.push('14-day Bore Path Rpt:  '+r.bprBy+' (no payment until submitted)');
+    if(r.asbuiltBy) lines.push('30-day As-Built PDF:   '+r.asbuiltBy);
+  }
+  return lines.join('\n');
+}
+
+function render(){
+  const r=calc();
+  const stdNote=r.crossing==='fdot'
+    ?(r.c.rd!==null?'SUDAS 9C-1 roadway minimum (verify FDOT Drainage Manual Ch. 6 &amp; plans)':'Above 48&Prime; roadway table — showing AREMA E80 wall; PE structural check required')
+    :'AREMA Table 1-5-1 ('+(r.coated?'coated/cathodically protected':'bare/uncoated, includes +0.063&Prime; for &ge;14&Prime;')+')';
+  const statusHtml=r.clr.ok
+    ?'<span class="ok">PASS</span> — meets '+(r.crossing==='fdot'?'FDOT 556-2.1(1) (&ge;6&Prime; over max carrier OD) &amp; 4&Prime; ID clearance':'AREMA 5.1.5.1 clearance &amp; 3%+0.5&Prime; deflection')
+    :'<span class="bad">FAIL — undersized casing</span> — select a larger casing NPS (or Auto-pick)';
+  $('out-casing').innerHTML=
+    '<h3>Casing &amp; wall thickness result</h3>'+
+    '<p><b>Recommended / selected casing:</b> '+r.c.nps+'&Prime; NPS steel ('+fmt(r.c.od,3)+'&Prime; OD &times; <b>'+fmt(r.wall,3)+'&Prime;</b> min wall) &rarr; ID = <b>'+fmt(r.clr.id,3)+'&Prime;</b></p>'+
+    '<p><b>Clearance check:</b> '+statusHtml+'</p><ul>'+
+    '<li><b>Wall basis:</b> '+stdNote+'; 35,000 psi min yield (ASTM A139 Gr. B / A252 / A1097).</li>'+
+    '<li><b>ID clearance over max carrier OD:</b> '+fmt(r.clr.id-r.carrierOd,2)+'&Prime; total ('+fmt(r.radialClr,2)+'&Prime; radial for spacer runners).</li>'+
+    '<li><b>FDOT 556-2.1(1) check:</b> Casing OD '+fmt(r.c.od,2)+'&Prime; vs carrier+6&Prime; ('+fmt(r.clr.fdotReq,2)+'&Prime;) &rarr; '+(r.clr.fdotOk?'<span class="ok">OK</span>':'<span class="flag">Below +6&Prime;</span>')+'.</li>'+
+    '<li><b>AREMA 5.1.5.1 check:</b> ID '+fmt(r.clr.id,2)+'&Prime; vs min '+fmt(r.clr.aremaReq,2)+'&Prime; (max of +'+fmt(r.clr.aremaClr,2)+'&Prime; rule or +'+fmt(r.clr.aremaDefl,2)+'&Prime; 3%+0.5&Prime; deflection) &rarr; '+(r.clr.aremaOk?'<span class="ok">OK</span>':'<span class="flag">Tight for AREMA</span>')+'.</li>'+
+    '<li><b>Steel weight &amp; joints:</b> <b>'+fmt(r.wtPerFt,1)+' lb/ft</b> ('+fmt(r.totalTons,2)+' tons for '+fmt(r.boreLen,0)+' ft) &middot; <b>'+r.joints+'</b> joints @ '+fmt(r.jointLen,0)+' ft &middot; <b>'+r.welds+'</b> circumferential welds (AWS D1.1'+(r.crossing!=='fdot'?'; <span class="flag">AREMA 5.1.6.3: 100% radiographic inspection</span>':'')+').</li>'+
+    '<li><b>Accessories:</b> ~<b>'+r.spacers+'</b> casing spacers @ '+fmt(r.spacerSp,1)+' ft OC (incl. end spacers within 1–2 ft of each end), rubber end seals'+(r.crossing!=='fdot'?', and &ge; 2&Prime; vent pipe (AREMA 5.1.6.5)':'')+'.</li></ul>';
+
+  const rrLenNote=r.crossing!=='fdot'
+    ?'<li><b>AREMA 5.1.5.2 casing length:</b> Extend at least <b>'+r.aremaMinLenSide+' ft</b> each side of outside track centerline ('+(r.rrSealed?'sealed ends':'open ends')+'), &ge; 2 ft beyond toe of slope, &ge; 3 ft beyond ditch. Plastic flammable gas pipe must be encased across the entire railroad ROW.</li>'
+    :'<li><b>FDOT 556-1.2 &amp; ROW:</b> Casing must extend across the full roadway/shoulder prism per permit plans; do not leave conduit open-ended without Engineer approval.</li>';
+  $('out-pit').innerHTML=
+    '<h3>Pit, cover &amp; auger summary</h3>'+
+    '<p><b>Minimum jacking pit interior length:</b> <b>'+fmt(r.pitLen,1)+' ft</b> ('+fmt(r.jointLen,0)+' ft joint + '+fmt(r.trackLen,1)+' ft track + '+fmt(r.backstopT,1)+' ft backstop + '+fmt(r.leadClr,1)+' ft lead clearance)</p>'+
+    '<p><b>Typical receiving pit length:</b> ~<b>'+fmt(r.recvPitLen,0)+' ft</b> (size for cutting-head recovery &amp; carrier tie-in; check <a href="/pits.html">OSHA sloping/shoring</a> &amp; <a href="/dewater.html">dewatering</a>).</p>'+
+    '<p><b>Cover depth check:</b> '+fmt(r.coverFt,1)+' ft planned vs. <b>'+fmt(r.minCover,1)+' ft</b> minimum &rarr; '+(r.coverOk?'<span class="ok">PASS</span>':'<span class="bad">BELOW MINIMUM COVER</span>')+'</p><ul>'+
+    '<li><b>AREMA 5.1.6.2.1 cover rules:</b> 5.5 ft base of rail to top of casing (mainline), 4.5 ft (secondary/industry track), 3.0 ft under ditches &amp; non-track ROW.</li>'+
+    rrLenNote+
+    '<li><b>FDOT 556-4.2(5) cutting head lead:</b> '+(r.soilStab==='granular'?'<span class="flag">Retract cutting head inside casing</span> (0&Prime; lead) in loose/granular Florida sand to prevent settlement voids.':'Max <b>'+fmt(r.maxHeadLeadIn,1)+'&Prime;</b> ahead of casing leading edge (D/3, capped at 8&Prime; in stable cohesive soil).')+'</li>'+
+    '<li><b>FDOT 556-4.2(8–9) auger &amp; water:</b> At least <b>20 ft</b> of full-diameter lead auger; reduced trailing auger &ge; <b>'+fmt(r.minTrailAugerIn,1)+'&Prime;</b> (75% of full auger). Water injection no closer than <b>2 ft</b> behind leading edge.</li></ul>';
+
+  $('out-thrust').innerHTML=
+    '<h3>Thrust, backstop &amp; volume estimate</h3>'+
+    '<p><b>Estimated unfactored thrust:</b> <b>'+fmt(r.unfactoredTons,1)+' tons</b> (skin friction '+fmt(r.skinTons,1)+' t + face '+fmt(r.faceTons,1)+' t)</p>'+
+    '<p><b>Recommended machine thrust capacity (SF '+fmt(r.sfThrust,1)+'):</b> <b>'+fmt(r.reqMachTons,1)+' tons</b></p>'+
+    '<p><b>Backstop thrust wall min bearing area:</b> <b>'+fmt(r.backstopAreaFt2,1)+' sq ft</b> @ '+fmt(r.qBackstop,0)+' psf soil bearing (e.g., '+fmt(Math.sqrt(r.backstopAreaFt2),1)+' ft &times; '+fmt(Math.sqrt(r.backstopAreaFt2),1)+' ft — distribute uniformly per FDOT 556-5.1).</p><ul>'+
+    '<li><b>Excavated spoil:</b> <b>'+fmt(r.spoilBankCy,1)+' bank CY</b> &rarr; ~<b>'+fmt(r.spoilLooseCy,1)+' loose CY</b> hauled (+'+r.swellPct+'% swell; ~'+Math.ceil(r.spoilLooseCy/12)+' standard 12-CY dump loads). Maintain spoil-vs-advance log per FDOT 556-4.2(5c).</li>'+
+    '<li><b>Overcut annular grout volume ('+fmt(r.overcutIn,2)+'&Prime; dia overcut):</b> <b>'+fmt(r.overcutCy,2)+' CY</b> ('+fmt(r.overcutCf,1)+' CF). '+(r.overcutFlag?'<span class="bad">FLAG: Overcut exceeds 1&Prime; AREMA 5.1.6.1(b) threshold — pressure grouting / Engineer remediation required.</span>':'<span class="ok">Within 1&Prime; AREMA overcut limit.</span>')+'</li>'+
+    '<li><b>Carrier-to-casing inner annular space:</b> <b>'+fmt(r.annInnerCy,2)+' CY</b> ('+fmt(r.annInnerCf,1)+' CF) — use if plans require grout-filled casing or excavatable flowable fill on a failed bore (FDOT 556-4.7).</li></ul>';
+
+  $('out-dates').innerHTML='<ul>'+
+    '<li><b>48-hr Engineer advance notice (556-4.1):</b> '+(r.noticeBy||'Enter start date')+' <span class="mut">(do not begin until Engineer is on site)</span></li>'+
+    '<li><b>48-hr fluid &amp; spoil cleanup (556-3.1):</b> '+(r.cleanupBy||'Enter completion date')+'</li>'+
+    '<li><b>14-day Bore Path Report (556-6.1 / 556-7):</b> <b>'+(r.bprBy||'Enter completion date')+'</b> <span class="flag">(no payment until delivered)</span></li>'+
+    '<li><b>30-day As-Built PDF plans (556-6.2):</b> <b>'+(r.asbuiltBy||'Enter completion date')+'</b> <span class="mut">(1&Prime; end accuracy, 10:1 vertical exaggeration if off-plan)</span></li></ul>';
+
+  $('sheet').value=buildSheet(r);
+}
+
+$('ref-body').innerHTML=CASINGS.map(c=>{
+  const wt=(10.69*(c.od-c.rrB)*c.rrB).toFixed(1);
+  return '<tr><td>'+c.nps+'&Prime;</td><td>'+c.od.toFixed(3)+'</td><td>'+(c.rd!==null?c.rd.toFixed(3):'PE design')+'</td><td>'+c.rrC.toFixed(3)+'</td><td>'+c.rrB.toFixed(3)+'</td><td>'+wt+'</td></tr>';
+}).join('');
+
+const today=new Date();
+const isoOff=d=>new Date(today.getTime()+d*86400000).toISOString().slice(0,10);
+$('dt-start').value=isoOff(7);
+$('dt-end').value=isoOff(12);
+
+function syncCarrier(){
+  const t=$('carrier-type').value;
+  if(t!=='custom') $('carrier-od').value=defaultCarrierOd(t,parseInt($('carrier-nps').value,10)||8);
+  render();
+}
+$('carrier-type').addEventListener('change',syncCarrier);
+$('carrier-nps').addEventListener('change',syncCarrier);
+$('carrier-od').addEventListener('input',()=>{$('carrier-type').value='custom';render();});
+$('soil-preset').addEventListener('change',()=>{const v=$('soil-preset').value;if(v!=='custom') $('fs-psf').value=v;render();});
+$('fs-psf').addEventListener('input',()=>{$('soil-preset').value='custom';render();});
+document.querySelectorAll('input,select').forEach(el=>{
+  if(!['carrier-type','carrier-nps','carrier-od','soil-preset','fs-psf'].includes(el.id)){
+    el.addEventListener('input',render);
+    el.addEventListener('change',render);
+  }
+});
+$('btn-copy').addEventListener('click',()=>{
+  const t=$('sheet');
+  const done=()=>{$('copy-msg').textContent='Copied to clipboard.';setTimeout(()=>$('copy-msg').textContent='',3000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,()=>{t.select();document.execCommand('copy');done();});}
+  else{t.select();document.execCommand('copy');done();}
+});
+$('btn-print').addEventListener('click',()=>window.print());
+render();
+window.B411casing={calc,buildSheet,CASINGS,wallFor,meetsClearance};
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
