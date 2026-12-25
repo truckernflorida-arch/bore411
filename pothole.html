@@ -1,0 +1,469 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hydrovac potholing, tolerance zone &amp; utility exposure planner — Bore411</title><meta name="description" content="Free Florida hydrovac potholing and utility exposure planner: F.S. 556.105 24-inch tolerance zone and bore clearance check, hydrovac water/debris tank cycles, slurry and flowable fill takeoff, and ASCE 38-22 QL-A pre-bore pothole log.">
+<link rel="canonical" href="https://bore411.com/pothole.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Hydrovac potholing, tolerance zone &amp; utility exposure planner — Bore411"><meta property="og:description" content="Check Florida 811 tolerance zones and bore-to-utility vertical clearance, estimate hydrovac water/debris tank cycles and flowable fill backfill, and build a copyable ASCE 38-22 QL-A pre-bore pothole log."><meta property="og:url" content="https://bore411.com/pothole.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.bad{color:#ff6b6b;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row2{display:grid;gap:8px;grid-template-columns:1fr 1fr}.row3{display:grid;gap:8px;grid-template-columns:1fr 1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+.btns button.sec{border-color:var(--line);font-weight:600}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid rgba(255,255,255,.35)}
+#sheet{width:100%;min-height:280px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;white-space:pre}
+@media (max-width:600px){.row2,.row3{grid-template-columns:1fr}}
+@media print{.apwa,header.top,footer,.btns,.warn,.no-print{display:none!important}input,select,textarea{border:1px solid #999;color:#000;background:#fff}body{background:#fff;color:#000}.card{border:1px solid #999;background:#fff;color:#000}.ok,.flag,.bad{color:#000}}
+</style></head>
+<body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header>
+
+<main>
+<div class="kicker">Florida F.S. 556.105(5)(c) &amp; ASCE 38-22 QL-A</div>
+<h1>Hydrovac potholing, tolerance zone &amp; utility exposure planner</h1>
+<p class="mut">Check Florida's 24-inch 811 tolerance zone and outer-edge bore clearance at utility crossings, estimate hydrovac water/debris tank cycles, slurry volume and flowable-fill backfill, and build a copyable pre-bore utility exposure log. Runs in your browser; your pothole log stays in local browser storage and is never sent anywhere.</p>
+
+<div class="warn"><b>Screening &amp; field-planning aid only — not engineering, survey, or legal advice.</b> Always hold an active Sunshine 811 ticket before digging, verify utility clearances against the approved permit and owner standards (FDOT, municipal, gas, or electric), and never rely on paint marks alone for depth. Hydrovac dig rates and slurry bulking factors are field estimates that vary with soil moisture, cobbles, roots, and operator technique.</div>
+
+<section style="border-top:0">
+<h2>1. Tolerance zone &amp; bore-crossing clearance check</h2>
+<p class="mut">Under <b>F.S. &sect; 556.105(5)(c)</b>, the tolerance zone extends <b>24 inches on each side of the outer edge</b> of a marked underground facility. Before boring past a conflicting utility, expose it to verify actual depth and check clear vertical separation from the outer edge of the existing utility to the outer edge of your <b>backreamer</b> (not just the product pipe).</p>
+<div class="grid">
+  <div class="card fields">
+    <h3>Crossing inputs</h3>
+    <div class="row2">
+      <div><label for="u-od">Existing utility OD (in)</label><input id="u-od" type="number" min="0.5" max="120" step="0.25" value="8.625"></div>
+      <div><label for="u-mark">Locate mark type</label><select id="u-mark"><option value="center">Single centerline mark</option><option value="edges">Outer-edge / offset marks</option></select></div>
+    </div>
+    <div class="row2">
+      <div><label for="u-top">Exposed depth to top of utility (ft)</label><input id="u-top" type="number" min="0.25" max="40" step="0.1" value="4.0"></div>
+      <div><label for="b-depth">Planned bore centerline depth (ft)</label><input id="b-depth" type="number" min="0.5" max="80" step="0.1" value="7.0"></div>
+    </div>
+    <div class="row2">
+      <div><label for="b-od">Backreamer / max bore OD (in)</label><input id="b-od" type="number" min="1" max="72" step="0.25" value="12"></div>
+      <div><label for="c-rule">Clearance standard</label><select id="c-rule"><option value="12">General utility crossing (12 in min)</option><option value="18" selected>Water / sewer crossing — F.A.C. 62-555.314 (18 in min)</option><option value="24">High-pressure gas / transmission (24 in min)</option><option value="custom">Custom minimum (in)</option></select></div>
+    </div>
+    <div id="custom-min-wrap" style="display:none"><label for="c-custom">Custom minimum clear vertical separation (in)</label><input id="c-custom" type="number" min="1" max="120" step="1" value="18"></div>
+  </div>
+  <div class="card res" id="clr-out"><h3>Clearance result</h3><p class="mut">Calculating&hellip;</p></div>
+</div>
+</section>
+
+<section>
+<h2>2. Hydrovac production, tank cycles &amp; backfill takeoff (estimate)</h2>
+<p class="mut">Estimate bank excavation, hydrovac water usage, slurry volume, dump/refill cycles, shift hours, and backfill/pavement restoration across a run of potholes. Water-to-soil bulking and dig rates are screening estimates — adjust to match your truck and ground conditions.</p>
+<div class="grid">
+  <div class="card fields">
+    <h3>Potholes &amp; truck setup</h3>
+    <div class="row2">
+      <div><label for="h-cnt">Number of potholes</label><input id="h-cnt" type="number" min="1" max="200" step="1" value="8"></div>
+      <div><label for="h-shape">Hole shape</label><select id="h-shape"><option value="round" selected>Circular (keyhole / vac hole)</option><option value="slot">Rectangular slot trench</option></select></div>
+    </div>
+    <div id="round-dims" class="row2">
+      <div><label for="h-dia">Hole diameter (in)</label><input id="h-dia" type="number" min="6" max="60" step="1" value="18"></div>
+      <div><label for="h-dep">Average depth (ft)</label><input id="h-dep" type="number" min="1" max="20" step="0.25" value="5.5"></div>
+    </div>
+    <div id="slot-dims" class="row3" style="display:none">
+      <div><label for="h-w">Slot width (in)</label><input id="h-w" type="number" min="6" max="60" step="1" value="12"></div>
+      <div><label for="h-l">Slot length (in)</label><input id="h-l" type="number" min="12" max="240" step="1" value="48"></div>
+      <div><label for="h-dep-s">Average depth (ft)</label><input id="h-dep-s" type="number" min="1" max="20" step="0.25" value="5.5"></div>
+    </div>
+    <div class="row2">
+      <div><label for="h-soil">Florida soil preset</label><select id="h-soil">
+        <option value="sand_dry" selected>Dry / loose Florida sand</option>
+        <option value="sand_wet">Wet sand / high water table</option>
+        <option value="clay">Sandy clay / hardpan</option>
+        <option value="limerock">Limerock / cemented shell</option>
+        <option value="custom">Custom bulking &amp; rate</option>
+      </select></div>
+      <div><label for="h-bulk">Slurry bulking factor (slurry CY / bank CY)</label><input id="h-bulk" type="number" min="1.1" max="3.0" step="0.05" value="1.35"></div>
+    </div>
+    <div class="row3">
+      <div><label for="t-wat">Water tank (gal)</label><input id="t-wat" type="number" min="100" max="3000" step="50" value="1000"></div>
+      <div><label for="t-deb">Debris tank (CY)</label><input id="t-deb" type="number" min="1" max="20" step="0.5" value="10"></div>
+      <div><label for="t-gpm">Pump flow (GPM)</label><input id="t-gpm" type="number" min="3" max="30" step="1" value="10"></div>
+    </div>
+    <div class="row2">
+      <div><label for="h-min">Est. dig time per hole (min)</label><input id="h-min" type="number" min="5" max="180" step="5" value="25"></div>
+      <div><label for="t-dump">Dump &amp; refill round-trip (min)</label><input id="t-dump" type="number" min="0" max="180" step="5" value="45"></div>
+    </div>
+    <div class="row3">
+      <div><label for="bf-type">Backfill method</label><select id="bf-type"><option value="flowable" selected>Flowable fill (FDOT Sec. 121 CDF)</option><option value="compacted">Compacted sand / limerock (1.15&times;)</option></select></div>
+      <div><label for="pv-type">Surface restoration</label><select id="pv-type"><option value="none">Unpaved / grass</option><option value="keyhole" selected>Keyhole core plugs</option><option value="asphalt">Sawcut asphalt patch</option></select></div>
+      <div><label for="pv-thk">Asphalt thickness (in)</label><input id="pv-thk" type="number" min="1" max="12" step="0.5" value="3"></div>
+    </div>
+  </div>
+  <div class="card res" id="vac-out"><h3>Hydrovac &amp; backfill estimate</h3><p class="mut">Calculating&hellip;</p></div>
+</div>
+</section>
+
+<section>
+<h2>3. Pre-bore utility exposure &amp; pothole log (ASCE 38-22 QL-A)</h2>
+<p class="mut">Record each exposed utility before pushing the pilot rod. Saved only in your browser (<code>localStorage</code>) so you can build a clean verification table for an FDOT Section 555 submittal, permit inspector, or job file.</p>
+<div class="card fields no-print" style="margin-bottom:14px">
+  <h3>Add exposed utility</h3>
+  <div class="row3">
+    <div><label for="l-id">Hole #</label><input id="l-id" type="text" value="PH-1" maxlength="16"></div>
+    <div><label for="l-sta">Station / location</label><input id="l-sta" type="text" placeholder="Sta 12+50, 8 ft RT" maxlength="60"></div>
+    <div><label for="l-type">Utility &amp; APWA color</label><select id="l-type">
+      <option value="Water (Blue)|#0072ce">Water (Blue)</option>
+      <option value="Electric (Red)|#e4002b">Electric (Red)</option>
+      <option value="Gas / Oil (Yellow)|#ffd100">Gas / Oil (Yellow)</option>
+      <option value="Telecom / Fiber (Orange)|#ff6a13">Telecom / Fiber (Orange)</option>
+      <option value="Sewer / Storm (Green)|#43b02a">Sewer / Storm (Green)</option>
+      <option value="Reclaimed Water (Purple)|#a05eb5">Reclaimed Water (Purple)</option>
+    </select></div>
+  </div>
+  <div class="row3">
+    <div><label for="l-surf">Surface</label><select id="l-surf"><option>Grass / Shoulder</option><option>Asphalt Roadway</option><option>Concrete Sidewalk</option><option>Limerock / Gravel</option></select></div>
+    <div><label for="l-top">Top of utility (ft)</label><input id="l-top" type="number" min="0.2" max="40" step="0.1" value="3.8"></div>
+    <div><label for="l-od">Utility OD (in)</label><input id="l-od" type="number" min="0.5" max="120" step="0.25" value="8"></div>
+  </div>
+  <div class="row3">
+    <div><label for="l-mat">Material / owner</label><input id="l-mat" type="text" placeholder="8&quot; PVC C900 / County" maxlength="40"></div>
+    <div><label for="l-bdep">Planned bore CL depth (ft)</label><input id="l-bdep" type="number" min="0.5" max="80" step="0.1" value="7.0"></div>
+    <div><label for="l-bod">Reamer OD (in)</label><input id="l-bod" type="number" min="1" max="72" step="0.25" value="12"></div>
+  </div>
+  <div class="btns">
+    <button type="button" id="btn-add">Add pothole to log</button>
+    <button type="button" class="sec" id="btn-sample">Load sample crossings</button>
+    <button type="button" class="sec" id="btn-clear">Clear log</button>
+  </div>
+</div>
+
+<div class="tbl">
+  <table class="lg" id="log-tbl">
+    <caption>Pre-bore utility exposure log (QL-A physical verifications)</caption>
+    <thead><tr><th>Hole</th><th>Station / location</th><th>Utility</th><th>Surface</th><th>Top / Bot (ft)</th><th>OD / Material</th><th>Bore CL / Reamer</th><th>Clearance</th><th class="no-print">Action</th></tr></thead>
+    <tbody id="log-body"><tr><td colspan="9" class="mut">No potholes logged yet. Add one above or load sample crossings.</td></tr></tbody>
+  </table>
+</div>
+</section>
+
+<section>
+<h2>4. Field summary (copy or print)</h2>
+<p class="mut">Ready to paste into a pre-bore email, FDOT Section 555 submittal, or job folder.</p>
+<textarea id="sheet" readonly aria-label="Pothole and utility exposure summary"></textarea>
+<div class="btns">
+  <button type="button" id="btn-copy">Copy summary</button>
+  <button type="button" id="btn-print">Print sheet</button>
+  <span id="copy-msg" class="ok" style="margin-left:8px" role="status" aria-live="polite"></span>
+</div>
+</section>
+
+<section>
+<h2>5. Florida potholing &amp; utility exposure rules</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Florida Sunshine 811 &amp; dig law</h3>
+    <ul style="margin:6px 0;padding-left:20px">
+      <li><b>Tolerance zone (F.S. &sect; 556.105(5)(c)):</b> 24 inches on each side of the outer edge of the marked underground facility. Use increased caution (hand digging, potholing, soft digging, or vacuum excavation) to confirm exact horizontal and vertical location before mechanized excavation or boring.</li>
+      <li><b>Missing or destroyed marks (F.S. &sect; 556.105(6)):</b> Stop and notify Sunshine 811 if marks are no longer visible or an unmarked facility is discovered.</li>
+      <li><b>Any contact or coating nick (F.S. &sect; 556.105(12)):</b> Immediately notify the member operator of any contact or damage (including protective coating damage on gas or transmission lines), and call 911 immediately if flammable, toxic, or corrosive material escapes or poses a danger.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>FDOT, ASCE 38-22 &amp; slurry disposal</h3>
+    <ul style="margin:6px 0;padding-left:20px">
+      <li><b>ASCE/UESI/CI 38-22 Quality Level A (QL-A):</b> Physical exposure (potholing) and survey of an existing utility provides the highest confidence for vertical and horizontal clearance — surface locate marks alone are QL-B (no verified depth).</li>
+      <li><b>FDOT Section 555-3.1 &amp; Section 121:</b> Verify conflicting utilities by potholing before directional boring; restore roadway potholes per permit using keyhole coring or sawcut patches over compacted base or excavatable flowable fill (FDOT Section 121 CDF, 50&ndash;150 psi).</li>
+      <li><b>Hydrovac slurry disposal:</b> Never discharge vacuum-excavation slurry or decant water into storm drains, roadside ditches, retention ponds, or wetlands. Haul to an approved dewatering/disposal facility or manage on-site per FDEP and local permit rules.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Sources &amp; related Bore411 tools</h2>
+<ul style="margin:6px 0;padding-left:20px">
+  <li><b>Florida Statutes &sect; 556.105</b> — Underground Facility Damage Prevention and Safety Act (tolerance zone &sect; 556.105(5)(c), unmarked/destroyed marks &sect; 556.105(6), contact/damage notice &sect; 556.105(12)).</li>
+  <li><b>F.A.C. Rule 62-555.314(2)</b> — Florida DEP potable water main / sewer vertical separation requirements (18 in standard minimum at crossings).</li>
+  <li><b>FDOT FY 2026-27 Standard Specifications</b> — Section 555 (Directional Bore, pre-bore utility verification 555-3.1) and Section 121 (Flowable Fill / CLSM).</li>
+  <li><b>ASCE/UESI/CI 38-22</b> — Standard Guideline for Investigating and Documenting Existing Utilities (Quality Levels A&ndash;D).</li>
+  <li><b>Paving takeoff rule of thumb:</b> Hot-mix asphalt weight estimated at 110 lb/SY per inch of compacted thickness (~146.7 lb/CF); verify with local mix JMF.</li>
+</ul>
+<p style="margin-top:12px"><b>Same job, other tools:</b> <a href="/tools.html">811 dig-date calculator</a> &middot; <a href="/marks.html">Marks &amp; cover</a> &middot; <a href="/fdot-bore.html">FDOT Section 555 spec desk</a> &middot; <a href="/pits.html">Bore pit &amp; trench safety</a> &middot; <a href="/dewater.html">Dewatering</a> &middot; <a href="/compaction.html">Compaction</a> &middot; <a href="/restore.html">Restoration takeoff</a> &middot; <a href="/dailylog.html">Daily bore report</a></p>
+</section>
+</main>
+
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>&copy; 2026 Bore411</div></footer></div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=(id,d=0)=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:d;};
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const SOILS={
+  sand_dry:{label:'Dry / loose Florida sand',bulk:1.35,minPerHole:25},
+  sand_wet:{label:'Wet sand / high water table',bulk:1.50,minPerHole:30},
+  clay:{label:'Sandy clay / hardpan',bulk:1.75,minPerHole:40},
+  limerock:{label:'Limerock / cemented shell',bulk:1.90,minPerHole:55}
+};
+
+function calcClearance(p){
+  const uOdIn=Math.max(0.5,p.uOdIn);
+  const uTopFt=Math.max(0,p.uTopFt);
+  const uBotFt=uTopFt+uOdIn/12;
+  const bClFt=Math.max(0,p.bClFt);
+  const bOdIn=Math.max(0.5,p.bOdIn);
+  const bTopFt=bClFt-bOdIn/24;
+  const bBotFt=bClFt+bOdIn/24;
+  const tzTotalIn=uOdIn+48;
+  const tzFromClIn=uOdIn/2+24;
+  let relation='overlap', clearFt=0;
+  if(bTopFt>=uBotFt){
+    relation='below';
+    clearFt=bTopFt-uBotFt;
+  }else if(bBotFt<=uTopFt){
+    relation='above';
+    clearFt=uTopFt-bBotFt;
+  }else{
+    relation='overlap';
+    clearFt=-Math.min(bBotFt-uTopFt,uBotFt-bTopFt);
+  }
+  const clearIn=clearFt*12;
+  const reqIn=Math.max(0,p.reqIn);
+  const pass=relation!=='overlap'&&clearIn>=reqIn;
+  const tight=relation!=='overlap'&&clearIn<reqIn&&clearIn>=reqIn*0.75;
+  return {uOdIn,uTopFt,uBotFt,bClFt,bOdIn,bTopFt,bBotFt,tzTotalIn,tzFromClIn,relation,clearFt,clearIn,reqIn,pass,tight,markType:p.markType};
+}
+
+function calcHydrovac(p){
+  const count=Math.max(1,Math.round(p.count));
+  const depthFt=Math.max(0.5,p.depthFt);
+  let areaSf=0, dimText='';
+  if(p.shape==='round'){
+    const dFt=Math.max(0.25,p.diaIn/12);
+    areaSf=Math.PI*(dFt/2)*(dFt/2);
+    dimText=fmt(p.diaIn,0)+'" dia × '+fmt(depthFt,2)+' ft';
+  }else{
+    const wFt=Math.max(0.25,p.wIn/12), lFt=Math.max(0.25,p.lIn/12);
+    areaSf=wFt*lFt;
+    dimText=fmt(p.wIn,0)+'" × '+fmt(p.lIn,0)+'" × '+fmt(depthFt,2)+' ft';
+  }
+  const bankCfEach=areaSf*depthFt;
+  const bankCfTotal=bankCfEach*count;
+  const bankCyTotal=bankCfTotal/27;
+  const bulk=Math.max(1.0,p.bulk);
+  const slurryCyTotal=bankCyTotal*bulk;
+  // Water added = (slurry - bank) CY converted to gallons (201.974 gal/CY), floored by pump GPM * active spray (~55% of dig min)
+  const slurryWaterGal=(slurryCyTotal-bankCyTotal)*201.974;
+  const digMinTotal=count*Math.max(1,p.minPerHole);
+  const pumpWaterGal=digMinTotal*0.55*Math.max(1,p.gpm);
+  const estWaterGal=Math.max(slurryWaterGal,pumpWaterGal);
+  const waterTankGal=Math.max(50,p.waterTankGal);
+  const debrisTankCy=Math.max(0.5,p.debrisTankCy);
+  const waterLoads=Math.ceil(estWaterGal/waterTankGal);
+  const debrisLoads=Math.ceil(slurryCyTotal/debrisTankCy);
+  const cycles=Math.max(waterLoads,debrisLoads);
+  const limiter=waterLoads>debrisLoads?'Water tank':(debrisLoads>waterLoads?'Debris tank':'Both tanks equal');
+  const dumpTrips=Math.max(0,cycles-1); // mid-job dump/refill trips (final dump at end of shift noted separately)
+  const shiftHours=(digMinTotal+dumpTrips*Math.max(0,p.dumpMin))/60;
+  const backfillCy=p.backfillType==='compacted'?bankCyTotal*1.15:bankCyTotal;
+  const patchSfTotal=areaSf*count;
+  // Asphalt: 110 lb/SY/in = (110 / 9) lb/SF/in / 2000 = tons
+  const asphaltTons=p.pvType==='asphalt'?(patchSfTotal*(110/9)*Math.max(0.5,p.pvThkIn))/2000:0;
+  return {count,dimText,areaSf,bankCfEach,bankCfTotal,bankCyTotal,bulk,slurryCyTotal,estWaterGal,waterLoads,debrisLoads,cycles,limiter,dumpTrips,digMinTotal,shiftHours,backfillCy,patchSfTotal,asphaltTons,backfillType:p.backfillType,pvType:p.pvType,pvThkIn:p.pvThkIn};
+}
+
+const LOG_KEY='b411.potholeLog';
+let logRows=[];
+try{const raw=localStorage.getItem(LOG_KEY);if(raw)logRows=JSON.parse(raw)||[];}catch(e){logRows=[];}
+function saveLog(){try{localStorage.setItem(LOG_KEY,JSON.stringify(logRows));}catch(e){}}
+
+function getInputs(){
+  const ruleVal=$('c-rule').value;
+  const reqIn=ruleVal==='custom'?num('c-custom',18):parseFloat(ruleVal);
+  const shape=$('h-shape').value;
+  return {
+    clr:{
+      uOdIn:num('u-od',8.625),
+      markType:$('u-mark').value,
+      uTopFt:num('u-top',4.0),
+      bClFt:num('b-depth',7.0),
+      bOdIn:num('b-od',12),
+      reqIn
+    },
+    vac:{
+      count:num('h-cnt',8),
+      shape,
+      diaIn:num('h-dia',18),
+      wIn:num('h-w',12),
+      lIn:num('h-l',48),
+      depthFt:shape==='round'?num('h-dep',5.5):num('h-dep-s',5.5),
+      bulk:num('h-bulk',1.35),
+      waterTankGal:num('t-wat',1000),
+      debrisTankCy:num('t-deb',10),
+      gpm:num('t-gpm',10),
+      minPerHole:num('h-min',25),
+      dumpMin:num('t-dump',45),
+      backfillType:$('bf-type').value,
+      pvType:$('pv-type').value,
+      pvThkIn:num('pv-thk',3)
+    }
+  };
+}
+
+function renderLog(){
+  const tb=$('log-body');
+  if(!logRows.length){
+    tb.innerHTML='<tr><td colspan="9" class="mut">No potholes logged yet. Add one above or load sample crossings.</td></tr>';
+    return;
+  }
+  tb.innerHTML=logRows.map((r,i)=>{
+    const c=calcClearance({uOdIn:r.od,markType:'center',uTopFt:r.top,bClFt:r.bdep,bOdIn:r.bod,reqIn:12});
+    const cls=c.relation==='overlap'?'bad':(c.clearIn<12?'bad':(c.clearIn<18?'flag':'ok'));
+    const clrTxt=c.relation==='overlap'?('COLLISION ('+fmt(Math.abs(c.clearIn),1)+'" overlap)'):(fmt(c.clearIn,1)+'" '+c.relation);
+    return '<tr><td><b>'+esc(r.id)+'</b></td><td>'+esc(r.sta)+'</td><td><span class="dot" style="background:'+esc(r.color)+'"></span>'+esc(r.type)+'</td><td>'+esc(r.surf)+'</td><td>'+fmt(r.top,2)+' / '+fmt(c.uBotFt,2)+'</td><td>'+fmt(r.od,2)+'" '+esc(r.mat)+'</td><td>'+fmt(r.bdep,2)+' ft / '+fmt(r.bod,1)+'"</td><td class="'+cls+'">'+clrTxt+'</td><td class="no-print"><button type="button" data-del="'+i+'" style="background:none;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:3px 8px;cursor:pointer;font-size:.82rem">Remove</button></td></tr>';
+  }).join('');
+  tb.querySelectorAll('button[data-del]').forEach(b=>b.addEventListener('click',()=>{
+    logRows.splice(parseInt(b.dataset.del,10),1);
+    saveLog();
+    render();
+  }));
+}
+
+function buildSheet(c,v){
+  const lines=[
+    'BORE411 PRE-BORE POTHOLING & UTILITY EXPOSURE SUMMARY',
+    'Generated: '+new Date().toLocaleDateString('en-US')+' | Screening & planning aid only',
+    '',
+    '1. TOLERANCE ZONE & CROSSING CLEARANCE (F.S. 556.105(5)(c))',
+    '   Existing utility: '+fmt(c.uOdIn,2)+'" OD | Top '+fmt(c.uTopFt,2)+' ft, Bottom '+fmt(c.uBotFt,2)+' ft',
+    '   Florida 24" tolerance zone: '+fmt(c.tzTotalIn,1)+'" total width ('+fmt(c.tzTotalIn/12,2)+' ft)'+(c.markType==='center'?' — '+fmt(c.tzFromClIn,1)+'" each side of centerline mark':' — 24.0" outside each outer-edge mark'),
+    '   Planned bore: CL '+fmt(c.bClFt,2)+' ft, Reamer OD '+fmt(c.bOdIn,2)+'" (Top '+fmt(c.bTopFt,2)+' ft, Bottom '+fmt(c.bBotFt,2)+' ft)',
+    '   Vertical clear separation: '+(c.relation==='overlap'?'COLLISION / OVERLAP ('+fmt(Math.abs(c.clearIn),1)+'" overlap)':fmt(c.clearIn,1)+'" ('+fmt(c.clearFt,2)+' ft) '+c.relation+' utility'),
+    '   Status vs. '+fmt(c.reqIn,0)+'" minimum: '+(c.pass?'PASS':'FAIL — adjust bore depth or verify permit variance'),
+    '',
+    '2. HYDROVAC PRODUCTION & BACKFILL ESTIMATE',
+    '   Potholes: '+v.count+' × ('+v.dimText+')',
+    '   Bank excavation: '+fmt(v.bankCfEach,1)+' CF/hole | '+fmt(v.bankCfTotal,1)+' CF ('+fmt(v.bankCyTotal,2)+' CY) total',
+    '   Est. slurry volume ('+fmt(v.bulk,2)+'× bulking): '+fmt(v.slurryCyTotal,2)+' CY | Est. water: '+fmt(v.estWaterGal,0)+' gal',
+    '   Tank cycles: '+v.cycles+' load(s) ('+v.limiter+' limited; '+v.dumpTrips+' mid-job dump/refill trip(s))',
+    '   Est. shift time (dig + mid-job dumps): '+fmt(v.shiftHours,1)+' hr (excludes mobilization & final end-of-shift dump)',
+    '   Backfill ('+(v.backfillType==='flowable'?'FDOT Sec. 121 flowable fill':'compacted sand/limerock 1.15×')+'): '+fmt(v.backfillCy,2)+' CY',
+    '   Surface restoration: '+(v.pvType==='keyhole'?v.count+' keyhole core plug(s) ('+fmt(v.patchSfTotal,1)+' SF)':(v.pvType==='asphalt'?fmt(v.patchSfTotal,1)+' SF @ '+fmt(v.pvThkIn,1)+'" thick = '+fmt(v.asphaltTons,2)+' tons HMA (est.)':'Unpaved / grass'))
+  ];
+  if(logRows.length){
+    lines.push('','3. EXPOSED UTILITY LOG (ASCE 38-22 QL-A)');
+    logRows.forEach(r=>{
+      const rc=calcClearance({uOdIn:r.od,markType:'center',uTopFt:r.top,bClFt:r.bdep,bOdIn:r.bod,reqIn:12});
+      const clr=rc.relation==='overlap'?'COLLISION':fmt(rc.clearIn,1)+'" '+rc.relation;
+      lines.push('   '+r.id+' | '+r.sta+' | '+r.type+' | '+r.surf+' | Top '+fmt(r.top,2)+' ft, Bot '+fmt(rc.uBotFt,2)+' ft ('+fmt(r.od,2)+'" '+r.mat+') | Bore CL '+fmt(r.bdep,2)+' ft / '+fmt(r.bod,1)+'" reamer -> '+clr);
+    });
+  }
+  lines.push('','Verify all clearances with approved permit & utility owner before boring. Bore411.com');
+  return lines.join('\n');
+}
+
+function render(){
+  const inp=getInputs();
+  const c=calcClearance(inp.clr);
+  const v=calcHydrovac(inp.vac);
+
+  const clrStatus=c.relation==='overlap'
+    ?'<span class="bad">COLLISION — bore overlaps existing utility by '+fmt(Math.abs(c.clearIn),1)+' in</span>'
+    :(c.pass
+      ?'<span class="ok">PASS — '+fmt(c.clearIn,1)+' in ('+fmt(c.clearFt,2)+' ft) clear '+c.relation+' utility (&ge; '+fmt(c.reqIn,0)+' in min)</span>'
+      :'<span class="bad">BELOW MINIMUM — '+fmt(c.clearIn,1)+' in clear '+c.relation+' utility (need &ge; '+fmt(c.reqIn,0)+' in)</span>');
+
+  const markLine=c.markType==='center'
+    ?'<b>'+fmt(c.tzFromClIn,1)+' in ('+fmt(c.tzFromClIn/12,2)+' ft)</b> on each side of the centerline mark (half OD + 24 in) &rarr; <b>'+fmt(c.tzTotalIn,1)+' in ('+fmt(c.tzTotalIn/12,2)+' ft)</b> total caution strip.'
+    :'<b>24.0 in (2.00 ft)</b> outside each outer-edge mark &rarr; <b>'+fmt(c.tzTotalIn,1)+' in ('+fmt(c.tzTotalIn/12,2)+' ft)</b> total caution strip including '+fmt(c.uOdIn,2)+'" OD.';
+
+  $('clr-out').innerHTML='<h3>Clearance &amp; tolerance zone</h3>'
+    +'<p>'+clrStatus+'</p>'
+    +'<ul>'
+    +'<li><b>Florida 24" tolerance zone (F.S. 556.105(5)(c)):</b> '+markLine+'</li>'
+    +'<li><b>Existing utility envelope:</b> Top '+fmt(c.uTopFt,2)+' ft &ndash; Bottom '+fmt(c.uBotFt,2)+' ft ('+fmt(c.uOdIn,2)+'" OD).</li>'
+    +'<li><b>Planned bore envelope (reamer OD):</b> Top '+fmt(c.bTopFt,2)+' ft &ndash; Bottom '+fmt(c.bBotFt,2)+' ft (CL '+fmt(c.bClFt,2)+' ft, '+fmt(c.bOdIn,2)+'" reamer).</li>'
+    +(c.relation==='above'?'<li class="flag">Bore passes ABOVE existing utility — verify minimum FDOT/local road cover over your top of bore ('+fmt(c.bTopFt,2)+' ft).</li>':'')
+    +(c.relation==='overlap'||!c.pass?'<li class="flag">To achieve '+fmt(c.reqIn,0)+'" clear below this utility, lower bore centerline to at least <b>'+fmt(c.uBotFt+(c.reqIn+c.bOdIn/2)/12,2)+' ft</b>.</li>':'')
+    +'</ul>';
+
+  const pvLine=v.pvType==='keyhole'
+    ?v.count+' keyhole core plug(s) ('+fmt(v.patchSfTotal,1)+' SF total)'
+    :(v.pvType==='asphalt'
+      ?fmt(v.patchSfTotal,1)+' SF sawcut patch @ '+fmt(v.pvThkIn,1)+'" thick &approx; <b>'+fmt(v.asphaltTons,2)+' tons</b> HMA (est. @ 110 lb/SY/in)'
+      :'Unpaved / grass restoration ('+fmt(v.patchSfTotal,1)+' SF)');
+
+  $('vac-out').innerHTML='<h3>Hydrovac &amp; backfill estimate</h3>'
+    +'<p><b>'+v.count+' potholes</b> ('+v.dimText+'): <b>'+fmt(v.bankCyTotal,2)+' bank CY</b> ('+fmt(v.bankCfEach,1)+' CF each)</p>'
+    +'<ul>'
+    +'<li><b>Est. slurry volume ('+fmt(v.bulk,2)+'&times; bulking):</b> <b>'+fmt(v.slurryCyTotal,2)+' CY</b> &middot; <b>Est. water needed:</b> '+fmt(v.estWaterGal,0)+' gal</li>'
+    +'<li><b>Tank cycles:</b> <b>'+v.cycles+' load(s)</b> ('+v.limiter+' limited &mdash; '+v.waterLoads+' water / '+v.debrisLoads+' debris; '+v.dumpTrips+' mid-job dump/refill trip(s))</li>'
+    +'<li><b>Est. on-site + dump time:</b> <b>'+fmt(v.shiftHours,1)+' hr</b> ('+fmt(v.digMinTotal/60,1)+' hr digging + '+fmt((v.dumpTrips*num('t-dump',45))/60,1)+' hr mid-job dumps; excludes travel &amp; end-of-shift dump)</li>'
+    +'<li><b>Backfill ('+(v.backfillType==='flowable'?'FDOT Sec. 121 flowable fill':'compacted sand/limerock 1.15&times;')+'):</b> <b>'+fmt(v.backfillCy,2)+' CY</b></li>'
+    +'<li><b>Surface restoration:</b> '+pvLine+'</li>'
+    +'</ul>';
+
+  renderLog();
+  $('sheet').value=buildSheet(c,v);
+}
+
+$('c-rule').addEventListener('change',()=>{
+  $('custom-min-wrap').style.display=$('c-rule').value==='custom'?'block':'none';
+  render();
+});
+$('h-shape').addEventListener('change',()=>{
+  const r=$('h-shape').value==='round';
+  $('round-dims').style.display=r?'grid':'none';
+  $('slot-dims').style.display=r?'none':'grid';
+  render();
+});
+$('h-soil').addEventListener('change',()=>{
+  const s=SOILS[$('h-soil').value];
+  if(s){$('h-bulk').value=s.bulk;$('h-min').value=s.minPerHole;}
+  render();
+});
+['h-bulk','h-min'].forEach(id=>$(id).addEventListener('input',()=>{$('h-soil').value='custom';render();}));
+
+$('btn-add').addEventListener('click',()=>{
+  const parts=$('l-type').value.split('|');
+  logRows.push({
+    id:($('l-id').value.trim()||'PH-'+(logRows.length+1)),
+    sta:$('l-sta').value.trim()||'—',
+    type:parts[0],
+    color:parts[1]||'#999',
+    surf:$('l-surf').value,
+    top:num('l-top',3.5),
+    od:num('l-od',8),
+    mat:$('l-mat').value.trim()||'',
+    bdep:num('l-bdep',7.0),
+    bod:num('l-bod',12)
+  });
+  saveLog();
+  $('l-id').value='PH-'+(logRows.length+1);
+  render();
+});
+$('btn-sample').addEventListener('click',()=>{
+  logRows=[
+    {id:'PH-1',sta:'Sta 10+40, 6 ft RT',type:'Water (Blue)',color:'#0072ce',surf:'Grass / Shoulder',top:3.8,od:8.625,mat:'8" PVC C900',bdep:7.0,bod:12},
+    {id:'PH-2',sta:'Sta 12+15, Edge of Pvmt',type:'Gas / Oil (Yellow)',color:'#ffd100',surf:'Asphalt Roadway',top:3.2,od:4.5,mat:'4" HDPE Gas',bdep:7.5,bod:12},
+    {id:'PH-3',sta:'Sta 14+80, 10 ft LT',type:'Telecom / Fiber (Orange)',color:'#ff6a13',surf:'Grass / Shoulder',top:2.9,od:4.0,mat:'2x2" Duct Bank',bdep:7.0,bod:12}
+  ];
+  saveLog();
+  $('l-id').value='PH-4';
+  render();
+});
+$('btn-clear').addEventListener('click',()=>{logRows=[];saveLog();$('l-id').value='PH-1';render();});
+
+document.querySelectorAll('input,select').forEach(el=>{
+  if(!['c-rule','h-shape','h-soil','h-bulk','h-min'].includes(el.id)&&!el.id.startsWith('l-')){
+    el.addEventListener('input',render);
+    el.addEventListener('change',render);
+  }
+});
+
+$('btn-copy').addEventListener('click',()=>{
+  const t=$('sheet');
+  const done=()=>{$('copy-msg').textContent='Copied to clipboard.';setTimeout(()=>$('copy-msg').textContent='',3000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,()=>{t.select();document.execCommand('copy');done();});}
+  else{t.select();document.execCommand('copy');done();}
+});
+$('btn-print').addEventListener('click',()=>window.print());
+render();
+window.B411pothole={calcClearance,calcHydrovac,buildSheet,SOILS};
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
