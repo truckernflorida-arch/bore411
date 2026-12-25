@@ -1,5 +1,14 @@
 # Bore411 changelog
 
+## 2026-12-25
+- Live check first (Dec 25, 2026, ~3:31 AM ET): home, `casing.html`, `leads.json` (18 leads, valid JSON), `common.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200; nothing broken.
+- New `pothole.html` "Hydrovac potholing, tolerance zone & utility exposure planner", pairing with `tools.html`, `marks.html`, `fdot-bore.html`, `pits.html`, `dewater.html`, `compaction.html`, `restore.html`, and `dailylog.html`.
+  - Tolerance zone & bore-crossing clearance check: implements Florida F.S. § 556.105(5)(c) 24-inch tolerance zone on each side of the outer edge (for centerline or outer-edge locate marks) and computes outer-edge vertical clearance between an exposed utility and planned backreamer OD, flagging collisions or shortfalls against 12" general, 18" water/sewer (F.A.C. 62-555.314(2)), 24" gas/transmission, or custom minimums, and showing the minimum bore centerline depth needed to clear.
+  - Hydrovac production, tank cycles & backfill takeoff (screening estimate): sizes circular keyhole/vac holes or rectangular slot trenches across Florida soil presets (dry sand, wet sand/high water table, sandy clay/hardpan, limerock/shell), estimating bank CY, slurry CY, water gallons, water vs. debris tank limiting cycles, shift hours, FDOT Section 121 flowable-fill or compacted backfill CY, and keyhole core plugs or sawcut hot-mix asphalt patch tonnage (110 lb/SY/in rule of thumb).
+  - Pre-bore utility exposure log (ASCE 38-22 QL-A): interactive browser-only (`localStorage`) pothole log with APWA color indicators, auto-calculated vertical bore clearance per crossing, sample crossings loader, copyable plain-text summary, print stylesheet, and Florida compliance checklist (F.S. 556.105(5)(c)/(6)/(12), FDOT 555-3.1/121, FDEP slurry disposal).
+  - Sources: Florida Statutes § 556.105; F.A.C. Rule 62-555.314(2); FDOT FY 2026-27 Standard Specifications Sections 555 and 121; ASCE/UESI/CI 38-22.
+- Linked `pothole.html` from the home bid-desk list (`index.html`), added it to `sitemap.xml`, and documented it in `README.md`.
+
 ## 2026-12-24
 - Live check first (Dec 24, 2026, ~3:30 AM ET): home, `thrust.html`, `leads.json` (18 leads, valid JSON), `common.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200; nothing broken.
 - New `casing.html` "Jack & bore, steel casing & crossing calculator", pairing with `fdot-bore.html`, `pits.html`, `dewater.html`, `compaction.html`, `restore.html`, `thrust.html`, and `site.html`.
