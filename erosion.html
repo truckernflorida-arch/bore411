@@ -1,0 +1,391 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Erosion control, SWPPP &amp; turbidity compliance planner — Bore411</title><meta name="description" content="Free Florida erosion control, FDEP NPDES CGP SWPPP trigger and fee checker, F.A.C. 62-302.530 29 NTU turbidity check, FDOT Section 104 BMP quantity takeoff, and browser-saved rain-event inspection log.">
+<link rel="canonical" href="https://bore411.com/erosion.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Erosion control, SWPPP &amp; turbidity compliance planner — Bore411"><meta property="og:description" content="Check Florida FDEP NPDES CGP triggers, fees and deadlines, verify 29 NTU / OFW turbidity limits, estimate FDOT Section 104 silt fence, turbidity barrier and inlet protection quantities, and log SWPPP rain inspections."><meta property="og:url" content="https://bore411.com/erosion.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.bad{color:#ff6b6b;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row2{display:grid;gap:8px;grid-template-columns:1fr 1fr}.row3{display:grid;gap:8px;grid-template-columns:1fr 1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+.btns button.sec{border-color:var(--line);font-weight:600}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.pill{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid var(--line)}
+.pill.ok{border-color:#7ed957}.pill.flag{border-color:#ffd100}.pill.bad{border-color:#ff6b6b}
+#sheet{width:100%;min-height:280px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;white-space:pre}
+@media (max-width:600px){.row2,.row3{grid-template-columns:1fr}}
+@media print{.apwa,header.top,footer,.btns,.warn,.no-print{display:none!important}input,select,textarea{border:1px solid #999;color:#000;background:#fff}body{background:#fff;color:#000}.card{border:1px solid #999;background:#fff;color:#000}.ok,.flag,.bad{color:#000}}
+</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header>
+<main>
+<div class="kicker">FDEP NPDES CGP (62-621.300) &amp; FDOT Section 104</div>
+<h1>Erosion control, SWPPP &amp; turbidity compliance planner</h1>
+<p class="mut">Check Florida FDEP Construction Generic Permit (CGP) triggers, fees and filing deadlines, verify 29 NTU / Outstanding Florida Water turbidity limits, estimate FDOT Section 104 silt fence, turbidity barrier, inlet protection and tracking-pad quantities, and keep a copyable SWPPP rain-event inspection log. Runs in your browser; your log stays in local browser storage and is never sent anywhere.</p>
+
+<div class="warn"><b>Screening &amp; field-planning aid only — not environmental engineering or legal advice.</b> Always verify permit coverage with FDEP, your Water Management District (ERP), the local MS4 operator, and the project Engineer before disturbing soil or working near waters or wetlands. <b>Reminder:</b> starting January 1, 2027, FDEP requires all CGP NOIs and NOTs to be submitted online through the DEP Business Portal.</div>
+
+<section class="card">
+<h2>1. FDEP CGP / NPDES permit trigger, deadlines &amp; turbidity check</h2>
+<p class="mut">Enter linear corridor dimensions and/or extra staging/pit area to calculate total disturbed acreage (FDEP counts laydown, staging, equipment storage and linear utility corridors together), then check CGP coverage, FDOT Section 104-6.1 exposure limits, and discharge turbidity compliance.</p>
+<div class="fields">
+<div class="row3">
+  <div><label for="c-len">Linear corridor length (ft)</label><input id="c-len" type="number" min="0" step="50" value="2500"></div>
+  <div><label for="c-wid">Disturbed corridor width (ft)</label><input id="c-wid" type="number" min="0" step="1" value="15"></div>
+  <div><label for="c-extra">Extra laydown / pit area (sq ft)</label><input id="c-extra" type="number" min="0" step="500" value="8000"></div>
+</div>
+<div class="row3">
+  <div><label for="c-common">Part of larger common plan &ge; 1 acre?</label><select id="c-common"><option value="no">No — standalone utility job</option><option value="yes">Yes — phased / subdivision / common plan</option></select></div>
+  <div><label for="c-disch">Can stormwater reach surface water or MS4?</label><select id="c-disch"><option value="yes" selected>Yes — ditch, canal, wetland, or storm drain</option><option value="no">No — fully contained upland / zero discharge</option></select></div>
+  <div><label for="c-ms4">Discharges to a municipal storm system (MS4)?</label><select id="c-ms4"><option value="yes" selected>Yes — city/county/FDOT MS4</option><option value="no">No — direct surface water only</option></select></div>
+</div>
+<div class="row3">
+  <div><label for="c-water">Receiving water classification</label><select id="c-water"><option value="std" selected>Standard FL surface water (&le;29 NTU above bg)</option><option value="ofw">Outstanding Florida Water / OFW (0 NTU above bg)</option><option value="upland">Upland / no surface water discharge</option></select></div>
+  <div><label for="c-fdot">FDOT right-of-way or contract?</label><select id="c-fdot"><option value="yes" selected>Yes — FDOT Section 104 applies</option><option value="no">No — local / private site</option></select></div>
+  <div><label for="c-start">Planned earthwork start date (optional)</label><input id="c-start" type="date"></div>
+</div>
+<div class="row3">
+  <div><label for="c-bg">Natural background turbidity (NTU)</label><input id="c-bg" type="number" min="0" step="0.5" value="4.0"></div>
+  <div><label for="c-out">Measured discharge / downstream (NTU)</label><input id="c-out" type="number" min="0" step="0.5" value="18.0"></div>
+  <div><label for="c-stab">Planned final stabilization date (optional)</label><input id="c-stab" type="date"></div>
+</div>
+</div>
+<div id="cgp-out" class="res" style="margin-top:12px"></div>
+</section>
+
+<section class="card">
+<h2>2. FDOT Section 104 BMP quantity takeoff (screening estimate)</h2>
+<p class="mut">Screening-level material takeoff for common Florida underground-utility erosion controls and HDD pit containment. Verify exact product listings against the FDOT Approved Products List (APL) and contract plans.</p>
+<div class="fields">
+<div class="row3">
+  <div><label for="b-sf">Silt fence length — Item 104-10 (LF)</label><input id="b-sf" type="number" min="0" step="50" value="600"></div>
+  <div><label for="b-post">Silt fence post spacing (ft)</label><select id="b-post"><option value="6" selected>6 ft (standard)</option><option value="4">4 ft (heavy-duty / high flow)</option></select></div>
+  <div><label for="b-sfov">Silt fence overlap / returns (%)</label><input id="b-sfov" type="number" min="0" max="50" step="1" value="10"></div>
+</div>
+<div class="row3">
+  <div><label for="b-tb">Turbidity barrier span — Item 104-11/12 (ft)</label><input id="b-tb" type="number" min="0" step="10" value="120"></div>
+  <div><label for="b-tbslack">Slack / mooring bow allowance (%)</label><input id="b-tbslack" type="number" min="0" max="50" step="1" value="15"></div>
+  <div><label for="b-tbsec">Barrier section length (ft)</label><select id="b-tbsec"><option value="50" selected>50 ft sections</option><option value="100">100 ft sections</option></select></div>
+</div>
+<div class="row3">
+  <div><label for="b-inlets">Storm drain inlets protected — Item 104-18 (EA)</label><input id="b-inlets" type="number" min="0" step="1" value="4"></div>
+  <div><label for="b-pits">HDD entry / exit pits to berm (EA)</label><input id="b-pits" type="number" min="0" step="1" value="2"></div>
+  <div><label for="b-pitp">Containment perimeter per pit (LF)</label><input id="b-pitp" type="number" min="0" step="5" value="50"></div>
+</div>
+<div class="row3">
+  <div><label for="b-pads">Stabilized tracking pads (EA)</label><input id="b-pads" type="number" min="0" step="1" value="1"></div>
+  <div><label for="b-padl">Tracking pad length &times; width (ft)</label><div class="row2"><input id="b-padl" type="number" min="0" step="5" value="50" aria-label="Pad length ft"><input id="b-padw" type="number" min="0" step="2" value="12" aria-label="Pad width ft"></div></div>
+  <div><label for="b-padd">Aggregate depth (in) &amp; RECP / sod (sq ft)</label><div class="row2"><input id="b-padd" type="number" min="0" step="1" value="6" aria-label="Stone depth in"><input id="b-recp" type="number" min="0" step="100" value="1200" aria-label="RECP or sod area sq ft"></div></div>
+</div>
+</div>
+<div id="bmp-out" class="res" style="margin-top:12px"></div>
+</section>
+
+<section class="card">
+<h2>3. SWPPP, rain-event &amp; turbidity inspection log</h2>
+<p class="mut">Record 7-day routine inspections, &ge;0.50-inch rain-event checks (within 24 hours), turbidity readings, and corrective actions. Saved only in this browser (<code>localStorage</code>); never transmitted.</p>
+<div class="fields no-print">
+<div class="row3">
+  <div><label for="l-date">Inspection date</label><input id="l-date" type="date"></div>
+  <div><label for="l-trig">Inspection trigger</label><select id="l-trig"><option value="7-day routine">7-day routine (CGP)</option><option value=">=0.50 in rain (24h)">&ge;0.50" rain within 24h</option><option value="Prolonged rain (daily)">Prolonged rain (daily FDOT)</option><option value="Post-frac-out / spill">Post-frac-out / spill check</option></select></div>
+  <div><label for="l-rain">24-hr rainfall (in)</label><input id="l-rain" type="number" min="0" step="0.05" value="0.00"></div>
+</div>
+<div class="row3">
+  <div><label for="l-bg">Background NTU (optional)</label><input id="l-bg" type="number" min="0" step="0.5" placeholder="e.g. 4.0"></div>
+  <div><label for="l-out">Downstream / discharge NTU (optional)</label><input id="l-out" type="number" min="0" step="0.5" placeholder="e.g. 16.5"></div>
+  <div><label for="l-bmp">BMP condition</label><select id="l-bmp"><option value="OK — all BMPs intact">OK — all BMPs intact</option><option value="Clean silt fence (>=50% full)">Action — silt fence &ge;50% full</option><option value="Clean / replace inlet filter">Action — inlet filter clogged</option><option value="Repair turbidity barrier / stakes">Action — repair barrier/stakes</option><option value="Dewatering / mud containment issue">Action — pit/dewatering containment</option></select></div>
+</div>
+<div><label for="l-note">Location, inspector &amp; corrective action taken</label><input id="l-note" type="text" placeholder="e.g. Sta 12+50 ditch crossing; cleared DI-2 sock, re-staked 20 LF silt fence"></div>
+<div class="btns">
+  <button type="button" id="btn-add">Add inspection entry</button>
+  <button type="button" class="sec" id="btn-sample">Load 3 sample entries</button>
+  <button type="button" class="sec" id="btn-clear">Clear log</button>
+</div>
+</div>
+<div id="log-tbl" style="margin-top:12px;overflow-x:auto"></div>
+</section>
+
+<section class="card">
+<h2>4. Field summary (copy or print)</h2>
+<p class="mut">Copy this summary into a bid takeoff, preconstruction SWPPP folder, or daily report, or print for the job-site binder.</p>
+<textarea id="sheet" readonly aria-label="Erosion control and SWPPP summary"></textarea>
+<div class="btns no-print">
+  <button type="button" id="btn-copy">Copy summary</button>
+  <button type="button" class="sec" id="btn-print">Print sheet</button>
+  <span id="copy-msg" class="ok" style="margin-left:8px"></span>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Florida erosion, SWPPP &amp; HDD containment rules</h2>
+<div class="res"><ul>
+<li><b>FDEP NPDES CGP threshold (F.A.C. 62-621.300(4)):</b> Required when land disturbance is &ge;1 acre (or &lt;1 acre as part of a larger common plan disturbing &ge;1 acre, including staging, laydown, and linear utility corridors) AND stormwater can reach surface waters of the State or an MS4.</li>
+<li><b>NOI fees, 2-day lead time &amp; 2027 portal rule:</b> Small construction (1 to &lt;5 acres) is <b>$250</b>; Large construction (&ge;5 acres) is <b>$400</b> (5-year term). File NOI + fee at least <b>2 calendar days</b> before starting earthwork; post the NOI and DEP Acknowledgement Letter on site. Starting <b>Jan 1, 2027</b>, all CGP NOIs and NOTs must be filed online through the DEP Business Portal. Notify the MS4 operator within <b>7 calendar days</b> of coverage; file the NOT within <b>14 calendar days</b> of final stabilization.</li>
+<li><b>Turbidity limits (F.A.C. 62-302.530(70) &amp; 62-4.242(2)):</b> Standard Florida surface waters allow <b>&le;29 NTU above natural background</b>. Outstanding Florida Waters (OFWs) allow <b>0 NTU above natural background</b> (no degradation).</li>
+<li><b>FDOT Section 104 preconstruction &amp; exposure caps (FY 2026-27):</b> Submit the site-specific SWPPP and Erosion &amp; Sediment Control Plan prior to the Preconstruction Conference and wait for the Engineer's written acknowledgement before disturbing soil (104-5). Submit plan changes within <b>7 calendar days</b>. Exposed erodible earth cannot exceed <b>750,000 sq ft</b> (~17.22 acres) separately for clearing/grubbing or excavation/fill without prior written Engineer approval (104-6.1).</li>
+<li><b>Silt fence maintenance (FDOT 104-6.4.6):</b> Use Section 985 geotextile (no separate plastic mesh/netting layer); do not attach to existing trees without Engineer approval. Remove sediment when deposits reach approximately <b>1/2 the fence height</b>. If no permit sets a schedule, inspect within <b>24 hours after each rain event</b> and at least <b>daily during prolonged rainfall</b>.</li>
+<li><b>HDD pits, dewatering &amp; frac-out readiness (FDOT 104-3 &amp; FDEP CGP Part 3.4.3):</b> Keep hay bales, sandbags, wattles and a vacuum truck or sump pump ready at entry/exit pits and wetland/canal crossings so drilling fluid never reaches surface waters or storm drains. Uncontaminated construction dewatering may be covered under the CGP if Part 3.4.3 criteria are met and BMPs are in the SWPPP; otherwise obtain a separate FDEP District dewatering permit.</li>
+</ul></div>
+</section>
+
+<section class="card">
+<h2>Sources &amp; related Bore411 tools</h2>
+<div class="res"><ul>
+<li><b>FDEP NPDES Stormwater Construction Generic Permit (CGP):</b> Rule 62-621.300(4), F.A.C.; FDEP Construction Activity &amp; FAQ guidance (<a href="https://floridadep.gov/water/stormwater/content/construction-activity" target="_blank" rel="noopener">floridadep.gov</a>, checked Dec 26, 2026).</li>
+<li><b>Florida Surface Water Quality &amp; OFW Turbidity Standards:</b> F.A.C. Rule 62-302.530(70) (&le;29 NTU above background) and Rule 62-4.242(2) (Outstanding Florida Waters).</li>
+<li><b>FDOT Standard Specifications for Road and Bridge Construction (FY 2026-27):</b> Section 104 (Prevention, Control, and Abatement of Erosion and Water Pollution: 104-3, 104-5, 104-6.1, 104-6.4.5–104-6.4.9, 104-7, 104-10 Pay Items 104-1 through 104-20) and Florida E&amp;SC Designer and Reviewer Manual.</li>
+<li><b>Related Bore411 tools:</b> <a href="/site.html">Job site check (FEMA flood &amp; USFWS wetlands)</a> &middot; <a href="/frac.html">Frac-out &amp; annular pressure</a> &middot; <a href="/dewater.html">Dewatering &amp; discharge</a> &middot; <a href="/pothole.html">Hydrovac potholing &amp; slurry</a> &middot; <a href="/fdot-bore.html">FDOT Section 555 bore desk</a> &middot; <a href="/restore.html">Surface restoration &amp; sod</a> &middot; <a href="/dailylog.html">Daily bore log</a></li>
+</ul></div>
+</section>
+</main>
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>&copy; 2026 Bore411</div></footer></div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=(id,d=0)=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:d;};
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const fmt0=v=>Number.isFinite(v)?Math.round(v).toLocaleString('en-US'):'—';
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const addDays=(iso,days)=>{
+  if(!iso)return '';
+  const p=iso.split('-').map(Number);
+  if(p.length!==3||p.some(isNaN))return '';
+  const dt=new Date(Date.UTC(p[0],p[1]-1,p[2]+days));
+  return dt.toISOString().slice(0,10);
+};
+
+function calcCgp(p){
+  const sqFt=Math.max(0,p.len)*Math.max(0,p.wid)+Math.max(0,p.extra);
+  const acres=sqFt/43560;
+  const areaTrigger=acres>=1||p.common==='yes';
+  const cgpRequired=p.disch==='yes'&&areaTrigger;
+  let tier='Not triggered by acreage alone';
+  let fee=0;
+  if(cgpRequired){
+    if(acres>=5){tier='Large Construction (>=5 acres)';fee=400;}
+    else if(acres>=1){tier='Small Construction (1 to <5 acres)';fee=250;}
+    else{tier='Small Construction (<1 acre, part of >=1 ac common plan)';fee=250;}
+  }
+  const fdotExposureExceeds=p.fdot==='yes'&&sqFt>750000;
+  const noiDue=addDays(p.start,-2);
+  const notDue=addDays(p.stab,14);
+  const limitAboveBg=p.water==='ofw'?0:p.water==='std'?29:null;
+  const delta=p.out-p.bg;
+  const maxAllowed=limitAboveBg===null?null:p.bg+limitAboveBg;
+  let turbStatus='n/a';
+  if(limitAboveBg!==null){
+    if(delta>limitAboveBg+1e-9)turbStatus='exceeds';
+    else if(limitAboveBg>0&&delta>=limitAboveBg-5)turbStatus='caution';
+    else turbStatus='ok';
+  }
+  return {sqFt,acres,areaTrigger,cgpRequired,tier,fee,fdotExposureExceeds,noiDue,notDue,limitAboveBg,delta,maxAllowed,turbStatus};
+}
+
+function calcBmp(p){
+  const sfNet=Math.max(0,p.sf);
+  const sfTotal=sfNet*(1+Math.max(0,p.sfov)/100);
+  const sfRolls=sfTotal>0?Math.ceil(sfTotal/100):0;
+  const sfStakes=sfTotal>0?Math.ceil(sfTotal/Math.max(1,p.post))+1:0;
+
+  const tbNet=Math.max(0,p.tb);
+  const tbTotal=tbNet*(1+Math.max(0,p.tbslack)/100);
+  const tbSections=tbTotal>0?Math.ceil(tbTotal/Math.max(1,p.tbsec)):0;
+  const tbAnchors=tbTotal>0?Math.max(2,Math.ceil(tbTotal/50)+1):0;
+
+  const inlets=Math.max(0,Math.round(p.inlets));
+  const pitLf=Math.max(0,Math.round(p.pits))*Math.max(0,p.pitp);
+  const pitSandbags=pitLf>0?Math.ceil((pitLf/1.5)*2):0;
+
+  const pads=Math.max(0,Math.round(p.pads));
+  const padAreaSqFt=pads*Math.max(0,p.padl)*Math.max(0,p.padw);
+  const padCy=(padAreaSqFt*(Math.max(0,p.padd)/12))/27;
+  const padTons=padCy*1.4;
+  const padGeoSy=(padAreaSqFt/9)*1.10;
+
+  const recpNetSy=Math.max(0,p.recp)/9;
+  const recpOrderSy=recpNetSy*1.10;
+  return {sfNet,sfTotal,sfRolls,sfStakes,tbNet,tbTotal,tbSections,tbAnchors,inlets,pitLf,pitSandbags,pads,padCy,padTons,padGeoSy,recpNetSy,recpOrderSy};
+}
+
+const KEY='b411.erosionLog';
+let logRows=[];
+try{const raw=localStorage.getItem(KEY);if(raw)logRows=JSON.parse(raw)||[];}catch(e){logRows=[];}
+const saveLog=()=>{try{localStorage.setItem(KEY,JSON.stringify(logRows));}catch(e){}};
+
+function evalRowTurb(r,water){
+  const bg=parseFloat(r.bg),out=parseFloat(r.out);
+  if(!Number.isFinite(bg)||!Number.isFinite(out))return {text:'—',cls:''};
+  const d=out-bg;
+  const lim=water==='ofw'?0:29;
+  if(water==='upland')return {text:'+'+fmt(d,1)+' NTU',cls:''};
+  if(d>lim+1e-9)return {text:'+'+fmt(d,1)+' NTU (EXCEEDS)',cls:'bad'};
+  if(lim>0&&d>=lim-5)return {text:'+'+fmt(d,1)+' NTU (CLOSE)',cls:'flag'};
+  return {text:'+'+fmt(d,1)+' NTU (PASS)',cls:'ok'};
+}
+
+function getInputs(){
+  return {
+    cgp:{
+      len:num('c-len'),wid:num('c-wid'),extra:num('c-extra'),
+      common:$('c-common').value,disch:$('c-disch').value,ms4:$('c-ms4').value,
+      water:$('c-water').value,fdot:$('c-fdot').value,start:$('c-start').value,
+      stab:$('c-stab').value,bg:num('c-bg'),out:num('c-out')
+    },
+    bmp:{
+      sf:num('b-sf'),post:num('b-post',6),sfov:num('b-sfov',10),
+      tb:num('b-tb'),tbslack:num('b-tbslack',15),tbsec:num('b-tbsec',50),
+      inlets:num('b-inlets'),pits:num('b-pits'),pitp:num('b-pitp'),
+      pads:num('b-pads'),padl:num('b-padl'),padw:num('b-padw'),padd:num('b-padd'),
+      recp:num('b-recp')
+    }
+  };
+}
+
+function buildSheet(inp,c,b){
+  const lines=[
+    'BORE411 — FLORIDA EROSION CONTROL, SWPPP & TURBIDITY SUMMARY',
+    'Screening & field-planning aid only — verify against FDEP permit, ERP, MS4 & contract plans.',
+    '',
+    '1. FDEP NPDES CGP & TURBIDITY CHECK',
+    '- Disturbed area: '+fmt0(c.sqFt)+' sq ft ('+fmt(c.acres,2)+' acres)',
+    '- CGP coverage: '+(c.cgpRequired?'REQUIRED — '+c.tier+' | Fee: $'+c.fee+' (5-yr term)':'Not triggered by acreage alone (verify local MS4 / ERP rules)'),
+    '- DEP Business Portal: Starting Jan 1, 2027, all CGP NOIs & NOTs must be filed online.',
+    '- NOI deadline: >= 2 calendar days before earthwork'+(c.noiDue?' (file by '+c.noiDue+')':''),
+    '- MS4 notice: '+(inp.cgp.ms4==='yes'?'Send copy of NOI + Acknowledgement to MS4 within 7 calendar days of coverage':'N/A (no MS4 discharge selected)'),
+    '- NOT deadline: Within 14 calendar days of final stabilization'+(c.notDue?' (file by '+c.notDue+')':''),
+    '- Inspection cadence: Every 7 calendar days AND within 24 hrs of >=0.50" rain (CGP); daily during prolonged rain (FDOT 104-6.4.6.3)',
+    '- FDOT 104-6.1 exposure check: '+(inp.cgp.fdot==='yes'?(c.fdotExposureExceeds?'EXCEEDS 750,000 sq ft cap — requires prior written Engineer approval':'Within 750,000 sq ft cap'):'Non-FDOT site'),
+    '- Turbidity check: Bg '+fmt(inp.cgp.bg,1)+' NTU -> Discharge '+fmt(inp.cgp.out,1)+' NTU (Delta '+(c.delta>=0?'+':'')+fmt(c.delta,1)+' NTU) — '+(c.limitAboveBg===null?'Upland / no surface discharge':(c.turbStatus==='exceeds'?'EXCEEDS '+c.limitAboveBg+' NTU limit':c.turbStatus==='caution'?'PASSES (within 5 NTU of '+c.limitAboveBg+' NTU limit)':'PASSES (<='+c.limitAboveBg+' NTU above bg)')),
+    '',
+    '2. FDOT SECTION 104 BMP TAKEOFF (SCREENING ESTIMATE)',
+    '- Silt fence (Item 104-10): '+fmt0(b.sfTotal)+' LF incl. '+fmt0(inp.bmp.sfov)+'% overlap -> '+b.sfRolls+' rolls (100-ft), '+fmt0(b.sfStakes)+' stakes @ '+inp.bmp.post+'-ft spacing',
+    '- Turbidity barrier (Item 104-11/12): '+fmt0(b.tbTotal)+' LF incl. '+fmt0(inp.bmp.tbslack)+'% slack -> '+b.tbSections+' sections ('+inp.bmp.tbsec+'-ft), ~'+b.tbAnchors+' anchor points',
+    '- Inlet protection (Item 104-18): '+b.inlets+' EA',
+    '- HDD pit perimeter containment: '+fmt0(b.pitLf)+' LF wattles/fiber logs (or ~'+fmt0(b.pitSandbags)+' sandbags, 2 courses)',
+    '- Tracking pads ('+b.pads+' EA): ~'+fmt(b.padCy,1)+' CY / ~'+fmt(b.padTons,1)+' tons coarse aggregate (1.4 t/CY est.), ~'+fmt0(b.padGeoSy)+' SY geotextile',
+    '- RECP / Temp sod (Item 104-1 / Sec 570): '+fmt0(b.recpNetSy)+' SY net ('+fmt0(b.recpOrderSy)+' SY w/ 10% RECP overlap)',
+    '',
+    '3. SWPPP / RAIN-EVENT INSPECTION LOG ('+logRows.length+' entries)'
+  ];
+  if(!logRows.length){
+    lines.push('  (No inspection entries logged yet)');
+  }else{
+    logRows.forEach((r,i)=>{
+      const t=evalRowTurb(r,inp.cgp.water);
+      lines.push('  '+(i+1)+'. ['+(r.date||'—')+'] '+r.trig+' | Rain: '+fmt(parseFloat(r.rain)||0,2)+'" | NTU: '+(r.bg!==''&&r.out!==''?r.bg+'->'+r.out+' ('+t.text+')':'n/a')+' | '+r.bmp+(r.note?' | '+r.note:''));
+    });
+  }
+  return lines.join('
+');
+}
+
+function render(){
+  const inp=getInputs();
+  const c=calcCgp(inp.cgp);
+  const b=calcBmp(inp.bmp);
+
+  let cgpHtml='<p><b>Total disturbed area:</b> '+fmt0(c.sqFt)+' sq ft (<b>'+fmt(c.acres,2)+' acres</b>)</p>';
+  if(c.cgpRequired){
+    cgpHtml+='<p><span class="flag">FDEP NPDES CGP coverage REQUIRED:</span> '+esc(c.tier)+' — <b>$'+c.fee+' fee</b> (5-year term; file NOI &ge;2 calendar days before earthwork'+(c.noiDue?' — by <b>'+c.noiDue+'</b>':'')+').</p>';
+  }else{
+    cgpHtml+='<p><span class="ok">FDEP CGP not triggered by acreage/discharge inputs:</span> Disturbed area is &lt;1 acre and not in a common plan (or zero surface/MS4 discharge). Still check local MS4, ERP, and FDOT Section 104 requirements.</p>';
+  }
+  if(inp.cgp.ms4==='yes'&&c.cgpRequired){
+    cgpHtml+='<p><b>MS4 notification:</b> Send a copy of the NOI and DEP Acknowledgement Letter to the MS4 operator within <b>7 calendar days</b> of coverage.</p>';
+  }
+  if(c.notDue){
+    cgpHtml+='<p><b>Notice of Termination (NOT):</b> File within 14 calendar days of final stabilization (by <b>'+c.notDue+'</b>) via the DEP Business Portal.</p>';
+  }
+  if(inp.cgp.fdot==='yes'){
+    cgpHtml+='<p><b>FDOT 104-6.1 exposure check:</b> '+(c.fdotExposureExceeds?'<span class="bad">EXCEEDS 750,000 sq ft cap</span> ('+fmt0(c.sqFt)+' sq ft) — requires prior written Engineer approval.':'<span class="ok">Within 750,000 sq ft cap</span> (submit SWPPP before Preconstruction Conference; plan changes within 7 calendar days).')+'</p>';
+  }
+  if(c.limitAboveBg===null){
+    cgpHtml+='<p><b>Turbidity check:</b> Upland / no surface discharge selected. Prevent any turbid water from leaving project limits (FDOT 104-3).</p>';
+  }else{
+    const cls=c.turbStatus==='exceeds'?'bad':c.turbStatus==='caution'?'flag':'ok';
+    const lbl=c.turbStatus==='exceeds'?'EXCEEDS LIMIT — stop discharge &amp; add treatment/containment':c.turbStatus==='caution'?'PASSES (within 5 NTU of limit — monitor closely)':'PASSES state turbidity limit';
+    cgpHtml+='<p><b>Turbidity check:</b> Background '+fmt(inp.cgp.bg,1)+' NTU &rarr; Discharge '+fmt(inp.cgp.out,1)+' NTU (<b>'+(c.delta>=0?'+':'')+fmt(c.delta,1)+' NTU</b> vs. &le;'+c.limitAboveBg+' NTU above bg; max allowed '+fmt(c.maxAllowed,1)+' NTU): <span class="'+cls+'">'+lbl+'</span>.</p>';
+  }
+  cgpHtml+='<p class="mut"><b>Inspection cadence:</b> Every <b>7 calendar days</b> AND within <b>24 hours of &ge;0.50" rain</b> (FDEP CGP); clean silt fence at <b>1/2 height</b> (FDOT 104-6.4.6.3).</p>';
+  $('cgp-out').innerHTML=cgpHtml;
+
+  const bmpHtml='<ul>'+
+    '<li><b>Silt fence (FDOT Item 104-10):</b> '+fmt0(b.sfTotal)+' LF (incl. '+fmt0(inp.bmp.sfov)+'% overlap/returns) &rarr; <b>'+b.sfRolls+'</b> rolls (100-ft) + <b>'+fmt0(b.sfStakes)+'</b> stakes @ '+inp.bmp.post+'-ft spacing + '+fmt0(b.sfNet)+' LF of 6"&times;6" embedment trench.</li>'+
+    '<li><b>Turbidity barrier (FDOT Item 104-11/12):</b> '+fmt0(b.tbTotal)+' LF (incl. '+fmt0(inp.bmp.tbslack)+'% slack) &rarr; <b>'+b.tbSections+'</b> sections ('+inp.bmp.tbsec+'-ft) + ~<b>'+b.tbAnchors+'</b> anchor/mooring points (50-ft spacing est.).</li>'+
+    '<li><b>Storm drain inlet protection (FDOT Item 104-18):</b> <b>'+b.inlets+'</b> inlet filter(s) (inspect/clean at 50% sediment capacity or after &ge;0.50" rain).</li>'+
+    '<li><b>HDD pit perimeter containment:</b> <b>'+fmt0(b.pitLf)+' LF</b> of sediment wattles/fiber logs (or ~<b>'+fmt0(b.pitSandbags)+'</b> filled sandbags for a 2-course perimeter berm around '+Math.max(0,Math.round(inp.bmp.pits))+' pit(s)).</li>'+
+    '<li><b>Stabilized tracking pad(s) ('+b.pads+' EA, est.):</b> ~<b>'+fmt(b.padCy,1)+' CY</b> (~<b>'+fmt(b.padTons,1)+' tons</b> FDOT No. 1/4 coarse aggregate @ 1.4 t/CY) + ~<b>'+fmt0(b.padGeoSy)+' SY</b> separation geotextile (incl. 10% overlap).</li>'+
+    '<li><b>RECP / Temporary sod (Item 104-1 / Sec 570):</b> <b>'+fmt0(b.recpNetSy)+' SY</b> net (order ~<b>'+fmt0(b.recpOrderSy)+' SY</b> for RECP mats w/ 10% overlap).</li>'+
+    '</ul><p class="mut">Screening estimate only — verify exact lengths, APL products, and bid pay items against the contract plans.</p>';
+  $('bmp-out').innerHTML=bmpHtml;
+
+  if(!logRows.length){
+    $('log-tbl').innerHTML='<p class="mut">No inspection entries logged yet. Add one above or load 3 sample entries.</p>';
+  }else{
+    let rowsHtml='<table class="lg"><thead><tr><th>Date</th><th>Trigger</th><th>Rain</th><th>Turbidity</th><th>BMP status &amp; notes</th><th class="no-print"></th></tr></thead><tbody>';
+    logRows.forEach((r,i)=>{
+      const t=evalRowTurb(r,inp.cgp.water);
+      const pill=t.cls?'<span class="pill '+t.cls+'">'+esc(t.text)+'</span>':esc(t.text);
+      rowsHtml+='<tr><td>'+esc(r.date||'—')+'</td><td>'+esc(r.trig)+'</td><td>'+fmt(parseFloat(r.rain)||0,2)+'"</td><td>'+pill+'</td><td><b>'+esc(r.bmp)+'</b>'+(r.note?'<br><span class="mut">'+esc(r.note)+'</span>':'')+'</td><td class="no-print"><button type="button" data-del="'+i+'" style="background:none;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:3px 8px;cursor:pointer">&times;</button></td></tr>';
+    });
+    rowsHtml+='</tbody></table>';
+    $('log-tbl').innerHTML=rowsHtml;
+    $('log-tbl').querySelectorAll('button[data-del]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        logRows.splice(parseInt(btn.getAttribute('data-del'),10),1);
+        saveLog();
+        render();
+      });
+    });
+  }
+
+  $('sheet').value=buildSheet(inp,c,b);
+}
+
+const todayIso=new Date().toISOString().slice(0,10);
+if(!$('l-date').value)$('l-date').value=todayIso;
+
+$('btn-add').addEventListener('click',()=>{
+  logRows.push({
+    date:$('l-date').value||todayIso,
+    trig:$('l-trig').value,
+    rain:$('l-rain').value||'0',
+    bg:$('l-bg').value,
+    out:$('l-out').value,
+    bmp:$('l-bmp').value,
+    note:$('l-note').value.trim()
+  });
+  saveLog();
+  $('l-note').value='';
+  render();
+});
+
+$('btn-sample').addEventListener('click',()=>{
+  logRows=[
+    {date:'2026-12-19',trig:'7-day routine',rain:'0.00',bg:'4.0',out:'9.5',bmp:'OK — all BMPs intact',note:'Sta 0+00 to 18+00; silt fence trenched, tracking pad clean, NOI posted on board.'},
+    {date:'2026-12-22',trig:'>=0.50 in rain (24h)',rain:'1.35',bg:'6.5',out:'24.0',bmp:'Clean silt fence (>=50% full)',note:'Cleared sediment at Sta 11+20 swale & swapped DI-3 inlet sock within 24h of rain.'},
+    {date:'2026-12-26',trig:'7-day routine',rain:'0.10',bg:'4.5',out:'11.0',bmp:'OK — all BMPs intact',note:'Canal bore crossing turbidity barrier anchored & taut; entry/exit pit berms dry.'}
+  ];
+  saveLog();
+  render();
+});
+
+$('btn-clear').addEventListener('click',()=>{logRows=[];saveLog();render();});
+
+document.querySelectorAll('input,select').forEach(el=>{
+  if(!el.id.startsWith('l-')){
+    el.addEventListener('input',render);
+    el.addEventListener('change',render);
+  }
+});
+
+$('btn-copy').addEventListener('click',()=>{
+  const t=$('sheet');
+  const done=()=>{$('copy-msg').textContent='Copied to clipboard.';setTimeout(()=>$('copy-msg').textContent='',3000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,()=>{t.select();document.execCommand('copy');done();});}
+  else{t.select();document.execCommand('copy');done();}
+});
+$('btn-print').addEventListener('click',()=>window.print());
+render();
+window.B411erosion={calcCgp,calcBmp,buildSheet};
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
