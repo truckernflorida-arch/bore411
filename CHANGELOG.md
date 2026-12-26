@@ -1,5 +1,14 @@
 # Bore411 changelog
 
+## 2026-12-26
+- Live check first (Dec 26, 2026, ~3:28 AM ET): home, `pothole.html`, `leads.json` (17 leads, valid JSON), `common.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200; nothing broken.
+- New `erosion.html` "Erosion control, SWPPP & turbidity compliance planner", pairing with `site.html`, `frac.html`, `dewater.html`, `pothole.html`, `fdot-bore.html`, `restore.html`, and `dailylog.html`.
+  - FDEP NPDES CGP trigger, fees, deadlines & turbidity check: calculates total disturbed acreage (linear utility corridor + laydown/staging/pits), checks F.A.C. 62-621.300(4) coverage ($250 Small 1 to <5 ac or common plan; $400 Large >=5 ac; 5-yr term), flags FDEP's Jan 1, 2027 online DEP Business Portal mandate, computes 2-day NOI and 14-day NOT dates plus 7-day MS4 notice, checks the FDOT 104-6.1 750,000 sq ft exposed-earth limit, and verifies discharge turbidity against F.A.C. 62-302.530(70) (<=29 NTU above background) and OFW (0 NTU above background, F.A.C. 62-4.242(2)).
+  - FDOT Section 104 BMP quantity takeoff (screening estimate): estimates silt fence (Item 104-10, 100-ft rolls, 4-ft/6-ft stakes, 6"x6" trenching), floating/staked turbidity barrier (Item 104-11/12, slack allowance, 50/100-ft sections, anchor points), storm drain inlet protection (Item 104-18), HDD pit perimeter wattles/sandbags, stabilized construction entrance tracking pad (coarse aggregate CY/tons @ 1.4 t/CY + geotextile SY), and RECP / temporary sod (Item 104-1 / Section 570).
+  - SWPPP & rain-event inspection log: interactive browser-only (`localStorage`) log for 7-day routine and >=0.50" rain-event (24-hr) inspections with auto-evaluated turbidity pass/flag status, 3-entry sample loader, copyable plain-text field summary, and print stylesheet.
+  - Sources: FDEP NPDES Construction Generic Permit (F.A.C. 62-621.300(4) & FDEP Construction Activity/FAQ, checked Dec 26, 2026); F.A.C. 62-302.530(70) & 62-4.242(2); FDOT FY 2026-27 Standard Specifications Section 104.
+- Linked `erosion.html` from the home bid-desk list (`index.html`), added it to `sitemap.xml`, and documented it in `README.md`.
+
 ## 2026-12-25
 - Live check first (Dec 25, 2026, ~3:31 AM ET): home, `casing.html`, `leads.json` (18 leads, valid JSON), `common.js`, `style.css`, `sitemap.xml` and `CNAME` returned 200; nothing broken.
 - New `pothole.html` "Hydrovac potholing, tolerance zone & utility exposure planner", pairing with `tools.html`, `marks.html`, `fdot-bore.html`, `pits.html`, `dewater.html`, `compaction.html`, `restore.html`, and `dailylog.html`.
