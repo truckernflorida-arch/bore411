@@ -1,0 +1,361 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storm drain &amp; cross drain planner: slope, full-flow velocity, cover &amp; FDOT 430 checks — Bore411</title><meta name="description" content="Free Florida storm sewer and cross drain planner for underground crews: FDOT Drainage Manual 2026 full-flow velocity (2.5 to 15 fps), Manning capacity, 18-inch minimum, access spacing, Appendix C cover, utility clearance, and FDOT Section 430 grade, joint and video inspection checks.">
+<link rel="canonical" href="https://bore411.com/storm.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Storm drain &amp; cross drain planner: slope, full-flow velocity, cover &amp; FDOT 430 checks — Bore411"><meta property="og:description" content="Check FDOT storm drain slope and full-flow velocity, Manning full-flow capacity, pipe size and access spacing, minimum and maximum cover, utility clearance, and Section 430 laying and inspection rules."><meta property="og:url" content="https://bore411.com/storm.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.bad{color:#ff6b6b;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row2{display:grid;gap:8px;grid-template-columns:1fr 1fr}.row3{display:grid;gap:8px;grid-template-columns:1fr 1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+.btns button.sec{border-color:var(--line);font-weight:600}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+#sheet{width:100%;min-height:280px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;white-space:pre}
+@media (max-width:600px){.row2,.row3{grid-template-columns:1fr}}
+@media print{.apwa,header.top,footer,.btns,.warn,.no-print{display:none!important}input,select,textarea{border:1px solid #999;color:#000;background:#fff}body{background:#fff;color:#000}.card{border:1px solid #999;background:#fff;color:#000}.ok,.flag,.bad{color:#000}}
+</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header>
+<main>
+<div class="kicker">FDOT Drainage Manual (January 2026) &amp; FDOT Section 430 (FY 2026-27)</div>
+<h1>Storm drain &amp; cross drain planner: slope, full-flow velocity, cover &amp; FDOT 430 checks</h1>
+<p class="mut">For crews laying or jacking storm sewer, laterals and cross drains, or boring a storm crossing. Enter the pipe run from the plans: the page works out the slope and invert drop, the Manning full-flow velocity and capacity, and checks them against the FDOT Drainage Manual (minimum size, velocity band, access spacing, cover tables, utility clearance). It also lists the FDOT Section 430 laying, joint, deflection and video-inspection rules, and builds a copyable run sheet. Everything runs in your browser; nothing is saved or sent.</p>
+
+<div class="warn"><b>Screening &amp; field-planning aid only — not a drainage design.</b> The plans, the Engineer of Record and the FDOT or local agency criteria govern. Full-flow Manning results are estimates of pipe capacity, not the design hydraulic grade line. Local (city/county) storm drain criteria can differ from FDOT's.</div>
+
+<section class="card">
+<h2>1. Pipe run: slope, invert drop &amp; full-flow velocity</h2>
+<p class="mut">Slope comes from the upstream and downstream flow-line (invert) elevations, or type a slope directly. Full-flow velocity and capacity use Manning's equation in US units, V = (1.486/n) R<sup>2/3</sup> S<sup>1/2</sup>, with R = D/4 for a circular pipe flowing full, as the Drainage Manual directs for storm drain sizing (Section 3.6).</p>
+<div class="fields">
+<div class="row3">
+  <div><label for="s-use">Pipe use</label><select id="s-use"><option value="trunk" selected>Trunk line or lateral (storm drain)</option><option value="french">Exfiltration trench (French drain)</option><option value="private">Connection from a private stormwater facility</option><option value="cross">Cross drain / side drain</option></select></div>
+  <div><label for="s-d">Inside diameter (in)</label><select id="s-d"><option>12</option><option>15</option><option selected>18</option><option>24</option><option>30</option><option>36</option><option>42</option><option>48</option><option>54</option><option>60</option><option>66</option><option>72</option></select></div>
+  <div><label for="s-mat">Pipe material (Manning n)</label><select id="s-mat">
+    <option value="rcp" selected>Concrete pipe (n = 0.012)</option>
+    <option value="cmp">Corrugated metal, helical, re-corrugated ends (n by size)</option>
+    <option value="sr">Spiral rib metal (n = 0.012)</option>
+    <option value="pvc">PVC, external rib / smooth interior (n = 0.012)</option>
+    <option value="pe2">Polyethylene double wall, smooth (n = 0.012)</option>
+    <option value="pe1">Polyethylene single wall (n = 0.024)</option>
+    <option value="pp2">Polypropylene double/triple wall, smooth (n = 0.012)</option>
+    <option value="pp1">Polypropylene single wall (n = 0.024)</option>
+  </select></div>
+</div>
+<div class="row3">
+  <div><label for="s-mode">Slope from</label><select id="s-mode"><option value="inv" selected>Upstream &amp; downstream inverts</option><option value="pct">Typed slope (%)</option></select></div>
+  <div><label for="s-len">Run length, structure to structure (ft)</label><input id="s-len" type="number" min="0" step="1" value="240"></div>
+  <div><label for="s-q">Design flow from plans, if known (cfs, optional)</label><input id="s-q" type="number" min="0" step="0.1" placeholder="optional"></div>
+</div>
+<div class="row3" id="invRow">
+  <div><label for="s-up">Upstream invert elevation (ft)</label><input id="s-up" type="number" step="0.01" value="12.40"></div>
+  <div><label for="s-dn">Downstream invert elevation (ft)</label><input id="s-dn" type="number" step="0.01" value="11.68"></div>
+  <div><label for="s-pct">Typed slope (%)</label><input id="s-pct" type="number" step="0.01" value="0.30"></div>
+</div>
+<div class="row2">
+  <div><label for="s-press">Pressure-flow storm drain system?</label><select id="s-press"><option value="no" selected>No / not stated</option><option value="yes">Yes — designed for pressure flow</option></select></div>
+  <div><label for="s-french">French drain access (only if exfiltration trench)</label><select id="s-french"><option value="two" selected>Access through both ends</option><option value="one">Access through only one end</option></select></div>
+</div>
+</div>
+<div id="hyd-out" class="res" style="margin-top:12px" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>2. Cover, pipe class &amp; utility clearance</h2>
+<p class="mut">Cover is measured from finished grade to the outside top (crown) of the pipe for maximum cover (Drainage Manual Appendix C, note 4). Minimum cover values are the Appendix C table values for highway live load; more cover can be needed for construction equipment or before paving (note 1), and cover must at least reach the bottom of the base course (note 3).</p>
+<div class="fields">
+<div class="row3">
+  <div><label for="c-type">Cover table</label><select id="c-type">
+    <option value="rcp" selected>Concrete round pipe (B wall)</option>
+    <option value="cpe">Corrugated polyethylene</option>
+    <option value="cpp">Corrugated polypropylene</option>
+    <option value="cpvc">Corrugated PVC</option>
+    <option value="srpe">Steel reinforced polyethylene</option>
+    <option value="csp">Corrugated steel, 2 2/3 x 1/2 in</option>
+  </select></div>
+  <div><label for="c-pav">Surface</label><select id="c-pav"><option value="flex" selected>Unpaved or flexible (asphalt) pavement</option><option value="rigid">Rigid (concrete) pavement</option></select></div>
+  <div><label for="c-cov">Cover provided over crown (in)</label><input id="c-cov" type="number" min="0" step="1" value="36"></div>
+</div>
+<div class="row3">
+  <div><label for="c-class">Concrete pipe class</label><select id="c-class"><option value="0">Class I</option><option value="1">Class II</option><option value="2" selected>Class III</option><option value="3">Class IV</option><option value="4">Class V</option></select></div>
+  <div><label for="c-gage">Corrugated steel sheet thickness</label><select id="c-gage"><option value="0">0.064 in (16 ga)</option><option value="1" selected>0.079 in (14 ga)</option><option value="2">0.109 in (12 ga)</option><option value="3">0.138 in (10 ga)</option><option value="4">0.168 in (8 ga)</option></select></div>
+  <div><label for="c-util">Utility crossing the storm drain</label><select id="c-util"><option value="none" selected>No utility crossing</option><option value="acc">Utility accurately located at the crossing</option><option value="approx">Utility only approximately located</option></select></div>
+</div>
+<div class="row2">
+  <div><label for="c-clr">Clearance provided, outside of pipe to outside of utility (ft)</label><input id="c-clr" type="number" min="0" step="0.1" value="1.0"></div>
+  <div><label for="c-gas">Is the crossing utility a gas line or electric transmission line?</label><select id="c-gas"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
+</div>
+</div>
+<div id="cov-out" class="res" style="margin-top:12px" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>3. FDOT Section 430 laying, joint &amp; inspection checks</h2>
+<p class="mut">Field checks from FDOT Standard Specifications FY 2026-27, Section 430 (Pipe Culverts). Enter what you measured, or leave blank to just see the rule.</p>
+<div class="fields">
+<div class="row3">
+  <div><label for="f-dep">Largest departure from plan line or grade (in, optional)</label><input id="f-dep" type="number" min="0" step="0.0625" placeholder="optional"></div>
+  <div><label for="f-piecelen">Nominal length of one pipe piece (ft)</label><input id="f-piecelen" type="number" min="1" step="1" value="8"></div>
+  <div><label for="f-defl">Measured deflection of flexible pipe (%, optional)</label><input id="f-defl" type="number" min="0" step="0.1" placeholder="optional"></div>
+</div>
+<div class="row3">
+  <div><label for="f-app">Pipe application (joint standard)</label><select id="f-app"><option value="storm" selected>Storm or cross drain</option><option value="gutter">Gutter drain</option><option value="side">Side drain</option></select></div>
+  <div><label for="f-gap">Concrete pipe joint gap (in, optional)</label><input id="f-gap" type="number" min="0" step="0.0625" placeholder="optional"></div>
+  <div><label for="f-rr">Placed under railroad tracks?</label><select id="f-rr"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
+</div>
+</div>
+<div id="fld-out" class="res" style="margin-top:12px" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>4. Run sheet (copy or print)</h2>
+<p class="mut">Copy this into a bid takeoff, pre-con notes or daily report, or print it for the job binder.</p>
+<textarea id="sheet" readonly aria-label="Storm drain run sheet"></textarea>
+<div class="btns no-print">
+  <button type="button" id="btn-copy">Copy run sheet</button>
+  <button type="button" class="sec" id="btn-print">Print sheet</button>
+  <span id="copy-msg" class="ok" style="margin-left:8px" role="status"></span>
+</div>
+</section>
+
+<section class="card">
+<h2>5. FDOT storm drain rules used on this page</h2>
+<div class="tbl"><table class="lg"><caption>FDOT Drainage Manual, January 2026 (Topic No. 625-040-002), Chapter 3 and Appendix C</caption>
+<thead><tr><th scope="col">Rule</th><th scope="col">Value</th><th scope="col">Where</th></tr></thead>
+<tbody>
+<tr><td>Full-flow velocity</td><td>Physical slope that gives at least 2.5 fps and no more than 15 fps when flowing full</td><td>3.6.1</td></tr>
+<tr><td>Pressure-flow systems</td><td>Minimum physical slope 0.1%</td><td>3.6.1</td></tr>
+<tr><td>Outlet velocity</td><td>Over 4 fps: evaluate special channel lining and/or energy dissipation</td><td>3.6.3</td></tr>
+<tr><td>Minimum pipe size</td><td>18 in for trunk lines and laterals; 24 in for proposed exfiltration trench pipe; 18 in does not apply to connections from external private stormwater facilities</td><td>3.10.1</td></tr>
+<tr><td>Downstream size</td><td>Do not decrease pipe size downstream; use standard sizes in Appendix C</td><td>3.10.1</td></tr>
+<tr><td>Max length without access</td><td>18 in: 300 ft; 24 to 36 in: 400 ft; 42 in and larger: 500 ft. French drain, one end access: 24 to 30 in 150 ft, 36 in and larger 200 ft. Both ends: 300 ft and 400 ft</td><td>3.10.1</td></tr>
+<tr><td>Utility clearance</td><td>0.5 ft outside to outside if the utility is accurately located at the conflict; 1 ft if approximately located. Gas and electric transmission lines must never touch the storm drain</td><td>3.10.2(3)(a)</td></tr>
+<tr><td>Structure flow lines</td><td>No pipe may exit a structure with a flow line higher than any pipe entering it (closed French drains excepted)</td><td>3.10</td></tr>
+<tr><td>Manholes</td><td>Place outside the wheel path; not allowed in interstate travel lanes</td><td>3.7.2</td></tr>
+<tr><td>Concrete pipe minimum cover</td><td>12 in unpaved or flexible pavement; 9 in rigid pavement</td><td>Appendix C, C-2</td></tr>
+<tr><td>Plastic pipe minimum cover</td><td>See card 2; the plastic pipe figure notes unpaved areas have a minimum cover of 12 in</td><td>Appendix C, C-7</td></tr>
+</tbody></table></div>
+<div class="tbl" style="margin-top:12px"><table class="lg"><caption>Manning's n values, Drainage Manual 3.6.4</caption>
+<thead><tr><th scope="col">Pipe</th><th scope="col">n</th></tr></thead>
+<tbody>
+<tr><td>Concrete pipe; concrete box culverts</td><td>0.012</td></tr>
+<tr><td>Metal pipe, helical, re-corrugated ends: 12 to 24 in / 30 to 54 in / 60 in and larger</td><td>0.020 / 0.022 / 0.024</td></tr>
+<tr><td>Metal pipe, spiral rib</td><td>0.012</td></tr>
+<tr><td>PVC external rib, smooth interior</td><td>0.012</td></tr>
+<tr><td>Polyethylene single wall / double wall smooth</td><td>0.024 / 0.012</td></tr>
+<tr><td>Polypropylene single wall / double &amp; triple wall smooth</td><td>0.024 / 0.012</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card">
+<h2>Sources &amp; related Bore411 tools</h2>
+<div class="res"><ul>
+<li><b>FDOT Drainage Manual, January 2026</b> (Topic No. 625-040-002, Office of Design, Drainage Section): Sections 3.6.1, 3.6.3, 3.6.4, 3.7.2, 3.10, 3.10.1, 3.10.2 and Appendix C cover height tables (<a href="https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/drainage/files/drainagemanual2026.pdf" target="_blank" rel="noopener">PDF</a>, checked Dec 27, 2026).</li>
+<li><b>FDOT Standard Specifications for Road and Bridge Construction, FY 2026-27:</b> Section 430 Pipe Culverts (430-4.1, 430-4.3, 430-4.5, 430-4.8, 430-6.3, 430-7.2, 430-8.2, 430-9.3, 430-11.1) (<a href="https://www.fdot.gov/programmanagement/implemented/specbooks/default.shtm" target="_blank" rel="noopener">FDOT Specifications</a>, checked Dec 27, 2026).</li>
+<li>Manning's equation in US customary units (1.486 factor) is the standard form; results are full-flow estimates.</li>
+<li><b>Related Bore411 tools:</b> <a href="/gravity.html">Gravity sewer bores on grade</a> &middot; <a href="/casing.html">Jack &amp; bore and steel casing</a> &middot; <a href="/dewater.html">Bore pit dewatering</a> &middot; <a href="/compaction.html">Compaction &amp; Proctor</a> &middot; <a href="/restore.html">Surface restoration takeoff</a> &middot; <a href="/erosion.html">Erosion control &amp; SWPPP</a> &middot; <a href="/pothole.html">Hydrovac potholing</a></li>
+</ul></div>
+</section>
+</main>
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>&copy; 2026 Bore411</div></footer></div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=(id,d=NaN)=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:d;};
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tag=(cls,t)=>'<span class="'+cls+'">'+t+'</span>';
+
+function manningN(mat,d){
+  if(mat==='cmp'){ if(d<=24) return 0.020; if(d<=54) return 0.022; return 0.024; }
+  if(mat==='pe1'||mat==='pp1') return 0.024;
+  return 0.012;
+}
+// Full-flow circular pipe, Manning US units.
+function fullFlow(dIn,n,S){
+  const D=dIn/12, A=Math.PI*D*D/4, R=D/4;
+  if(!(S>0)||!(n>0)) return {A,R,V:S===0?0:NaN,Q:S===0?0:NaN};
+  const V=(1.486/n)*Math.pow(R,2/3)*Math.sqrt(S);
+  return {A,R,V,Q:V*A};
+}
+// Slope (%) that gives a full-flow velocity v for this pipe.
+function slopeForV(dIn,n,v){ const R=(dIn/12)/4; const s=Math.pow(v*n/(1.486*Math.pow(R,2/3)),2); return s*100; }
+
+function maxRun(use,d,french){
+  if(use==='french'){
+    if(d<24) return null;
+    if(french==='one') return d<=30?150:200;
+    return d<=30?300:400;
+  }
+  if(d<=18) return 300;
+  if(d<=36) return 400;
+  return 500;
+}
+
+function calcHyd(p){
+  const out={};
+  let S; // ft/ft
+  if(p.mode==='inv'){ out.drop=p.up-p.dn; S=p.len>0?out.drop/p.len:NaN; }
+  else { S=p.pct/100; out.drop=Number.isFinite(S)&&p.len>0?S*p.len:NaN; }
+  out.S=S; out.pct=S*100;
+  out.n=manningN(p.mat,p.d);
+  const ff=fullFlow(p.d,out.n,S);
+  out.A=ff.A; out.V=ff.V; out.Q=ff.Q;
+  out.sMin25=slopeForV(p.d,out.n,2.5); out.sMax15=slopeForV(p.d,out.n,15);
+  out.maxRun=maxRun(p.use,p.d,p.french);
+  out.flags=[];
+  if(p.use==='french'){ if(p.d<24) out.flags.push(['bad','Under the 24 in minimum for proposed exfiltration trench pipe (DM 3.10.1).']); }
+  else if(p.use==='trunk'){ if(p.d<18) out.flags.push(['bad','Under the 18 in minimum for trunk lines and laterals (DM 3.10.1).']); }
+  else if(p.use==='private'&&p.d<18){ out.flags.push(['flag','Under 18 in, which is allowed only for connections from external private stormwater facilities; size per the permitted discharge (DM 3.10.1).']); }
+  if(Number.isFinite(S)){
+    if(S<0) out.flags.push(['bad','Adverse slope: the downstream invert is higher than the upstream invert.']);
+    else if(S===0) out.flags.push(['bad','Flat run: no slope, so no full-flow velocity.']);
+    else {
+      if(ff.V<2.5) out.flags.push(['bad','Full-flow velocity '+fmt(ff.V)+' fps is under 2.5 fps (DM 3.6.1). Slope for 2.5 fps: about '+fmt(out.sMin25,3)+'% (estimate).']);
+      else if(ff.V>15) out.flags.push(['bad','Full-flow velocity '+fmt(ff.V)+' fps is over 15 fps (DM 3.6.1).']);
+      else out.flags.push(['ok','Full-flow velocity '+fmt(ff.V)+' fps is within 2.5 to 15 fps (DM 3.6.1).']);
+      if(p.press==='yes'&&out.pct<0.1-1e-9) out.flags.push(['bad','Pressure-flow system under the 0.1% minimum physical slope (DM 3.6.1).']);
+      if(ff.V>4) out.flags.push(['flag','Full-flow velocity is over 4 fps: if the outlet velocity for the design storm is over 4 fps, lining or energy dissipation is evaluated (DM 3.6.3). Outlet velocity depends on tailwater; check the plans.']);
+    }
+  }
+  if(out.maxRun!=null&&p.len>out.maxRun) out.flags.push(['bad','Run of '+fmt(p.len,0)+' ft is longer than the '+out.maxRun+' ft maximum without a maintenance access structure (DM 3.10.1).']);
+  else if(out.maxRun==null&&p.use==='french') out.flags.push(['flag','French drain access spacing in DM 3.10.1 is listed for 24 in and larger.']);
+  if(Number.isFinite(p.q)&&p.q>0&&ff.Q>0){ out.ratio=p.q/ff.Q; if(out.ratio>1) out.flags.push(['bad','Design flow is more than the estimated full-flow capacity; the pipe would run under pressure. Check the design HGL.']); }
+  return out;
+}
+
+// Appendix C tables
+const RCP_D=[12,15,18,24,30,36,42,48,54,60,66,72,78,84,90,96];
+const RCP_MAX={12:[11,16,22,34,45],15:[12,16,23,34,45],18:[12,16,23,35,45],24:[11,16,22,34,45],30:[11,15,22,34,45],36:[11,15,21,33,45],42:[10,15,21,33,45],48:[10,14,21,32,45],54:[10,14,21,32,45],60:[9,14,20,32,45],66:[9,13,20,31,45],72:[7,12,18,29,45],78:[7,12,18,29,45],84:[7,12,18,29,45],90:[6,11,18,29,45],96:[5,11,18,29,45]};
+const CPE_MAX={12:19,15:20,18:17,24:13,30:13,36:14,42:13,48:12,60:13};
+const CPP_MAX={12:21,15:22,18:19,24:16,30:19,36:16,42:15,48:15,60:16};
+const CPVC_MAX={12:42,15:45,18:42,21:41,24:41,30:40,36:40};
+// Corrugated steel 2 2/3 x 1/2: [min cover in, max cover ft] per gage 16,14,12,10,8; null = NS/NA
+const CSP={12:[[12,100],[12,100],null,null,null],15:[[12,100],[12,100],null,null,null],18:[[12,100],[12,100],[12,100],null,null],21:[[12,100],[12,100],[12,100],null,null],24:[[12,100],[12,100],[12,100],null,null],30:[[12,82],[12,100],[12,100],null,null],36:[[12,68],[12,86],[12,100],[12,100],null],42:[[12,51],[12,73],[12,100],[12,100],null],48:[[12,40],[12,64],[12,90],[12,100],[12,100]],54:[[12,null],[12,57],[12,80],[12,100],[12,100]],60:[null,null,[12,72],[12,93],[12,100]],66:[null,null,[12,null],[12,84],[12,100]],72:[null,null,null,[12,77],[12,94]],78:[null,null,null,null,[12,87]],84:[null,null,null,null,[12,80]]};
+
+function coverLimits(type,d,pav,cls,gage){
+  const r={min:null,max:null,maxPlus:false,note:'',found:true};
+  if(type==='rcp'){
+    r.min=pav==='rigid'?9:12;
+    const row=RCP_MAX[d];
+    if(row){ r.max=row[cls]; } else r.found=false;
+    r.note='Concrete round pipe, B wall, Type I installation (Appendix C, C-2 and C-3).';
+  } else if(type==='cpe'||type==='cpp'){
+    r.min = pav==='flex' ? (d>=60?30:(d<=48&&d>=12?24:null)) : (d>=60?30:(d<=48&&d>=12?24:null));
+    const t=type==='cpe'?CPE_MAX:CPP_MAX; r.max=t[d]!=null?t[d]:null; if(r.max==null) r.found=false;
+    r.note=(type==='cpe'?'Corrugated polyethylene':'Corrugated polypropylene')+' (Appendix C, C-7).';
+  } else if(type==='cpvc'){
+    r.min=24; r.max=CPVC_MAX[d]!=null?CPVC_MAX[d]:null; if(r.max==null) r.found=false;
+    r.note='Corrugated PVC (Appendix C, C-7).';
+  } else if(type==='srpe'){
+    if(d>=30&&d<=60) r.min=12; else if(d<=72&&d>60) r.min=18; else r.min=null;
+    r.max = d>=30&&d<=42?50 : d>=48&&d<=96?30 : null; if(r.min==null) r.found=false;
+    r.note='Steel reinforced polyethylene (Appendix C, C-7).';
+  } else if(type==='csp'){
+    const row=CSP[d]; const cell=row?row[gage]:null;
+    if(!cell){ r.found=false; r.note='Corrugated steel 2 2/3 x 1/2 in: this size and gage is listed as NA or NS (not suitable for HL-93) in Appendix C, C-11.'; }
+    else { r.min=cell[0]; if(cell[1]==null){ r.max=null; r.note='Corrugated steel 2 2/3 x 1/2 in (Appendix C, C-11): maximum cover listed as NS.'; } else { r.max=cell[1]; r.maxPlus=cell[1]>=100; r.note='Corrugated steel 2 2/3 x 1/2 in (Appendix C, C-11).'; } }
+  }
+  return r;
+}
+
+function calcCover(p){
+  const L=coverLimits(p.type,p.d,p.pav,p.cls,p.gage);
+  const flags=[];
+  const plastic=(p.type==='cpe'||p.type==='cpp'||p.type==='cpvc'||p.type==='srpe');
+  if(!L.found&&L.min==null) flags.push(['flag','No Appendix C value for this size and type. Check the plans or the Engineer of Record.']);
+  if(L.min!=null){
+    if(p.cov<L.min) flags.push(['bad','Cover '+fmt(p.cov,0)+' in is under the '+L.min+' in Appendix C minimum cover.']);
+    else flags.push(['ok','Cover '+fmt(p.cov,0)+' in meets the '+L.min+' in Appendix C minimum cover.']);
+  }
+  if(plastic&&p.pav==='flex'&&p.type!=='srpe') flags.push(['flag','The plastic pipe figure notes that unpaved areas have a minimum cover of 12 in. If this run is unpaved, 12 in may apply instead of the table value; confirm with the plans.']);
+  if(L.max!=null){
+    const covFt=p.cov/12;
+    if(covFt>L.max&&!L.maxPlus) flags.push(['bad','Cover '+fmt(covFt,1)+' ft is over the '+L.max+' ft Appendix C maximum cover.']);
+    else flags.push(['ok','Cover '+fmt(covFt,1)+' ft is within the '+L.max+(L.maxPlus?'+':'')+' ft Appendix C maximum cover.']);
+  }
+  if(p.util!=='none'){
+    const need=p.util==='acc'?0.5:1.0;
+    if(p.clr<need) flags.push(['bad','Clearance '+fmt(p.clr,1)+' ft is under the '+need+' ft minimum design clearance (DM 3.10.2(3)(a)).']);
+    else flags.push(['ok','Clearance '+fmt(p.clr,1)+' ft meets the '+need+' ft minimum design clearance (DM 3.10.2(3)(a)).']);
+    if(p.gas==='yes') flags.push(['flag','Gas lines and electric transmission lines must never come into direct contact with the storm drain (DM 3.10.2(3)(a)); the utility owner may require more clearance.']);
+  }
+  return {L,flags};
+}
+
+function calcField(p){
+  const flags=[];
+  const allow=Math.min(p.piece/16,1);
+  flags.push(['','Grade: lay pipe true to line and grade; departure from and return to plan alignment and grade must not exceed 1/16 in per foot of nominal pipe length, and not more than 1 in total. Pipe not in true alignment or that settles after laying is taken up and re-laid at no cost to the Department (430-4.1). Allowed for a piece '+fmt(p.piece,0)+' ft long: '+fmt(allow,3)+' in.']);
+  if(Number.isFinite(p.dep)){ if(p.dep>allow+1e-9) flags.push(['bad','Measured departure '+fmt(p.dep,3)+' in is over the '+fmt(allow,3)+' in allowed.']); else flags.push(['ok','Measured departure '+fmt(p.dep,3)+' in is within the '+fmt(allow,3)+' in allowed.']); }
+  flags.push(['','Do not lay pipe on blocks, timbers or other unyielding material unless the plans call for it (430-4.3). Bells upgrade, spigot fully entered (430-4.1).']);
+  flags.push(['','Geotextile jacket around all pipe joints and pipe-to-structure joints: at least 12 in past each side of the joint, at least 24 in wide, at least 24 in overlap (430-4.1, Standard Plans Indexes 425-001 and 430-001).']);
+  const jt=p.app==='side'?'Soil-tight (watertight to 2 psi)':'Water-tight (watertight to 5 psi unless the plans require more)';
+  flags.push(['','Joint standard, Table 430-1: '+jt+'.']);
+  if(Number.isFinite(p.defl)){ if(p.defl>=5) flags.push(['bad','Deflection '+fmt(p.defl,1)+'% is 5% or more: flexible or metal pipe deflected 5% or more of its certified mean diameter at final inspection is replaced at no cost to the Department (430-8.2, 430-9.3).']); else flags.push(['ok','Deflection '+fmt(p.defl,1)+'% is under the 5% limit (430-8.2, 430-9.3).']); }
+  else flags.push(['','Flexible and corrugated metal pipe deflected 5% or more at final inspection is replaced at no cost to the Department (430-8.2, 430-9.3).']);
+  let gapMax=null;
+  if(p.d<=18) gapMax=0.625; else if(p.d<=66) gapMax=0.875; else gapMax=1;
+  flags.push(['','Concrete pipe with rubber gasket joints: gap between sections not over 5/8 in for 12 to 18 in pipe, 7/8 in for 24 to 66 in, 1 in for 72 in and larger (430-7.2). For '+p.d+' in: '+fmt(gapMax,3)+' in.']);
+  if(Number.isFinite(p.gap)){ if(p.gap>gapMax+1e-9) flags.push(['bad','Measured joint gap '+fmt(p.gap,3)+' in is over '+fmt(gapMax,3)+' in.']); else flags.push(['ok','Measured joint gap '+fmt(p.gap,3)+' in is within '+fmt(gapMax,3)+' in.']); }
+  flags.push(['','Inspection: pipe under the roadway is inspected when backfill reaches 3 ft above the crown or when the stabilized subgrade is done; video and reports go to the Department before paving continues. Pipe 48 in or less: laser profile video with non-contact video micrometer; over 48 in: visual inspection summary with photos. Camera speed not over 30 ft per minute (430-4.8).']);
+  flags.push(['','Pipe taken out of service for good is filled with non-excavatable flowable fill (at least 350 lb of cementitious material per cubic yard, Section 121) and/or plugged with masonry plugs at least 8 in thick (430-4.5).']);
+  if(p.rr==='yes') flags.push(['flag','Under railroad tracks: notify the railroad company and the Engineer at least ten days before the pipe is placed (430-6.3); jacking details need Engineer and railroad approval first (430-6.4). Storm drains crossing railroad tracks have special clearance and strength requirements (DM 3.10.2(2)).']);
+  flags.push(['','Pay quantity for pipe laid by trenching is plan quantity, measured from the inside wall of the structure along the pipe centerline (430-11.1).']);
+  return flags;
+}
+
+function readAll(){
+  return {
+    use:$('s-use').value, d:+$('s-d').value, mat:$('s-mat').value, mode:$('s-mode').value,
+    len:num('s-len',0), up:num('s-up',0), dn:num('s-dn',0), pct:num('s-pct',0), q:num('s-q',NaN),
+    press:$('s-press').value, french:$('s-french').value,
+    type:$('c-type').value, pav:$('c-pav').value, cov:num('c-cov',0), cls:+$('c-class').value, gage:+$('c-gage').value,
+    util:$('c-util').value, clr:num('c-clr',0), gas:$('c-gas').value,
+    dep:num('f-dep',NaN), piece:num('f-piecelen',8), defl:num('f-defl',NaN), app:$('f-app').value, gap:num('f-gap',NaN), rr:$('f-rr').value
+  };
+}
+const list=fl=>'<ul>'+fl.map(f=>'<li>'+(f[0]?tag(f[0],f[0]==='ok'?'OK':f[0]==='bad'?'Check':'Note')+': ':'')+f[1]+'</li>').join('')+'</ul>';
+
+function render(){
+  const p=readAll();
+  $('s-up').disabled=$('s-dn').disabled=p.mode!=='inv';
+  $('s-pct').disabled=p.mode==='inv';
+  const h=calcHyd(p);
+  $('hyd-out').innerHTML='<p>Slope: <b>'+fmt(h.pct,3)+'%</b> ('+fmt(h.S,5)+' ft/ft). Invert drop over the run: <b>'+fmt(h.drop*12,2)+' in</b> ('+fmt(h.drop,2)+' ft).</p>'
+   +'<p>Manning n = '+h.n.toFixed(3)+'. Full-flow area '+fmt(h.A,2)+' sq ft. Full-flow velocity (estimate): <b>'+fmt(h.V)+' fps</b>. Full-flow capacity (estimate): <b>'+fmt(h.Q)+' cfs</b>'+(Number.isFinite(h.ratio)?'; design flow is '+fmt(h.ratio*100,0)+'% of that capacity':'')+'.</p>'
+   +'<p class="mut">Slope range that keeps full-flow velocity between 2.5 and 15 fps for this pipe (estimate): about '+fmt(h.sMin25,3)+'% to '+fmt(h.sMax15,2)+'%.</p>'
+   +(h.maxRun!=null?'<p>Longest run without a maintenance access structure: <b>'+h.maxRun+' ft</b> (DM 3.10.1).</p>':'')
+   +list(h.flags);
+  const c=calcCover(p);
+  $('cov-out').innerHTML='<p>'+esc(c.L.note)+' Minimum cover: <b>'+(c.L.min!=null?c.L.min+' in':'not listed')+'</b>. Maximum cover: <b>'+(c.L.max!=null?c.L.max+(c.L.maxPlus?'+':'')+' ft':'not listed')+'</b>.</p>'+list(c.flags);
+  const f=calcField(p);
+  $('fld-out').innerHTML=list(f);
+  $('sheet').value=buildSheet(p,h,c,f);
+}
+function strip(s){return String(s).replace(/<[^>]+>/g,'');}
+function buildSheet(p,h,c,f){
+  const L=[];
+  L.push('Bore411 storm drain run sheet (screening aid, not a drainage design)');
+  L.push('Pipe: '+p.d+' in, '+$('s-mat').options[$('s-mat').selectedIndex].text.replace(/ \(n.*$/,''));
+  L.push('Run length: '+fmt(p.len,0)+' ft; slope '+fmt(h.pct,3)+'%; invert drop '+fmt(h.drop,2)+' ft');
+  L.push('Manning n '+h.n.toFixed(3)+'; full-flow velocity '+fmt(h.V)+' fps; full-flow capacity '+fmt(h.Q)+' cfs (estimates)');
+  h.flags.forEach(x=>L.push('- '+(x[0]?({ok:'OK',bad:'CHECK',flag:'NOTE'}[x[0]])+': ':'')+strip(x[1])));
+  L.push('Cover: '+fmt(p.cov,0)+' in; Appendix C min '+(c.L.min!=null?c.L.min+' in':'n/a')+', max '+(c.L.max!=null?c.L.max+' ft':'n/a'));
+  c.flags.forEach(x=>L.push('- '+(x[0]?({ok:'OK',bad:'CHECK',flag:'NOTE'}[x[0]])+': ':'')+strip(x[1])));
+  L.push('FDOT 430 field checks:');
+  f.forEach(x=>L.push('- '+(x[0]?({ok:'OK',bad:'CHECK',flag:'NOTE'}[x[0]])+': ':'')+strip(x[1])));
+  L.push('Sources: FDOT Drainage Manual Jan 2026 (3.6, 3.10, App. C); FDOT Specs FY 2026-27 Sec. 430. Checked Dec 27, 2026. bore411.com/storm.html');
+  return L.join('\n');
+}
+
+document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',render);el.addEventListener('change',render);});
+$('btn-copy').addEventListener('click',()=>{
+  const t=$('sheet');
+  const done=()=>{$('copy-msg').textContent='Copied to clipboard.';setTimeout(()=>$('copy-msg').textContent='',3000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,()=>{t.select();document.execCommand('copy');done();});}
+  else{t.select();document.execCommand('copy');done();}
+});
+$('btn-print').addEventListener('click',()=>window.print());
+render();
+window.B411storm={fullFlow,slopeForV,calcHyd,coverLimits,calcCover,calcField,maxRun,manningN};
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'><\/script><!-- End Cloudflare Web Analytics -->
+</body></html>
