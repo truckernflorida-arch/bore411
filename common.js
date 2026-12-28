@@ -91,7 +91,19 @@ const FGS_FIELDS='REF_NUM,EVENT_DATE,TRUE_SINK,LATDD,LONGDD,SINLNGTH,SINWIDTH,SI
 function miles(a,b,c,d){const R=3958.8,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b),h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))}
 function fgsGet(params){const u=FGS+'?'+new URLSearchParams(Object.assign({f:'json'},params));return fetch(u).then(r=>{if(!r.ok)throw new Error('FGS '+r.status);return r.json()}).then(j=>{if(j.error)throw new Error('FGS '+(j.error.message||'error'));return j})}
 /* Reports within `radius` miles of a point, sorted by distance, plus database last-revised date. */
+/* Offline fallback (Dec 28, 2026): FDEP's ArcGIS server has returned HTTP 500 since at least Dec 27, 2026.
+   When the live query fails, use Bore411's copy of FDEP's official download of the same FGS database
+   (publicfiles.dep.state.fl.us/OTIS/GIS/data/FGS_SUBSIDENCE_INCIDENTS.zip, file dated Dec 19, 2026), saved as fgs-subsidence.json.
+   Same public fields only (no reporter/owner fields). Results are flagged snapshot:true so pages can label them. */
+const FGSSNAP='/fgs-subsidence.json';let fgsSnap=null;
+function sinkSnapshot(){fgsSnap=fgsSnap||fetch(FGSSNAP).then(r=>{if(!r.ok)throw new Error('snapshot '+r.status);return r.json()}).then(d=>{if(!d||!Array.isArray(d.rows))throw new Error('snapshot unreadable');return d}).catch(e=>{fgsSnap=null;throw e});return fgsSnap}
+function sinkFromSnapshot(lat,lon,radius,liveErr){return sinkSnapshot().then(d=>{const F=d.fields,ix=k=>F.indexOf(k),iR=ix('REF_NUM'),iE=ix('EVENT_DATE'),iT=ix('TRUE_SINK'),iA=ix('LATDD'),iO=ix('LONGDD'),iL=ix('SINLNGTH'),iW=ix('SINWIDTH'),iD=ix('SINDEPTH');
+  const R=d.rows.map(r=>({REF_NUM:r[iR],EVENT_DATE:r[iE],TRUE_SINK:r[iT],LATDD:r[iA],LONGDD:r[iO],SINLNGTH:r[iL],SINWIDTH:r[iW],SINDEPTH:r[iD]})).filter(a=>isFinite(a.LATDD)&&isFinite(a.LONGDD)).map(a=>Object.assign(a,{mi:miles(lat,lon,a.LATDD,a.LONGDD)})).filter(a=>a.mi<=radius+0.05).sort((x,y)=>x.mi-y.mi);
+  const ev=d.rows.map(r=>r[iE]).filter(x=>x!=null&&isFinite(x));const cnt=r=>R.filter(a=>a.mi<=r).length;
+  return {radius,reports:R,within:{1:cnt(1),3:cnt(3),5:cnt(5),[radius]:R.length},verified:R.filter(a=>a.TRUE_SINK==='Y').length,capped:false,revised:ev.length?Math.max(...ev):null,total:d.rows.length,snapshot:true,snapFile:d.fileModified||null,snapRetrieved:d.retrieved||null,liveErr:liveErr||null}})}
 function sinkAt(lat,lon,radius=10){lat=+lat;lon=+lon;if(!isFinite(lat)||!isFinite(lon)||lat<24||lat>31.1||lon<-87.7||lon>-79.8)return Promise.reject(new Error('Point is outside Florida'));
+ return sinkLive(lat,lon,radius).catch(e=>sinkFromSnapshot(lat,lon,radius,e&&e.message))}
+function sinkLive(lat,lon,radius){
  const geo={geometry:lon.toFixed(5)+','+lat.toFixed(5),geometryType:'esriGeometryPoint',inSR:'4326',spatialRel:'esriSpatialRelIntersects',distance:String(radius),units:'esriSRUnit_StatuteMile',where:'1=1'};
  return Promise.all([fgsGet(Object.assign({},geo,{outFields:FGS_FIELDS,returnGeometry:'false',resultRecordCount:'1000'})),
   fgsGet({where:'1=1',outStatistics:JSON.stringify([{statisticType:'max',onStatisticField:'EVENT_DATE',outStatisticFieldName:'m'},{statisticType:'count',onStatisticField:'OBJECTID',outStatisticFieldName:'n'}])}).catch(()=>null)])
