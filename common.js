@@ -224,20 +224,72 @@ ${sm&&sm.DESCRIPTION?`<tr><td>FGS description</td><td><details><summary>Read FGS
    Operator, phone, staff and manager fields are never requested. */
 const DEPC=FGSD+'/CLEANUP_SP/MapServer',DEPT=FGSD+'/DWM_STCM/MapServer/2/query',DEPB=FGSD+'/BROWNFIELD_AREAS/MapServer/0/query';
 const CCAT={PETRO:'Petroleum (storage tank discharge)',PFAS:'PFAS',OTHCU:'Waste cleanup',BROWN:'Brownfield site',FED:'Federal facility',SUPER:'Superfund (NPL)'};
+/* Saved-copy fallback (Dec 29, 2026): FDEP's official public downloads of its cleanup sites,
+   petroleum discharges, ERIC waste cleanup and brownfield areas. Loaded only when a live query fails.
+   Residential names and addresses, operator, phone and staff fields are not included. */
+let contamSnap=null;
+function contamSnapshot(){contamSnap=contamSnap||fetch('/fdep-contamination.json').then(r=>{if(!r.ok)throw new Error('saved contamination copy '+r.status);return r.json()}).then(d=>{
+ if(!d||!Array.isArray(d.rows)||!d.brownfields||!Array.isArray(d.brownfields.rows)||!Array.isArray(d.sources))throw new Error('saved contamination copy unreadable');
+ const val=(arr,i)=>i==null?null:arr[i],by=new Map();
+ d.sites=d.rows.map((r,i)=>{const doc=r[7]==null?null:d.docPrefix+'electronic-documents/'+(r[7]===true?r[0]:r[7])+'/facility!search';
+  const s={id:String(r[0]||''),db:val(d.dbs,r[1]),name:r[2],addr:[r[3],val(d.cities,r[4])].filter(Boolean).join(', '),status:val(d.status,r[5]),cats:r[6].map(c=>d.cats[c]),docs:doc,lat:r[8],lon:r[9],stage:val(d.stages,r[10])||undefined,since:r[11]};
+  if(!s.stage)delete s.stage;
+  if(s.since==null)delete s.since;
+  by.set(s.db+':'+s.id,s);return s});
+ d.by=by;
+ const sc=d.brownfields.scale;
+ d.bf=d.brownfields.rows.map(b=>{let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  const polys=b[2].map(p=>p.map(f=>{const a=new Float64Array(f.length);let x=0,y=0;for(let i=0;i<f.length;i+=2){x+=f[i];y+=f[i+1];a[i]=x/sc;a[i+1]=y/sc;if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return a}));
+  return {AREA_NAME:b[0],CITY:b[1],polys,box:[x0,y0,x1,y1]}});
+ return d}).catch(e=>{contamSnap=null;throw e});return contamSnap}
+function contamBrownfields(d,lat,lon){
+ const kx=69.09*Math.cos(lat*Math.PI/180),ky=69.09;
+ const X=kx>0?kx:ky,dx=.27/X,dy=.27/ky,at=[],near=[],namesAt=new Set(),namesNear=new Set();
+ for(const b of d.bf){const q=b.box;if(lon<q[0]-dx||lon>q[2]+dx||lat<q[1]-dy||lat>q[3]+dy)continue;
+  let inside=false,best=Infinity;
+  for(const p of b.polys){let inn=false;
+   for(const a of p){for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){
+    const ax=(a[j]-lon)*X,ay=(a[j+1]-lat)*ky,bx=(a[i]-lon)*X,by=(a[i+1]-lat)*ky;
+    if((a[i+1]>lat)!==(a[j+1]>lat)&&lon<(a[j]-a[i])*(lat-a[i+1])/(a[j+1]-a[i+1])+a[i])inn=!inn;
+    const vx=bx-ax,vy=by-ay,l=vx*vx+vy*vy,t=l?Math.max(0,Math.min(1,-(ax*vx+ay*vy)/l)):0,ex=ax+t*vx,ey=ay+t*vy,dd=ex*ex+ey*ey;
+    if(dd<best)best=dd}}
+   if(inn)inside=true}
+  const o={AREA_NAME:b.AREA_NAME,CITY:b.CITY},key=(b.AREA_NAME||'')+'|'+(b.CITY||'');
+  if(inside&&!namesAt.has(key)){at.push(o);namesAt.add(key)}
+  if((inside||Math.sqrt(best)<=.25)&&!namesNear.has(key)){near.push(o);namesNear.add(key)}}
+ return {at,near}}
+function contamFromSnapshot(d,lat,lon,mi,liveErr){
+ const rows=[];for(const s of d.sites){if(Math.abs(s.lat-lat)>(mi+.02)/68+.001)continue;const dist=miles(lat,lon,s.lat,s.lon);if(dist<=mi+.02){const o=Object.assign({},s,{mi:dist});delete o.lat;delete o.lon;rows.push(o)}}
+ rows.sort((a,b)=>a.mi-b.mi);const b=contamBrownfields(d,lat,lon);
+ return {mi,sites:rows,more:false,detail:{tanks:null,eric:null},bfAt:b.at,bfNear:b.near,bfErr:null,snapshot:true,snapSources:d.sources,snapRetrieved:d.retrieved,liveErr:liveErr||null}}
 function contamAt(lat,lon,mi=0.5){lat=+lat;lon=+lon;if(!inFL(lat,lon))return Promise.reject(new Error('Point is outside Florida'));
+ return contamLive(lat,lon,mi).then(c=>{
+  if(!c.detail.tanks&&!c.detail.eric&&!c.bfErr)return c;
+  return contamSnapshot().then(d=>{const used=[];
+   for(const db of ['STCM','ERIC']){const key=db==='STCM'?'tanks':'eric';if(!c.detail[key])continue;
+    for(const r of c.sites)if(r.db===db){const s=d.by.get(db+':'+r.id);if(s&&s.stage){r.stage=s.stage;if(s.since!=null)r.since=s.since}}
+    c.detail[key]=null;used.push(db==='STCM'?'petroleum cleanup stages':'waste cleanup stages')}
+   if(c.bfErr){const b=contamBrownfields(d,lat,lon);if(c.bfAt===null)c.bfAt=b.at;if(c.bfNear===null)c.bfNear=b.near;c.bfErr=null;used.push('brownfield areas')}
+   c.partialSnapshot=used;c.snapSources=d.sources;c.snapRetrieved=d.retrieved;return c}).catch(()=>c);
+ },e=>contamSnapshot().then(d=>contamFromSnapshot(d,lat,lon,mi,e&&e.message),()=>{throw e}))}
+function contamFetch(u){if(typeof AbortController==='undefined')return fetch(u);
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
+ return fetch(u,{signal:ctl.signal}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).finally(()=>clearTimeout(timer))}
+function contamAg(u,params,tag){return contamFetch(u+'?'+new URLSearchParams(Object.assign({f:'json',where:'1=1',returnGeometry:'false'},params))).then(j=>{if(j.error)throw new Error((j.error.message||'error'));return {rows:(j.features||[]).map(f=>f.attributes),more:!!j.exceededTransferLimit}}).catch(e=>{throw new Error(tag+' '+(e.name==='AbortError'?'timed out':e.message.replace(/^HTTP /,'')))})}
+function contamLive(lat,lon,mi=0.5){lat=+lat;lon=+lon;if(!inFL(lat,lon))return Promise.reject(new Error('Point is outside Florida'));
  const m=(mi*1609.344).toFixed(0),S=x=>x.catch(e=>({err:e.message}));
  const q=Object.assign(ptq(lat,lon,m),{outFields:'OBJECTID,BUSINESS_NAME,ADDRESS1,CITY,SOURCE_DATABASE_NAME,SOURCE_DATABASE_ID,CLCC_CLEANUP_CATEGORY_KEY,RSC2_REMEDIATION_STATUS_KEY,DOCUMENTS',returnGeometry:'true',outSR:'4326',resultRecordCount:'500'});
- const sites=fetch(DEPC+'/0/query?'+new URLSearchParams(Object.assign({f:'json',where:'1=1'},q))).then(r=>{if(!r.ok)throw new Error('FDEP '+r.status);return r.json()}).then(j=>{if(j.error)throw new Error('FDEP '+(j.error.message||'error'));
+ const sites=contamFetch(DEPC+'/0/query?'+new URLSearchParams(Object.assign({f:'json',where:'1=1'},q))).catch(e=>{throw new Error('FDEP '+(e.name==='AbortError'?'timed out':e.message.replace(/^HTTP /,'')))}).then(j=>{if(j.error)throw new Error('FDEP '+(j.error.message||'error'));if(!Array.isArray(j.features))throw new Error('FDEP unreadable response');
   const by={};for(const f of j.features||[]){const a=f.attributes,g=f.geometry;if(!g||!isFinite(g.x)||!isFinite(g.y))continue;const k=(a.SOURCE_DATABASE_NAME||'')+':'+(a.SOURCE_DATABASE_ID||a.OBJECTID);
    if(!by[k])by[k]={id:String(a.SOURCE_DATABASE_ID||''),db:a.SOURCE_DATABASE_NAME,name:a.BUSINESS_NAME,addr:[a.ADDRESS1,a.CITY].filter(Boolean).join(', '),status:a.RSC2_REMEDIATION_STATUS_KEY,docs:a.DOCUMENTS,cats:[],mi:miles(lat,lon,g.y,g.x)};
    const c=a.CLCC_CLEANUP_CATEGORY_KEY;if(c&&!by[k].cats.includes(c))by[k].cats.push(c)}
   return {rows:Object.values(by).filter(s=>s.mi<=mi+0.02).sort((x,y)=>x.mi-y.mi),more:!!j.exceededTransferLimit}});
  return sites.then(s=>{const pet=s.rows.filter(r=>r.db==='STCM'&&/^\d+$/.test(r.id)).slice(0,60).map(r=>r.id),er=s.rows.filter(r=>r.db==='ERIC'&&/^ERIC_\d+$/.test(r.id)).slice(0,60).map(r=>"'"+r.id+"'");
   return Promise.all([
-   pet.length?S(agsGet(DEPT,{where:'FACILITY_ID IN ('+pet.join(',')+')',outFields:'FACILITY_ID,DISCHARGE_DATE,GENERAL_CLEANUP_STATUS',resultRecordCount:'1000'},'FDEP tanks')):{rows:[]},
-   er.length?S(agsGet(DEPC+'/8/query',{where:'ERIC_ID IN ('+er.join(',')+')',outFields:'ERIC_ID,SITE_STATUS,SITE_PHASE_DSC',resultRecordCount:'200'},'FDEP ERIC')):{rows:[]},
-   S(agsGet(DEPB,Object.assign(ptq(lat,lon),{outFields:'AREA_NAME,CITY'}),'FDEP brownfields')),
-   S(agsGet(DEPB,Object.assign(ptq(lat,lon,(0.25*1609.344).toFixed(0)),{outFields:'AREA_NAME,CITY'}),'FDEP brownfields'))]).then(([pc,ec,b0,b1])=>{
+   pet.length?S(contamAg(DEPT,{where:'FACILITY_ID IN ('+pet.join(',')+')',outFields:'FACILITY_ID,DISCHARGE_DATE,GENERAL_CLEANUP_STATUS',resultRecordCount:'1000'},'FDEP tanks')):{rows:[]},
+   er.length?S(contamAg(DEPC+'/8/query',{where:'ERIC_ID IN ('+er.join(',')+')',outFields:'ERIC_ID,SITE_STATUS,SITE_PHASE_DSC',resultRecordCount:'200'},'FDEP ERIC')):{rows:[]},
+   S(contamAg(DEPB,Object.assign(ptq(lat,lon),{outFields:'AREA_NAME,CITY'}),'FDEP brownfields')),
+   S(contamAg(DEPB,Object.assign(ptq(lat,lon,(0.25*1609.344).toFixed(0)),{outFields:'AREA_NAME,CITY'}),'FDEP brownfields'))]).then(([pc,ec,b0,b1])=>{
    const P={},E={};for(const d of pc.rows||[]){const k=String(d.FACILITY_ID);(P[k]=P[k]||[]).push(d)}for(const e of ec.rows||[])E[e.ERIC_ID]=e;
    for(const r of s.rows){if(r.db==='STCM'&&P[r.id]){const open=P[r.id].filter(d=>d.GENERAL_CLEANUP_STATUS&&!/^(CLOSURE|NO CLEANUP REQUIRED)$/.test(d.GENERAL_CLEANUP_STATUS)),yrs=open.map(d=>d.DISCHARGE_DATE).filter(x=>x!=null).sort((a,b)=>a-b);
      r.stage=open.length?[...new Set(open.map(d=>d.GENERAL_CLEANUP_STATUS))].join(', ').toLowerCase()+(open.length>1?' ('+open.length+' open discharges)':''):'all listed discharges closed';r.since=yrs.length?new Date(yrs[0]).getUTCFullYear():null}
@@ -248,16 +300,24 @@ function contamHtml(lat,lon,lab){lat=+lat;lon=+lon;const day=new Date().toLocale
  const docOk=u=>u&&/^https:\/\/prodenv\.dep\.state\.fl\.us\/DepNexus\/public\//.test(u);
  return contamAt(lat,lon).then(c=>{const R=c.sites,n=f=>R.filter(s=>s.mi*FT<=f).length,top=R.slice(0,8),bfA=c.bfAt||[],bfN=c.bfNear||[];
   const close=R.filter(s=>s.mi*FT<=500).length;
-  return `<div class="tbl"><table><caption>FDEP cleanup sites near ${pt}</caption>
+  const saved=c.snapshot||!!c.partialSnapshot;
+  let notice='';
+  if(saved){const sm={};for(const x of c.snapSources||[])sm[x.name]=x;
+   const names={CLEANUP_SITES_SP:'cleanup sites',PCTS_DISCHARGES_SP:'petroleum discharges',ERIC_WASTE_CLEANUP_SP:'waste cleanup',BROWNFIELD_AREAS:'brownfield areas'};
+   const links=(c.snapSources||[]).map(x=>'<a href="'+esc(x.file)+'" target="_blank" rel="noopener">'+esc(names[x.name]||x.name)+'</a>'+' (file dated '+esc(fgsDate(Date.parse(x.fileModified+'T00:00:00Z'))||x.fileModified)+')');
+   const df=n=>sm[n]?(fgsDate(Date.parse(sm[n].fileModified+'T00:00:00Z'))||sm[n].fileModified):'date not recorded';
+   const title=c.snapshot?'Saved copy, not a live query (FDEP cleanup sites file dated '+df('CLEANUP_SITES_SP')+')':'Partly saved copy, not a fully live query';
+   notice='<p class="mut" style="font-size:.85rem"><b>'+title+'.</b> '+(c.snapshot?'FDEP\'s live map service did not answer, so this card uses':('Some live FDEP details did not load ('+esc(c.partialSnapshot.join(', '))+'), so those details use'))+' Bore411\'s copy of <a href="https://geodata.dep.state.fl.us/" target="_blank" rel="noopener">FDEP\'s official downloads</a>, retrieved '+esc(fgsDate(Date.parse(c.snapRetrieved+'T00:00:00Z'))||c.snapRetrieved)+': '+links.join('; ')+'. Changes after those dates are not included. Saved brownfield boundaries are simplified (about 5 m), so a point very close to a boundary may differ.</p>'}
+  return notice+`<div class="tbl"><table><caption>FDEP cleanup sites near ${pt}</caption>
 <tr><td>Within 500 ft</td><td><b>${close}</b></td></tr><tr><td>Within 1/4 mile</td><td><b>${n(1320)}</b></td></tr><tr><td>Within 1/2 mile</td><td><b>${R.length}${c.more?'+':''}</b></td></tr>
 <tr><td>Petroleum tank discharges (1/2 mi)</td><td>${R.filter(s=>s.cats.includes('PETRO')).length}</td></tr>
 <tr><td>Other waste cleanup, PFAS, brownfield, federal or Superfund (1/2 mi)</td><td>${R.filter(s=>s.cats.some(x=>x!=='PETRO')).length}</td></tr>
 <tr><td>Designated brownfield area</td><td>${c.bfAt===null?'<span class="mut">lookup failed</span>':bfA.length?'<b>Yes</b>: '+bfA.map(b=>esc(b.AREA_NAME)).join('; '):bfN.length?'Not at the point; within 1/4 mile: '+bfN.map(b=>esc(b.AREA_NAME)).join('; '):'None at the point or within 1/4 mile'}</td></tr>
 </table></div>`+
-  (top.length?`<p class="mut" style="margin:10px 0 4px">Nearest listed sites:</p><div class="tbl"><table><tr><th>Site</th><th>Distance</th><th>Type</th><th>Cleanup stage (FDEP)</th><th>FDEP file</th></tr>${top.map(s=>`<tr><td>${nm(s)}${s.addr&&!/residen/i.test(s.name||'')?'<div class="mut" style="font-size:.8rem">'+esc(s.addr)+'</div>':''}</td><td style="white-space:nowrap">${dist(s.mi)}</td><td>${s.cats.map(x=>esc(CCAT[x]||x)).join(', ')||'—'}</td><td>${s.stage?esc(s.stage.charAt(0).toUpperCase()+s.stage.slice(1)):esc(String(s.status||'—').toLowerCase())}${s.since?'<div class="mut" style="font-size:.8rem">oldest open discharge dated '+s.since+'</div>':''}</td><td>${docOk(s.docs)?'<a href="'+esc(s.docs)+'" target="_blank" rel="noopener">Documents</a>':'—'}</td></tr>`).join('')}</table></div>`:`<p class="mut" style="margin-top:8px">No open, active or on-hold FDEP cleanup sites listed within 1/2 mile.</p>`)+
+  (top.length?`<p class="mut" style="margin:10px 0 4px">Nearest listed sites:</p><div class="tbl"><table><tr><th>Site</th><th>Distance</th><th>Type</th><th>Cleanup stage (FDEP)</th><th>FDEP file</th></tr>${top.map(s=>`<tr><td>${nm(s)}${s.addr&&!/residen/i.test(s.name||'')?'<div class="mut" style="font-size:.8rem">'+esc(s.addr)+'</div>':''}</td><td style="white-space:nowrap">${dist(s.mi)}</td><td>${s.cats.map(x=>esc(CCAT[x]||x)).join(', ')||'—'}</td><td>${s.stage?esc(s.stage.charAt(0).toUpperCase()+s.stage.slice(1)):esc(String(s.status||'—').toLowerCase())}${s.since?'<div class="mut" style="font-size:.8rem">oldest open discharge dated '+s.since+'</div>':''}</td><td>${docOk(s.docs)?'<a href="'+esc(s.docs)+'" target="_blank" rel="noopener">Documents</a>':'—'}</td></tr>`).join('')}</table></div>`:`<p class="mut" style="margin-top:8px">${c.snapshot?"No open, active or on-hold FDEP cleanup sites in the saved copy within 1/2 mile.":"No open, active or on-hold FDEP cleanup sites listed within 1/2 mile."}</p>`)+
   (close?`<p style="margin:10px 0"><b>Listed cleanup site within 500 ft.</b> Before you price the job, ask the owner or engineer whether contaminated soil or groundwater is expected on the bore path, and who tests, hauls and disposes of drilling returns and spoil from it. If you hit contaminated soil on an FDOT right of way, the FDOT Utility Accommodation Manual (2017, §3.12) says to stop work immediately and notify FDOT.</p>`:'')+
   (c.detail.tanks||c.detail.eric?`<p class="mut" style="font-size:.8rem">Some cleanup-stage details did not load (${esc(c.detail.tanks||c.detail.eric)}).</p>`:'')+
-  `<p class="mut" style="font-size:.8rem">Live query ${esc(day)}. Sources: FDEP Division of Waste Management via <a href="https://geodata.dep.state.fl.us/" target="_blank" rel="noopener">FDEP Geospatial Open Data</a>: <a href="${DEPC}/0" target="_blank" rel="noopener">DEP Cleanup Sites</a> (the list behind FDEP's <a href="https://ca.dep.state.fl.us/mapdirect/?focus=contamlocator" target="_blank" rel="noopener">Contamination Locator Map</a>; open, active or on-hold sites only, closed sites are not listed), <a href="${FGSD}/DWM_STCM/MapServer/2" target="_blank" rel="noopener">Petroleum Contamination Monitoring discharges</a>, <a href="${DEPC}/8" target="_blank" rel="noopener">ERIC waste cleanup</a> and <a href="${FGSD}/BROWNFIELD_AREAS/MapServer/0" target="_blank" rel="noopener">Brownfield Areas</a>. "Documents" opens the site's public file in FDEP's document system. Distances are straight-line to the mapped site point (a point, not the extent of contamination). Cleanup standards: <a href="https://flrules.org/gateway/ChapterHome.asp?Chapter=62-780" target="_blank" rel="noopener">Ch. 62-780, F.A.C.</a> (Contaminated Site Cleanup Criteria). A site nearby does not mean contamination under your path, and no listing does not mean clean ground; the 500 ft flag is a Bore411 rule of thumb, not an FDEP or FDOT threshold.</p>`})
+  `<p class="mut" style="font-size:.8rem">${c.snapshot?"Saved-copy lookup "+esc(day)+"; dates of the source files are shown above.":c.partialSnapshot?"Live and saved-copy query "+esc(day)+".":"Live query "+esc(day)+"."} Screening-level only. Sources: FDEP Division of Waste Management via <a href="https://geodata.dep.state.fl.us/" target="_blank" rel="noopener">FDEP Geospatial Open Data</a>: <a href="${DEPC}/0" target="_blank" rel="noopener">DEP Cleanup Sites</a> (the list behind FDEP's <a href="https://ca.dep.state.fl.us/mapdirect/?focus=contamlocator" target="_blank" rel="noopener">Contamination Locator Map</a>; open, active or on-hold sites only, closed sites are not listed), <a href="${FGSD}/DWM_STCM/MapServer/2" target="_blank" rel="noopener">Petroleum Contamination Monitoring discharges</a>, <a href="${DEPC}/8" target="_blank" rel="noopener">ERIC waste cleanup</a> and <a href="${FGSD}/BROWNFIELD_AREAS/MapServer/0" target="_blank" rel="noopener">Brownfield Areas</a>. "Documents" opens the site's public file in FDEP's document system. Distances are straight-line to the mapped site point (a point, not the extent of contamination). Cleanup standards: <a href="https://flrules.org/gateway/ChapterHome.asp?Chapter=62-780" target="_blank" rel="noopener">Ch. 62-780, F.A.C.</a> (Contaminated Site Cleanup Criteria). A site nearby does not mean contamination under your path, and no listing does not mean clean ground; the 500 ft flag is a Bore411 rule of thumb, not an FDEP or FDOT threshold.</p>`})
  .catch(e=>'<p class="mut">FDEP contamination lookup failed ('+esc(e.message)+'). Try again later or see FDEP\'s <a href="https://ca.dep.state.fl.us/mapdirect/?focus=contamlocator" target="_blank" rel="noopener">Contamination Locator Map</a>.</p>')}
 /* County GIS map links (official county / state sites only). Checked 2026-11-01. blocked:true = site blocked our automated check (Cloudflare/firewall); link taken from the official site or search. Edit here only. */
 const GIS={
