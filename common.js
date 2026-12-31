@@ -181,7 +181,7 @@ function roadHtml(lat,lon,lab){lat=+lat;lon=+lon;const day=new Date().toLocaleDa
  .catch(e=>'<p class="mut">FDOT road lookup failed ('+esc(e.message)+'). Try again later or use the county GIS map.</p>')}
 /* ---- Florida Geological Survey geology at a point (FDEP open data ArcGIS REST, no key, browser CORS open). Checked 2026-11-20. ----
    FGS_PUBLIC/MapServer: 9 STATEMAP Geology (1:24,000), 6 Stratigraphic Geology (statewide), 0 Environmental Geology (rock & sediment), 5 Sinkhole Types (Map Series 110, 1985).
-   FGS_FAV_SINK_FORMATION/ImageServer: sinkhole favorability (Weights of Evidence), pixel value -> REL_FAV via rasterAttributeTable.
+   FGS_FAV_SINK_FORMATION/ImageServer: sinkhole favorability (Weights of Evidence), pixel value -> REL_FAV via rasterAttributeTable; saved raster fallback since Dec 31, 2026.
    FGS_WELLS/MapServer/0: FGS core & cuttings repository wells. Well names and owner/driller fields are never requested (names can be private people). */
 const FGSD='https://ags.dep.state.fl.us/arcgis/rest/services/OpenData',FGSP=FGSD+'/FGS_PUBLIC/MapServer',FAV=FGSD+'/FGS_FAV_SINK_FORMATION/ImageServer',FGW=FGSD+'/FGS_WELLS/MapServer/0/query';
 let favRat=null;
@@ -219,14 +219,55 @@ function geoSavedPoint(d,k,lat,lon){if(!d)return null;const l=d.layers[k];
    if((a[i+1]>lat)!==(a[j+1]>lat)&&lon<(a[j]-a[i])*(lat-a[i+1])/(a[j+1]-a[i+1])+a[i])inside=!inside}
   if(inside)return Object.assign({},l.attrs[p.a],{saved:true})}
  return null}
+/* Saved sinkhole favorability (Dec 31, 2026): FDEP's official FGS raster, unchanged 100 m cells.
+   Each row stores runs of model classes; identical rows share one entry. */
+const FAV_ABC='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+let favSaved=null;
+function favAlbers(lat,lon){
+ /* Forward Albers equal-area projection, NAD83(2011) / Florida GDL Albers (EPSG:6439). */
+ const rad=Math.PI/180,A=6378137,f=1/298.257222101,e2=f*(2-f),e=Math.sqrt(e2);
+ const q=ph=>{const z=Math.sin(ph);return (1-e2)*(z/(1-e2*z*z)-1/(2*e)*Math.log((1-e*z)/(1+e*z)))};
+ const m=ph=>Math.cos(ph)/Math.sqrt(1-e2*Math.pow(Math.sin(ph),2));
+ const p0=24*rad,p1=24*rad,p2=31.5*rad,m1=m(p1),m2=m(p2),q1=q(p1);
+ const n=(m1*m1-m2*m2)/(q(p2)-q1),C=m1*m1+n*q1;
+ const rho=ph=>A*Math.sqrt(C-n*q(ph))/n,r=rho(lat*rad),th=n*(lon+84)*rad;
+ return [400000+r*Math.sin(th),rho(p0)-r*Math.cos(th)];
+}
+function favSnapshot(){
+ if(!favSaved)favSaved=fetch('/fgs-sinkhole-favorability.json').then(r=>{if(!r.ok)throw new Error('saved sinkhole favorability copy '+r.status);return r.json()}).then(d=>{
+  if(!d||d.version!==1||d.crs!=='EPSG:6439'||!Array.isArray(d.rows)||!Array.isArray(d.index)||!Array.isArray(d.classes)||d.classes.length!==5||!d.source||!(d.width>0&&d.height>0&&d.cell>0)||!isFinite(d.x0)||!isFinite(d.y0))throw new Error('saved sinkhole favorability copy unreadable');
+  const index=[];
+  for(const r of d.index){if(!Array.isArray(r)||!Number.isInteger(r[0])||r[0]<-1||r[0]>=d.rows.length||!Number.isInteger(r[1])||r[1]<1||index.length+r[1]>d.height)throw new Error('saved sinkhole favorability copy unreadable');
+   for(let i=0;i<r[1];i++)index.push(r[0])}
+  if(index.length!==d.height)throw new Error('saved sinkhole favorability copy unreadable');
+  d.rowIndex=index;return d}).catch(e=>{favSaved=null;throw e});
+ return favSaved;
+}
+function favSavedPoint(d,lat,lon){
+ const xy=favAlbers(+lat.toFixed(5),+lon.toFixed(5)),col=Math.floor((xy[0]-d.x0)/d.cell),row=Math.floor((d.y0-xy[1])/d.cell);
+ if(col<0||row<0||col>=d.width||row>=d.height)return null;
+ const k=d.rowIndex[row];if(k<0)return null;
+ const s=d.rows[k];if(typeof s!=='string')throw new Error('saved sinkhole favorability copy unreadable');
+ let n=0,end=0,mult=1;
+ for(let i=0;i<s.length;i++){const v=FAV_ABC.indexOf(s[i]);if(v<0)throw new Error('saved sinkhole favorability copy unreadable');
+  n+=(v&31)*mult;
+  if(v>=32){mult*=32;continue}
+  end+=Math.floor(n/5)+1;const c=n%5;
+  if(col<end)return c?{cls:d.classes[c],saved:true}:null;
+  n=0;mult=1}
+ throw new Error('saved sinkhole favorability copy unreadable');
+}
 function geoAt(lat,lon,wellMi=3){lat=+lat;lon=+lon;if(!inFL(lat,lon))return Promise.reject(new Error('Point is outside Florida'));
  return geoLive(lat,lon,wellMi).then(g=>{const failed=['statemap','strat','env','type'].filter(k=>g[k]&&g[k].err);
-  if(!failed.length)return g;
-  return geoTile(lat,lon).then(d=>{
-   for(const k of failed)g[k]=geoSavedPoint(d,k,lat,lon);
-   g.saved=failed;
-   g.savedSources=d?d.sources:GEO_SOURCES;
-   return g}).catch(()=>g)})}
+  const poly=failed.length?geoTile(lat,lon).then(d=>{
+   const values={};for(const k of failed)values[k]=geoSavedPoint(d,k,lat,lon);
+   for(const k of failed)g[k]=values[k];
+   g.saved=failed.slice();
+   g.savedSources=d?d.sources:GEO_SOURCES}).catch(()=>{}):Promise.resolve();
+  const fav=g.fav&&g.fav.err?favSnapshot().then(d=>({ok:true,d,v:favSavedPoint(d,lat,lon)})).catch(()=>({ok:false})):Promise.resolve(null);
+  return Promise.all([poly,fav]).then(([,f])=>{
+   if(f&&f.ok){g.fav=f.v;g.saved=(g.saved||[]).concat('fav');g.savedSources=Object.assign({},g.savedSources||GEO_SOURCES,{fav:f.d.source})}
+   return g})})}
 const ROCK=/limestone|dolostone|dolomite|dolomitic|chert/i;
 function geoHtml(lat,lon,lab){lat=+lat;lon=+lon;const day=new Date().toLocaleDateString('en-US'),pt=esc(lab)+' ('+lat.toFixed(4)+', '+lon.toFixed(4)+')',cap=s=>s?esc(String(s).toLowerCase().replace(/^./,c=>c.toUpperCase())):'—',bad=x=>x&&x.err;
  return geoAt(lat,lon).then(g=>{const sm=bad(g.statemap)?null:g.statemap,st=bad(g.strat)?null:g.strat,env=bad(g.env)?null:g.env,ty=bad(g.type)?null:g.type,fav=bad(g.fav)?null:g.fav,w=bad(g.wells)?null:g.wells;
@@ -235,8 +276,8 @@ function geoHtml(lat,lon,lab){lat=+lat;lon=+lon;const day=new Date().toLocaleDat
   const df=v=>fgsDate(Date.parse(v+'T00:00:00Z'))||v;
   const unavailable=(x)=>bad(x)?'<span class="mut">Temporarily unavailable ('+esc(x.err)+')</span>':null;
   const allSaved=['statemap','strat','env','type','fav','wells'].every(k=>isSaved(k)||bad(g[k]));
-  const notice=saved.length?'<p style="margin:0 0 10px"><b>'+(allSaved?'Saved copy, not a live query.':'Partly saved copy, not a fully live query.')+'</b> One or more FDEP live queries did not answer. Saved data: '+saved.map(k=>{const x=g.savedSources[k];return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+'</a> (file dated '+esc(df(x.fileDate))+', retrieved '+esc(df(x.retrieved))+')'}).join('; ')+'. Saved map boundaries are simplified to about 50 meters (about 15 meters for near-surface rock and sediment), so the mapped unit can differ near a boundary. Screening-level, not a geotechnical report.</p>':'';
-  const unit=sm?esc(sm.NAME):st?esc(st.GEOLOGICUNITNAME)+(st.GEOLOGICUNITCODE?' <span class="mut">('+esc(st.GEOLOGICUNITCODE)+')</span>':''):'',lith=(sm&&sm.LITHOLOGY)||((sm&&saved.length)?'':((st&&st.LITHOLOGY)||'')),age=(sm&&sm.GEOLOGIC_HISTORY)||((sm&&saved.length)?'':((st&&st.GEOLOGICHISTORY)||''));
+  const notice=saved.length?'<p style="margin:0 0 10px"><b>'+(allSaved?'Saved copy, not a live query.':'Partly saved copy, not a fully live query.')+'</b> One or more FDEP live queries did not answer. Saved data: '+saved.map(k=>{const x=g.savedSources[k];return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+'</a> (file dated '+esc(df(x.fileDate))+', retrieved '+esc(df(x.retrieved))+')'}).join('; ')+'. '+(saved.some(k=>k!=='fav')?'Saved map boundaries are simplified to about 50 meters (about 15 meters for near-surface rock and sediment), so the mapped unit can differ near a boundary. ':'')+(isSaved('fav')?'Sinkhole favorability uses the original 100-meter FGS grid cells; it is a regional model, not a prediction that a sinkhole will open. ':'')+'Screening-level, not a geotechnical report.</p>':'';
+  const unit=sm?esc(sm.NAME):st?esc(st.GEOLOGICUNITNAME)+(st.GEOLOGICUNITCODE?' <span class="mut">('+esc(st.GEOLOGICUNITCODE)+')</span>':''):'',lith=(sm&&sm.LITHOLOGY)||((sm&&saved.some(k=>k!=='fav'))?'':((st&&st.LITHOLOGY)||'')),age=(sm&&sm.GEOLOGIC_HISTORY)||((sm&&saved.some(k=>k!=='fav'))?'':((st&&st.GEOLOGICHISTORY)||''));
   const rock=ROCK.test(lith)||(env&&/LIMESTONE|DOLOMITE/.test(env.CATEGORY||''));
   const und=sm&&/^(Qu|Qbd)\b|undifferentiated/i.test(sm.NAME||'');
   const wl=w?w.rows.filter(a=>a.FGS_LITHOLOG_AVAIL==='Y'||a.DRILLERS_LOG_AVAIL==='Y'||a.HYDROGEOLOGIST_LOG_AVAIL==='Y'||a.FIELD_LITHOLOGY_AVAIL==='Y'):[];
@@ -248,7 +289,7 @@ function geoHtml(lat,lon,lab){lat=+lat;lon=+lon;const day=new Date().toLocaleDat
 ${sm&&sm.DESCRIPTION?`<tr><td>FGS description</td><td><details><summary>Read FGS unit description</summary><p style="font-size:.85rem;margin:6px 0">${esc(sm.DESCRIPTION)}</p></details></td></tr>`:''}
 <tr><td>Near-surface rock &amp; sediment</td><td>${env?cap(env.CATEGORY):(unavailable(g.env)||'—')} <span class="mut" style="font-size:.8rem">(FGS environmental geology, statewide)</span></td></tr>
 <tr><td>Sinkhole type area</td><td>${ty?'<b>'+esc(ty.AREA_DESC)+'</b>: '+esc(ty.DESC_1||'')+(ty.DESC_2?'<div class="mut" style="font-size:.85rem">'+esc(ty.DESC_2)+'</div>':''):(unavailable(g.type)||'—')}</td></tr>
-<tr><td>Geology favorable to sinkhole formation</td><td>${fav?'<b>'+esc(fav.cls)+'</b> <span class="mut" style="font-size:.8rem">(FGS model class, 4 classes from least to most favorable)</span>':bad(g.fav)?'<span class="mut">Temporarily unavailable ('+esc(String(g.fav.err).replace(/Failed to fetch/,'FDEP did not answer'))+'); not included in the saved copy</span>':'—'}</td></tr>
+<tr><td>Geology favorable to sinkhole formation</td><td>${fav?'<b>'+esc(fav.cls)+'</b> <span class="mut" style="font-size:.8rem">(FGS model class, 4 classes from least to most favorable)</span>'+(isSaved('fav')?' <span class="mut" style="font-size:.8rem">[saved copy, file dated '+esc(df(g.savedSources.fav.fileDate))+']</span>':''):bad(g.fav)?'<span class="mut">Temporarily unavailable ('+esc(String(g.fav.err).replace(/Failed to fetch/,'FDEP did not answer'))+'); the saved copy could not be read either</span>':isSaved('fav')?'No sinkhole favorability class mapped here (saved copy)':'—'}</td></tr>
 </table></div>`+
   (rock?`<p style="margin:10px 0"><b>Mapped rock in the near-surface unit.</b> FGS maps limestone, dolostone or chert in the unit or near-surface sediment here. Ask the owner for soil borings or a geotechnical report, and price the chance of rock tooling and slower production, before you lock in a per-foot price.</p>`:'')+
   (und?`<p class="mut" style="font-size:.85rem">FGS maps undifferentiated sediments where more than 20 ft of them cover the first recognizable unit, so a typical shallow bore here may stay in sand and clay; borings still govern.</p>`:'')+
