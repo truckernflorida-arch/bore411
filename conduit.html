@@ -1,0 +1,359 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electric &amp; telecom conduit planner: material takeoff, FDOT pay length, bends &amp; boxes — Bore411</title><meta name="description" content="Free Florida electric and fiber conduit planner: compare FDOT pay length with actual conduit material, and check conduit material, size, bends, bend radius, box spacing, locate wire, fiber slack and cover under FDOT Sections 630, 633 and 635.">
+<link rel="canonical" href="https://bore411.com/conduit.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bore411"><meta property="og:title" content="Electric &amp; telecom conduit planner: material takeoff, FDOT pay length, bends &amp; boxes — Bore411"><meta property="og:description" content="Free Florida electric and fiber conduit planner: compare FDOT pay length with actual conduit material, and check conduit material, size, bends, bend radius, box spacing, locate wire, fiber slack and cover under FDOT Sections 630, 633 and 635."><meta property="og:url" content="https://bore411.com/conduit.html"><meta property="og:image" content="https://bore411.com/images/hero-hdd-rig-v3.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<style>.flag{color:#ffd100;font-weight:700}.ok{color:#7ed957;font-weight:700}.bad{color:#ff6b6b;font-weight:700}.res p{margin:6px 0}.res ul{margin:6px 0;padding-left:20px}.res li{margin:4px 0}
+.fields label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}.row2{display:grid;gap:8px;grid-template-columns:1fr 1fr}.row3{display:grid;gap:8px;grid-template-columns:1fr 1fr 1fr}
+.btns button{background:var(--panel);color:var(--txt);border:1px solid var(--or);border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 8px 0 0;font-size:.95rem}
+.btns button.sec{border-color:var(--line);font-weight:600}
+table.lg{border-collapse:collapse;width:100%;font-size:.9rem}table.lg td,table.lg th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+#sheet{width:100%;min-height:280px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;white-space:pre}
+@media (max-width:600px){.row2,.row3{grid-template-columns:1fr}}
+@media print{.apwa,header.top,footer,.btns,.warn,.no-print{display:none!important}input,select,textarea{border:1px solid #999;color:#000;background:#fff}body{background:#fff;color:#000}.card{border:1px solid #999;background:#fff;color:#000}.ok,.flag,.bad{color:#000}}
+section.card{padding:16px;margin:18px 0;border:1px solid var(--line)}section.card h2{font-size:1.4rem;margin:0 0 12px}
+.kicker{color:var(--or);font-weight:700;font-size:.85rem;text-transform:uppercase}main h1{line-height:1.15}
+.run{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}.run h3{font-size:1.15rem}
+.tbl{position:relative;overflow-x:auto;margin:12px 0}.tbl table{min-width:280px}
+[hidden]{display:none!important}.run>.row3>div{display:flex;flex-direction:column;justify-content:space-between}.run .big{font-size:1.2rem;margin-top:14px}
+#sheet{color:var(--txt)}a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #ffd100;outline-offset:2px}
+@media print{section.card,.run{break-inside:auto}.run{border-color:#999}body,.card,.mut,th{color:#000!important}a{color:#000}}
+</style></head><body>
+<div class="apwa" aria-hidden="true"><i style="background:#e4002b"></i><i style="background:#ffd100"></i><i style="background:#ff6a13"></i><i style="background:#0072ce"></i><i style="background:#a05eb5"></i><i style="background:#43b02a"></i><i style="background:#fff"></i><i style="background:#ff69b4"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="/" style="text-decoration:none;color:var(--txt)">BORE<b>411</b></a><nav class="links"><a href="/#leads">Leads</a><a href="/tools.html">811 calculator</a><a href="/marks.html">Marks &amp; cover</a><a href="/calc.html">Bore calculators</a><a href="/permits.html">ROW permits</a><a href="/licenses.html">Licensing</a><a href="/benchmarks.html">Price benchmarks</a><a href="/rigs.html">Rig sizes</a><a href="/crews.html">Crews</a><a href="/equipment.html">Equipment</a><a href="/#alerts">Get alerts</a></nav></header>
+<main>
+<div class="kicker">FDOT Sections 630, 633 &amp; 635 (FY 2026-27)</div>
+<h1>Electric &amp; telecom conduit planner: material takeoff, FDOT pay length, bends &amp; boxes</h1>
+<p class="mut">For directional bores and trenches carrying lighting, signal, electrical or fiber conduit. Add each run between two termination points. The planner separates the conduit you need to buy from the length FDOT pays for, and checks material, size, bends, bend radius and box spacing.</p>
+<div class="warn"><b>Screening &amp; field-planning aid only — not a design.</b> All takeoff quantities are estimates. The contract, plans, special provisions and the Engineer govern. City, county and private fiber or power jobs can have different requirements.</div>
+
+<section class="card fields">
+<h2>1. Conduit runs</h2>
+<p class="mut">Measure the pay length as the straight horizontal distance between centers of pull boxes, cabinets or poles. Enter the actual path length, including curves and vertical drops, if you have it. Nothing you enter leaves your browser.</p>
+<div id="runs"></div>
+<div class="btns"><button type="button" id="add">+ Add a run</button><button type="button" class="sec" id="sample">Load example runs</button><button type="button" class="sec" id="clear">Clear all</button></div>
+<p id="runmsg" class="mut" role="status"></p>
+</section>
+
+<section class="card">
+<h2>2. Job takeoff: pay length vs. material</h2>
+<div id="summary" class="res" aria-live="polite"></div>
+<div class="fields">
+<p class="mut">Count each box once for the whole job, even if several runs meet there. Leave a box count empty if it is zero.</p>
+<div class="row3">
+<div><label for="b-wire">Boxes with fiber locate wire</label><input id="b-wire" type="number" min="0" step="1" inputmode="numeric"></div>
+<div><label for="b-pull">Pull boxes storing fiber cable</label><input id="b-pull" type="number" min="0" step="1" inputmode="numeric"></div>
+<div><label for="b-back">Fiber backbone splice boxes</label><input id="b-back" type="number" min="0" step="1" inputmode="numeric"></div>
+<div><label for="b-drop">Fiber drop cable splice boxes</label><input id="b-drop" type="number" min="0" step="1" inputmode="numeric"></div>
+<div><label for="fiberlen">Fiber cable path length, without storage (ft, optional)</label><input id="fiberlen" type="number" min="0" step="any" inputmode="decimal"></div>
+</div>
+</div>
+<div id="fiberout" class="res" aria-live="polite"></div>
+</section>
+
+<section class="card fields">
+<h2>3. Cover &amp; utility crossing check</h2>
+<p class="mut">FDOT Standard Plans Index 630-001 covers signing, lighting and signalization conduit. For ITS conduit, the index points to FDOT Design Manual 233; these cover values are not applied to ITS here. Directional bores must also meet Section 555.</p>
+<div class="row3">
+<div><label for="c-place">Placement</label><select id="c-place"><option value="">Choose placement</option><option value="side">Roadside, outside a traveled lane</option><option value="road">Under a street or existing pavement</option><option value="its">ITS conduit</option></select></div>
+<div><label for="c-cover">Cover over top of conduit (in)</label><input id="c-cover" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="c-clear">Vertical clearance at utility crossing (in, optional)</label><input id="c-clear" type="number" min="0" step="any" inputmode="decimal"></div>
+</div>
+<div id="coverout" class="res" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>4. Copy, download or print the takeoff</h2>
+<label for="job">Job name (optional)</label><input id="job" type="text" maxlength="120" autocomplete="off">
+<div class="fields"><label for="sheet">Takeoff sheet</label><textarea id="sheet" readonly spellcheck="false"></textarea></div>
+<div class="btns"><button type="button" id="copy">Copy takeoff</button><button type="button" class="sec" id="download">Download text</button><button type="button" class="sec" id="print">Print</button></div>
+<p id="copymsg" class="mut" role="status"></p>
+</section>
+
+<section class="card">
+<h2>5. Field checklist</h2>
+<ul>
+<li>Call Sunshine 811 and verify positive responses before digging. Locate and mark existing FDOT fiber optic facilities before subsurface work (633-5).</li>
+<li>Directional bore: follow Section 555. Jack and bore: follow Section 556 (630-3.1).</li>
+<li>Install a No. 12 AWG pull wire or polypropylene cord through the full length of every conduit, with at least 24 inches accessible at each termination (630-3.1).</li>
+<li>Keep water, dirt and sand out of the conduit. Use bushings or adapters where conduit enters a box unless the enclosure protects the cable itself. Seal conduit ends after wiring (630-3.1, 630-3.5).</li>
+<li>Change from underground to aboveground at least 6 inches below finished grade. Connect new underground conduit to existing underground conduit with a pull box (630-3.1, 630-3.5).</li>
+<li>Fiber locate wire: at least No. 12 AWG copper, orange polyethylene insulation at least 45 mil thick. Do not install it in a conduit with fiber optic cable, and do not run it into field cabinets. Leave at least 10 ft coiled in each pull or splice box. Do continuity and insulation resistance tests and give the results to the Engineer (630-2.2, 630-3.9).</li>
+<li>Include warning tape with all trenched conduit. Tape is 3 inches wide, 6 mil thick, in the APWA color (630-2.4, 630-3.1).</li>
+<li>Power and communication cables do not share a box unless the plans show otherwise (635-3.1). ITS power cables go in separate conduits and pull boxes from communications cables (FDM 233.3.7).</li>
+<li>New fiber optic route markers: 1 ft offset from the conduit, no more than 500 ft apart, at the center of each run between pull or splice boxes, on both sides of roadway and water crossings, and at gates next to a fence line. New markers have no separate payment (630-3.10, 630-5).</li>
+<li>Trench: no more than 250 ft open at a time where construction is subject to vehicular or pedestrian traffic (Index 630-001, sheet 1).</li>
+</ul>
+<p>Related tools: <a href="/tools.html">811 dig dates</a> · <a href="/fdot-bore.html">FDOT Section 555 bore desk</a> · <a href="/calc.html">Bore calculators</a> · <a href="/fusion.html">HDPE fusion</a> · <a href="/cablepull.html">Cable &amp; fiber pull tension</a> · <a href="/quote.html">Quote builder</a></p>
+</section>
+
+<section class="card">
+<h2>6. How the estimates are figured</h2>
+<ul>
+<li><b>Pay quantity:</b> underground conduit is paid by horizontal center-to-center length, regardless of the number of conduits in the same trench or bore. Sweeps and vertical distances get no allowance (630-4). Under existing turf, payment is open trench. Under existing pavement, or partly under turf and partly under pavement, the whole run is directional bore; pavement is open trench only if specifically identified as open trench. Jack and bore is paid as jack and bore (630-5). No payment adjustment is made if the contractor chooses an approved alternative method.</li>
+<li><b>Conduit material:</b> number of conduits × (actual path length + your extra allowance per conduit). If actual path length is empty, the horizontal length is used only as a lower estimate.</li>
+<li><b>Pull cord:</b> number of conduits × (path length + 24 inches at each of two ends) (630-3.1).</li>
+<li><b>Bends:</b> no more than 270 degrees total between terminations, including termination bends, without a pull box. Enter one run per segment between boxes (630-3.1).</li>
+<li><b>Box spacing:</b> 500 ft maximum for electrical applications, 1,760 ft maximum for metropolitan fiber, and approximately 2,500 ft for rural fiber on continuous straight conduit with no splice required (635-3.1.1). Boxes are also required at other locations, including major junctions, crossings and tunnels.</li>
+<li><b>Bend radius:</b> Table 630-2 gives the minimum elbow centerline radius. Fiber optic cable needs a minimum bend radius of 20 times the cable diameter (630-3.1.1, 630-3.8).</li>
+<li><b>Fiber storage:</b> 50 ft in each pull box; 200 ft of backbone cable in a splice box (100 ft each side of the splice) or as shown in the plans; at least 100 ft of drop cable in a splice box or as shown in the plans (633-3.1.4).</li>
+</ul>
+<div class="tbl"><table><caption>Minimum elbow centerline radius, FDOT Table 630-2</caption><thead><tr><th scope="col">Conduit size (in)</th><th scope="col">Radius (in)</th></tr></thead><tbody id="elbows"></tbody></table></div>
+</section>
+
+<section class="card">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.fdot.gov/programmanagement/implemented/specbooks/default.shtm" target="_blank" rel="noopener">FDOT Standard Specifications for Road and Bridge Construction, FY 2026-27</a>, Sections 630, 633 and 635.</li>
+<li><a href="https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/630-001.pdf" target="_blank" rel="noopener">FDOT Standard Plans FY 2026-27, Index 630-001</a>, Conduit Installation Details.</li>
+<li><a href="https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/spi/spi-630-001.pdf" target="_blank" rel="noopener">FDOT Standard Plans Instructions FY 2026-27, Index 630-001</a>.</li>
+<li><a href="https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm233its.pdf" target="_blank" rel="noopener">FDOT Design Manual, Section 233</a> (January 1, 2026).</li>
+</ul>
+<p class="mut">Checked January 1, 2027. Confirm which specification edition your contract uses.</p>
+</section>
+</main>
+<footer><div class="wrap">Leads link to original sources; verify details with the issuing agency. Bore411 is not affiliated with listed agencies or sources. Bore411 is a free information board: it does not bid work, take a percentage of any job, or hold or share contractor licenses.<br>Photos on this site are illustrative AI-generated images, not real Bore411 jobs or crews.<br>&copy; 2026 Bore411</div></footer></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const PVC=['pvc40','pvc80'];
+const MAT={
+ pvc40:'PVC Schedule 40',pvc80:'PVC Schedule 80',
+ h11:'HDPE SDR 9–11',h135:'HDPE SDR 13.5',h40:'HDPE Schedule 40',h80:'HDPE Schedule 80',
+ rgs:'Rigid galvanized metal',ral:'Rigid aluminum'
+};
+const SIGNAL=['h11',...PVC];
+const USE={
+ light:{name:'Lighting or irrigation electrical, in earth',ok:['h11','h135',...PVC],kind:'elec'},
+ lightc:{name:'Lighting electrical, in concrete',ok:['h11','h135',...PVC,'rgs'],kind:'elec'},
+ itse:{name:'ITS electrical, in earth',ok:['h11','h135','h80','h40',...PVC],kind:'elec'},
+ signal:{name:'ITS or traffic control signal, in earth or concrete (not fiber optics)',ok:SIGNAL,kind:'elec'},
+ power:{name:'Underground electrical power service',ok:['rgs','ral'],kind:'elec'},
+ fr:{name:'Fiber optic, rural area',ok:SIGNAL,kind:'rural',fiber:true},
+ fm:{name:'Fiber optic, metropolitan area',ok:SIGNAL,kind:'metro',fiber:true},
+ br:{name:'Blown fiber optic, not limited access, rural area',ok:SIGNAL,kind:'rural',fiber:true,blown:true},
+ bm:{name:'Blown fiber optic, not limited access, metropolitan area',ok:SIGNAL,kind:'metro',fiber:true,blown:true},
+ lr:{name:'Blown fiber optic, limited access, rural area',ok:['h11'],kind:'rural',fiber:true,blown:true},
+ lm:{name:'Blown fiber optic, limited access, metropolitan area',ok:['h11'],kind:'metro',fiber:true,blown:true}
+};
+const PAY={
+ turf:'Open trench',pave:'Directional bore',mixed:'Directional bore',
+ specified:'Open trench',jack:'Jack and bore'
+};
+const PAYIN={
+ turf:'Existing turf',pave:'Existing pavement',mixed:'Existing turf and pavement',
+ specified:'Existing pavement, plans specifically identify open trench',jack:'Jack and bore (contract)'
+};
+const RAD={'0.5':4,'0.75':4.5,'1':5.5,'1.25':7.25,'1.5':8.25,'2':9.5,'2.5':10.5,'3':13,'3.5':15,'4':16,'5':24,'6':30};
+const sizeName=s=>({'0.5':'1/2','0.75':'3/4','1.25':'1-1/4','1.5':'1-1/2','2.5':'2-1/2','3.5':'3-1/2'}[s]||s);
+function num(v,label,opt={}){
+ if(v===undefined||v===null||String(v).trim()===''){if(opt.optional)return null;throw new Error(label+' is required.');}
+ const n=Number(v);
+ if(!Number.isFinite(n)||n<0)throw new Error(label+' must be zero or a positive number.');
+ if(opt.positive&&n<=0)throw new Error(label+' must be greater than zero.');
+ if(opt.integer&&!Number.isInteger(n))throw new Error(label+' must be a whole number.');
+ if(n>1000000)throw new Error(label+' is too large for this planner.');
+ return n;
+}
+const F=n=>Number(n.toFixed(2)).toLocaleString('en-US',{maximumFractionDigits:2});
+function calc(r,i){
+ const u=USE[r.use];
+ if(!u)throw new Error('Choose the conduit use.');
+ if(!MAT[r.mat])throw new Error('Choose the conduit material.');
+ if(!Object.prototype.hasOwnProperty.call(RAD,r.size))throw new Error('Choose the conduit size.');
+ if(!PAY[r.surface])throw new Error('Choose the surface or contract installation.');
+ const h=num(r.h,'Horizontal pay length',{positive:true});
+ const count=num(r.count,'Number of conduits',{positive:true,integer:true});
+ if(count>100)throw new Error('Number of conduits must be 100 or fewer.');
+ const actual=num(r.actual,'Actual path length',{optional:true,positive:true});
+ const extra=num(r.extra,'Extra allowance',{optional:true})||0;
+ const bends=num(r.bends,'Total bends',{optional:true});
+ const radius=num(r.radius,'Smallest bend radius',{optional:true,positive:true});
+ const fiber=u.fiber?num(r.fiber,'Fiber cable outside diameter',{optional:true,positive:true}):null;
+ if(actual!==null&&actual<h)throw new Error('Actual path length cannot be shorter than the straight horizontal length.');
+ const path=actual===null?h:actual;
+ const checks=[];
+ const add=(level,text)=>checks.push({level,text});
+ if(u.ok.includes(r.mat))add('ok',MAT[r.mat]+' is listed for this use (630-3.1).');
+ else add('bad',MAT[r.mat]+' is not among the materials used here for this application. Listed options: '+u.ok.map(k=>MAT[k]).join(', ')+' (630-3.1). Confirm with the plans.');
+ let minSize=2;
+ if(u.blown)minSize=1.25;
+ if(r.service==='yes'&&(r.use==='power'||r.use==='signal'))add('flag','Traffic signal electrical service conduit: the minimum size is set by the local maintaining agency and the electrical service provider (630-3.2).');
+ else if(+r.size<minSize)add('bad',sizeName(r.size)+' in conduit is below the '+sizeName(String(minSize))+' in minimum, unless the contract documents show otherwise (630-3.2).');
+ else add('ok',sizeName(r.size)+' in conduit meets the '+sizeName(String(minSize))+' in minimum size; still check cable fill and the plans (630-3.2).');
+ if(bends===null)add('flag','Enter total bends, including termination bends, to check the 270° limit.');
+ else if(bends>270)add('bad',F(bends)+'° of bends exceeds 270°. Add a pull box and enter each segment between boxes as its own run (630-3.1).');
+ else add('ok',F(bends)+'° of bends is within the 270° limit (630-3.1).');
+ let need=RAD[r.size];
+ if(fiber!==null)need=Math.max(need,20*fiber);
+ if(u.fiber&&fiber===null)add('flag','Enter the fiber cable outside diameter to check the fiber bend radius (20 × cable diameter, 630-3.1.1).');
+ if(radius===null)add('flag','Minimum bend radius: '+F(need)+' in. Enter your smallest bend radius to check it.');
+ else if(radius<need)add('bad','Smallest bend radius '+F(radius)+' in is below '+F(need)+' in (630-3.1.1, Table 630-2).');
+ else add('ok','Smallest bend radius '+F(radius)+' in meets the '+F(need)+' in minimum.');
+ const limit=u.kind==='elec'?500:u.kind==='metro'?1760:2500;
+ if(h>limit){
+   const segments=Math.ceil(h/limit);
+   if(u.kind==='rural')add('flag',F(h)+' ft is longer than the approximate 2,500 ft rural fiber spacing. Review box placement against the plans (635-3.1.1).');
+   else add('bad',F(h)+' ft exceeds the '+F(limit)+' ft box spacing. At least '+segments+' equal segments of '+F(h/segments)+' ft would meet the spacing limit; add boxes only as approved in the plans (635-3.1.1).');
+ }else add('ok',F(h)+' ft run: '+(u.kind==='rural'?'rural fiber spacing is approximately ':'maximum box spacing is ')+F(limit)+' ft (635-3.1.1).');
+ if(r.use==='lightc')add('flag','Conduit embedded in concrete can be measured differently under 630-4. Confirm this run’s payment with the plans; the totals use the ordinary underground measurement.');
+ if(actual===null)add('flag','Actual path length is empty. Material totals use the horizontal length as a lower estimate.');
+ if(u.fiber){const intervals=Math.ceil(h/500);add('ok','Route marker spacing estimate for this run: '+intervals+' interval'+(intervals===1?'':'s')+' of no more than 500 ft. Also mark the center at '+F(h/2)+' ft and any crossings or gates (630-3.10).');}
+ return {name:(r.name||'').trim()||'Run '+(i+1),u,r,h,count,path,actual,extra,material:count*(path+extra),cord:count*(path+4),pay:PAY[r.surface],checks};
+}
+function blank(){return {name:'',use:'',mat:'',size:'',surface:'',h:'',count:'',actual:'',extra:'',bends:'',radius:'',fiber:'',service:''};}
+let runs=[blank()],seq=0;
+const ids=[];
+function el(tag,attrs={},text){const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==='class')e.className=v;else e.setAttribute(k,v)}if(text!==undefined)e.textContent=text;return e;}
+const labels={ok:'OK',bad:'Check',flag:'Note'};
+function list(checks){const ul=el('ul');for(const c of checks){const li=el('li');li.append(el('span',{class:c.level},labels[c.level]+': '),document.createTextNode(c.text));ul.append(li)}return ul;}
+function field(box,r,key,label,options,attrs={}){
+ const id='run-'+(++seq);
+ const wrap=el('div');wrap.append(el('label',{for:id},label));
+ let input;
+ if(options){input=el('select',{id});input.append(el('option',{value:''},'Choose…'));for(const [v,t] of Object.entries(options)){const o=el('option',{value:v},t);input.append(o);}}
+ else input=el('input',Object.assign({id,type:'number',min:'0',step:'any',inputmode:'decimal'},attrs));
+ input.value=r[key]||'';
+ input.addEventListener('input',()=>{r[key]=input.value;render();});
+ input.addEventListener('change',()=>{r[key]=input.value;render();});
+ wrap.append(input);box.append(wrap);return wrap;
+}
+function build(){
+ const root=$('runs');root.replaceChildren();ids.length=0;
+ runs.forEach((r,i)=>{
+  const box=el('div',{class:'run'});
+  const title=el('h3',{},'Run '+(i+1));box.append(title);
+  const g=el('div',{class:'row3'});box.append(g);
+  field(g,r,'name','Run name (optional)',null,{type:'text',maxlength:'80',inputmode:'text'});
+  field(g,r,'use','Conduit use',Object.fromEntries(Object.entries(USE).map(([k,v])=>[k,v.name])));
+  field(g,r,'mat','Conduit material',MAT);
+  field(g,r,'size','Conduit trade size (in)',Object.fromEntries(Object.keys(RAD).map(k=>[k,sizeName(k)])));
+  field(g,r,'surface','Surface / contract installation',PAYIN);
+  field(g,r,'count','Number of conduits');
+  field(g,r,'h','Horizontal pay length, center to center (ft)');
+  field(g,r,'actual','Actual path length of each conduit (ft, optional)');
+  field(g,r,'extra','Extra material per conduit (ft, optional)');
+  field(g,r,'bends','Total bends, including termination bends (degrees)');
+  field(g,r,'radius','Smallest bend radius (in, optional)');
+  const fw=field(g,r,'fiber','Fiber cable outside diameter (in)');
+  const sw=el('div');const sid='run-'+(++seq);
+  const sl=el('label',{for:sid},'Traffic signal electrical service?');
+  const ss=el('select',{id:sid});
+  for(const [v,t] of [['','No'],['yes','Yes']])ss.append(el('option',{value:v},t));
+  ss.value=r.service||'';ss.addEventListener('change',()=>{r.service=ss.value;render()});sw.append(sl,ss);g.append(sw);
+  const out=el('div',{class:'res runout'});box.append(out);
+  if(runs.length>1){const b=el('div',{class:'btns'});const rm=el('button',{type:'button',class:'sec','aria-label':'Remove run '+(i+1)},'Remove run');rm.addEventListener('click',()=>{runs.splice(i,1);build();render();});b.append(rm);box.append(b);}
+  root.append(box);ids.push({out,fw,sw});
+ });
+}
+function empty(r){return Object.keys(r).every(k=>!String(r[k]||'').trim());}
+function table(caption,headers,rows){
+ const wrap=el('div',{class:'tbl'});const t=el('table');t.append(el('caption',{},caption));
+ const head=el('thead'),tr=el('tr');headers.forEach(h=>tr.append(el('th',{scope:'col'},h)));head.append(tr);t.append(head);
+ const tb=el('tbody');rows.forEach(row=>{const x=el('tr');row.forEach(c=>x.append(el('td',{},c)));tb.append(x)});t.append(tb);wrap.append(t);return wrap;
+}
+function render(){
+ const good=[];let bad=0;
+ runs.forEach((r,i)=>{
+  const v=ids[i];v.out.replaceChildren();
+  v.fw.hidden=!(USE[r.use]&&USE[r.use].fiber);
+  v.sw.hidden=!(r.use==='power'||r.use==='signal');
+  if(empty(r)){v.out.append(el('p',{class:'mut'},'Enter this run, or load the example runs.'));return;}
+  try{
+   const c=calc(r,i);good.push(c);
+   v.out.append(el('p',{class:'big'},F(c.h)+' ft paid as '+c.pay.toLowerCase()));
+   v.out.append(el('p',{},'Estimated conduit material: '+F(c.material)+' ft'+(c.actual===null?' (lower estimate)':'')+'. Pull wire/cord: '+F(c.cord)+' ft'+(c.actual===null?' (lower estimate)':'')+'.'));
+   v.out.append(list(c.checks));
+  }catch(e){bad++;v.out.append(el('p',{class:'flag'},'Run not included yet: '+e.message));}
+ });
+ const pay={},mats={};
+ let cord=0,tape=0,wire=0,fiberRuns=0,lower=false;
+ for(const c of good){
+  pay[c.pay]=(pay[c.pay]||0)+c.h;
+  const key=sizeName(c.r.size)+' in '+MAT[c.r.mat];mats[key]=(mats[key]||0)+c.material;
+  cord+=c.cord;
+  if(c.u.fiber){wire+=c.path;fiberRuns++;}
+  if(c.r.surface==='turf'||c.r.surface==='specified')tape+=c.h;
+  if(c.actual===null)lower=true;
+ }
+ const sum=$('summary');sum.replaceChildren();
+ const lines=['Bore411 — electric & telecom conduit takeoff (estimates)'];
+ if($('job').value.trim())lines.push('Job: '+$('job').value.trim());
+ if(bad){const t=bad+' incomplete or invalid run'+(bad===1?' is':'s are')+' not included in the totals.';sum.append(el('p',{class:'flag'},t));lines.push(t);}
+ if(!good.length){sum.append(el('p',{class:'mut'},'Complete a run to see the totals.'));}
+ else{
+  const pr=Object.entries(pay).map(([k,v])=>[k,F(v)+' ft']);
+  const mr=Object.entries(mats).map(([k,v])=>[k,F(v)+' ft']);
+  sum.append(table('Estimated pay quantity (FDOT item 630-2)',['Payment method','Pay length'],pr));
+  sum.append(table('Estimated conduit material',['Conduit','Material length'],mr));
+  const t='Pull wire/cord, including 24 in at both ends: '+F(cord)+' ft.'+(tape?' Warning tape for runs paid as open trench: about '+F(tape)+' ft. Add tape for any other trenched portions.':'')+(fiberRuns?' Fiber locate wire along fiber runs: '+F(wire)+' ft before box slack.':'');
+  sum.append(el('p',{},t));
+  if(lower)sum.append(el('p',{class:'flag'},'Some runs have no actual path length. Their material, pull cord and locate wire quantities are lower estimates.'));
+  lines.push('','Pay quantities:',...pr.map(x=>'- '+x.join(': ')),'','Conduit material:',...mr.map(x=>'- '+x.join(': ')),'',t);
+  if(lower)lines.push('Some material quantities are lower estimates because actual path length was not entered.');
+ }
+ const fo=$('fiberout');fo.replaceChildren();
+ try{
+  const boxes={};
+  for(const [id,label] of [['b-wire','Locate wire boxes'],['b-pull','Fiber pull boxes'],['b-back','Backbone splice boxes'],['b-drop','Drop cable splice boxes']])boxes[id]=num($(id).value,label,{optional:true,integer:true})||0;
+  const fl=num($('fiberlen').value,'Fiber cable path length',{optional:true});
+  const fiberLines=[];
+  if(fiberRuns||boxes['b-wire'])fiberLines.push('Estimated fiber locate wire: '+F(wire)+' ft along fiber runs + '+F(boxes['b-wire']*10)+' ft box slack = '+F(wire+boxes['b-wire']*10)+' ft (630-3.9.1).');
+  const slack=boxes['b-pull']*50+boxes['b-back']*200+boxes['b-drop']*100;
+  if(slack||fl!==null){
+   fiberLines.push('Estimated fiber cable storage: '+F(slack)+' ft (633-3.1.4; plans may show different splice-box amounts).');
+   if(fl!==null)fiberLines.push('Estimated fiber cable: '+F(fl)+' ft path + '+F(slack)+' ft storage = '+F(fl+slack)+' ft, before any other termination allowance.');
+  }
+  fiberLines.forEach(t=>fo.append(el('p',{},t)));
+  if(fiberLines.length)lines.push('',...fiberLines);
+ }catch(e){fo.append(el('p',{class:'bad'},e.message));lines.push('','Box counts not included: '+e.message);}
+ const co=$('coverout');co.replaceChildren();
+ try{
+  const p=$('c-place').value,cv=num($('c-cover').value,'Cover',{optional:true}),cl=num($('c-clear').value,'Vertical clearance',{optional:true});
+  const cs=[];
+  if(p==='its')cs.push({level:'flag',text:'ITS conduit: use the plans and FDOT Design Manual 233 for depth.'});
+  else if(p&&cv!==null){const min=p==='road'?36:30;cs.push({level:cv>=min?'ok':'bad',text:F(cv)+' in cover; Index 630-001 shows '+min+' in minimum ('+(min/12)+' ft) for this placement.'});}
+  else if(p||cv!==null)cs.push({level:'flag',text:'Choose a placement and enter the cover.'});
+  if(cl!==null)cs.push({level:cl>=12?'ok':'bad',text:F(cl)+' in vertical clearance; Index 630-001 (sheet 2) requires at least 12 in when crossing over or under pipe or utilities.'});
+  if(cs.length){co.append(list(cs));lines.push('','Cover and clearance:',...cs.map(c=>'- '+labels[c.level]+': '+c.text));}
+ }catch(e){co.append(el('p',{class:'bad'},e.message));lines.push('','Cover and clearance: '+e.message);}
+ for(const c of good){
+  lines.push('',c.name+' — '+c.u.name,c.count+' × '+sizeName(c.r.size)+' in '+MAT[c.r.mat]+'; '+F(c.h)+' ft paid as '+c.pay.toLowerCase()+'; estimated material '+F(c.material)+' ft'+(c.actual===null?' (lower estimate)':''));
+  c.checks.forEach(x=>lines.push('- '+labels[x.level]+': '+x.text));
+ }
+ lines.push('','Planning estimates only. Source: FDOT Standard Specifications FY 2026-27, Sections 630, 633 and 635; Standard Plans FY 2026-27, Index 630-001. The contract and plans govern.','https://bore411.com/conduit.html');
+ $('sheet').value=lines.join('\n');
+}
+$('add').addEventListener('click',()=>{
+ if(runs.length>=30){$('runmsg').textContent='This planner holds up to 30 runs.';return;}
+ runs.push(blank());build();render();$('runmsg').textContent='Run '+runs.length+' added.';
+ const last=$('runs').lastElementChild;last.querySelector('input').focus();
+});
+$('sample').addEventListener('click',()=>{
+ runs=[
+ Object.assign(blank(),{name:'Example road crossing',use:'fm',mat:'h11',size:'2',surface:'mixed',h:'600',count:'3',actual:'625',extra:'5',bends:'60',radius:'120',fiber:'0.5'}),
+ Object.assign(blank(),{name:'Example lighting trench',use:'light',mat:'pvc40',size:'2',surface:'turf',h:'550',count:'1',actual:'556',extra:'0',bends:'180',radius:'12'})
+ ];
+ for(const [id,v] of Object.entries({'b-wire':'3','b-pull':'2','b-back':'1','b-drop':'0','fiberlen':'625','c-place':'road','c-cover':'36','c-clear':'12'}))$(id).value=v;
+ $('job').value='Example job';build();render();$('runmsg').textContent='Example runs loaded. These are sample inputs, not measurements from a real job.';
+});
+$('clear').addEventListener('click',()=>{
+ runs=[blank()];for(const id of ['b-wire','b-pull','b-back','b-drop','fiberlen','c-place','c-cover','c-clear','job'])$(id).value='';
+ build();render();$('runmsg').textContent='All entries cleared.';
+});
+for(const id of ['b-wire','b-pull','b-back','b-drop','fiberlen','c-place','c-cover','c-clear','job']){$(id).addEventListener('input',render);$(id).addEventListener('change',render);}
+$('copy').addEventListener('click',async()=>{
+ const t=$('sheet');
+ try{await navigator.clipboard.writeText(t.value);$('copymsg').textContent='Takeoff copied.';}
+ catch(e){t.focus();t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){};$('copymsg').textContent=ok?'Takeoff copied.':'Select and copy the takeoff text.';}
+});
+$('download').addEventListener('click',()=>{
+ const u=URL.createObjectURL(new Blob([$('sheet').value],{type:'text/plain;charset=utf-8'}));
+ const a=el('a',{href:u,download:'bore411-conduit-takeoff.txt'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
+});
+$('print').addEventListener('click',()=>window.print());
+for(const [k,v] of Object.entries(RAD)){const tr=el('tr');tr.append(el('td',{},sizeName(k)),el('td',{},F(v)));$('elbows').append(tr);}
+build();render();
+window.B411conduit={calc,USE,MAT,RAD};
+})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6996884592ac45e8816a84907f9ebea2"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
