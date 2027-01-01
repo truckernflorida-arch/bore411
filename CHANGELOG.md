@@ -1,5 +1,15 @@
 # Bore411 changelog
 
+## 2027-01-01
+- Live check first (Jan 1, 2027, ~3:28 AM ET): home and all 56 sitemap URLs returned 200 and matched the repo, as did leads.json, common.js and style.css. Headless Chrome on home, site, bid and DeSoto County pages showed no page errors, horizontal overflow or broken internal links. Both home Formspree forms were present. FDEP's live map service and public download directory returned HTTP 500; saved geology data continued to load.
+- New conduit.html "Electric & telecom conduit planner: material takeoff, FDOT pay length, bends & boxes", the electric/telecom conduit page previously listed as a possible follow-up, pairing with cablepull.html.
+  - Up to 30 runs: checks conduit material and size by use, total bends, elbow and fiber bend radius, and pull/splice box spacing under FDOT Standard Specifications FY 2026-27 Sections 630, 633 and 635.
+  - Separates FDOT pay length (horizontal center-to-center, not multiplied by conduit count) from estimated conduit material, pull cord, fiber locate wire and fiber cable storage. Checks cover and utility clearance from FDOT Standard Plans FY 2026-27 Index 630-001. Copy, download and print; nothing is saved or sent.
+  - Linked from the home bid-desk list and cablepull.html. Updated README.md and sitemap.xml.
+  - Tested locally in headless Chrome at 1280 px and 390 px: example two-run takeoff, boundary and invalid inputs, add/remove/clear, cover checks, labels and heading order. No page errors or horizontal overflow.
+- No forms, CNAME or leads.json changed.
+- Still open: FGS repository wells during the FDEP outage; Formspree's free plan (50 submissions a month) needs a login to replace or upgrade; image recompression needs binary uploads; older pages still lack a <main> landmark; rigs.html has no published rig transport weights yet (data being compiled). The 811 calculator's generated Christmas holidays differ from Sunshine 811's published 2027 closures (Dec 24 and Dec 27; Dec 27 still counts toward the two full business days): it currently treats Dec 23, 2027 as a holiday and not Dec 27, 2027.
+
 ## 2026-12-31
 - Live check first (Dec 31, 2026, ~3:26 AM ET): home and all 56 sitemap URLs returned 200 and matched the repo, as did leads.json (17 leads), common.js and style.css. FDEP's ArcGIS server still returned HTTP 500; saved geology, sinkhole reports and contamination data continued to load. The USFWS wetlands lookup noted on Dec 30 answered successfully tonight in a normal-user-agent browser.
 - Fix: the Geology favorable to sinkhole formation row now shows saved FGS data while FDEP's live service is down. geoAt() in common.js falls back independently to new fgs-sinkhole-favorability.json, built from FDEP's official public download at https://publicfiles.dep.state.fl.us/OTIS/GIS/data/FGS_FAV_SINK_FORMATION.zip (file dated Jun 27, 2023, retrieved Dec 31, 2026).
