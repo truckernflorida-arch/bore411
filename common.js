@@ -13,8 +13,8 @@ function fmtET(d){return d.toLocaleString('en-US',{timeZone:'America/New_York',w
    Holidays = the days Sunshine 811 lists as closed (sunshine811.com/holidays):
    New Year's, MLK Day, Memorial Day, Independence Day, Labor Day, Thanksgiving,
    Friday after Thanksgiving, Christmas Eve, Christmas Day.
-   Fixed-date holidays on Sat are observed Fri, on Sun observed Mon (federal practice;
-   matches Sunshine 811 closing Fri Jul 3 2026). */
+   Fixed-date holidays on Sat are observed Fri, on Sun observed Mon (F.S. 556.102(1)).
+   Coinciding observed holidays do not create an additional legal holiday. Checked Jan 2, 2027. */
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());
 const D=(y,m,d)=>new Date(Date.UTC(y,m,d));
@@ -25,26 +25,26 @@ function addDays(d,n){return new Date(d.getTime()+n*864e5)}
 function holidays(y){const t=nthDow(y,10,4,4);const L=[
  ['New Year\u2019s Day',obs(D(y,0,1))],['Martin Luther King Jr. Day',nthDow(y,0,1,3)],['Memorial Day',lastDow(y,4,1)],
  ['Independence Day',obs(D(y,6,4))],['Labor Day',nthDow(y,8,1,1)],['Thanksgiving Day',t],['Friday after Thanksgiving',addDays(t,1)]];
- const xe=D(y,11,24),xd=D(y,11,25);
- // Christmas Eve/Day: if Christmas is Sat, Fri 12/24 is observed for Christmas and Thu 12/23 for Eve;
- // if Christmas is Sun, Eve (Sat) observed Fri 12/23 and Christmas observed Mon 12/26; if Eve is Sun? (Christmas Mon) Eve observed Fri 12/22.
- const w=xd.getUTCDay();
- if(w===6){L.push(['Christmas Eve (observed)',D(y,11,23)],['Christmas Day (observed)',D(y,11,24)])}
- else if(w===0){L.push(['Christmas Eve (observed)',D(y,11,23)],['Christmas Day (observed)',D(y,11,26)])}
- else if(w===1){L.push(['Christmas Eve (observed)',D(y,11,22)],['Christmas Day',xd])}
- else L.push(['Christmas Eve',xe],['Christmas Day',xd]);
+ for(const [n,d] of [['Christmas Eve',D(y,11,24)],['Christmas Day',D(y,11,25)]]){
+  const o=obs(d);L.push([n+(ymd(o)!==ymd(d)?' (observed)':''),o])}
  return L.map(([n,d])=>({name:n,date:ymd(d)}))}
 const hcache={};const isHol=d=>{const y=d.getUTCFullYear();if(!hcache[y])hcache[y]=new Set([...holidays(y-1),...holidays(y),...holidays(y+1)].map(h=>h.date));return hcache[y].has(ymd(d))};
 const isBiz=d=>{const w=d.getUTCDay();return w!==0&&w!==6&&!isHol(d)};
+/* Sunshine 811 company closures still count toward the business-day waiting period.
+   https://sunshine811.com/holidays, checked Jan 2, 2027. */
+const COMPANY811={'2027-12-27':'Christmas (Sunshine 811 company holiday)'};
+const isCompany=d=>Object.prototype.hasOwnProperty.call(COMPANY811,typeof d==='string'?d:ymd(d));
+function companyClosures(y){return Object.keys(COMPANY811).filter(d=>d.startsWith(y+'-')).map(date=>({name:COMPANY811[date],date}))}
+const isOpen811=d=>isBiz(d)&&!isCompany(d);
 const parse=s=>{const[a,b,c]=s.split('-').map(Number);return D(a,b-1,c)};
 /* Notice given on a business day (during business hours). The notice day is not counted.
    Excavation may begin after `n` full business days have passed: i.e. the day after the nth business day. */
-function effectiveNotice(d){while(!isBiz(d))d=addDays(d,1);return d} // after-hours/weekend notice = next business day
+function effectiveNotice(d){while(!isOpen811(d))d=addDays(d,1);return d} // after-hours/weekend notice = next business day
 function earliestDig(callStr,n=2){let d=effectiveNotice(parse(callStr)),c=0;while(c<n){d=addDays(d,1);if(isBiz(d))c++}return ymd(addDays(d,1))}
 /* Ticket valid 30 calendar days; notice day not counted; if last day is Sat/Sun/holiday, runs to next business day. */
-function ticketExpiry(callStr){let d=addDays(effectiveNotice(parse(callStr)),30);while(!isBiz(d))d=addDays(d,1);return ymd(d)}
+function ticketExpiry(callStr){const notice=isCompany(callStr)?parse(callStr):effectiveNotice(parse(callStr));let d=addDays(notice,30);while(!isBiz(d))d=addDays(d,1);return ymd(d)}
 /* Latest business day you can call and still legally dig on startStr. */
-function lastCallDay(startStr,n=2){let d=addDays(parse(startStr),-1);for(let i=0;i<60;i++){if(isBiz(d)&&earliestDig(ymd(d),n)<=startStr)return ymd(d);d=addDays(d,-1)}return null}
+function lastCallDay(startStr,n=2){let d=addDays(parse(startStr),-1);for(let i=0;i<60;i++){if(isOpen811(d)&&earliestDig(ymd(d),n)<=startStr)return ymd(d);d=addDays(d,-1)}return null}
 const pretty=s=>parse(s).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric',year:'numeric'});
 
 /* ---- Estimated rig class from scope text (rule of thumb, see /rigs.html) ---- */
@@ -470,6 +470,6 @@ function railHtml(lat,lon,lab){lat=+lat;lon=+lon;const day=new Date().toLocaleDa
    (live.length?`<p class="mut" style="font-size:.85rem;margin:10px 0">Each railroad sets its own crossing rules, fees and insurance; ask the operating railroad for its utility crossing or license process. The owner fields above can mean the dispatcher, the maintainer or the landowner (FRA/BTS), so the company that owns the land may be a different one.</p>`:''))+
   `<p class="mut" style="font-size:.8rem">Live query ${esc(day)}. <b>Screening-level, not a survey or a railroad permit.</b> Rail lines: <a href="${RLN}" target="_blank" rel="noopener">North American Rail Network Lines</a> (FRA via BTS National Transportation Atlas Database; updated Oct 19, 2026 per the layer description; 1:24,000 or better). Crossings: <a href="${RXG}" target="_blank" rel="noopener">Railroad Grade Crossings</a> (FRA National Highway-Rail Crossing Inventory via BTS NTAD; updated Oct 9, 2026 per the layer description); crossing IDs link to FRA's public inventory report. Track type codes per the FRA NARN attribute list. Train counts and speeds are as reported to FRA's inventory and may be out of date. Distances are straight-line to the nearest mapped track or crossing point; railroad right-of-way lines are not shown. Railroad contact phone fields are never requested. Railroad buried signal and fiber cables are not shown: call <a href="https://www.sunshine811.com/" target="_blank" rel="noopener">Sunshine 811</a> (Ch. 556, F.S.) and follow the railroad's own instructions.</p>`})
  .catch(e=>'<p class="mut">Railroad lookup failed ('+esc(e.message)+'). Try again later.</p>')}
-const API={GIS,gisHtml,geoCandidates,soilAt,sinkAt,floodAt,wetAt,envHtml,roadAt,roadHtml,geoAt,geoHtml,favAt,contamAt,contamHtml,utilAt,utilHtml,railAt,railHtml,miles,fgsDate,cmFt,RIG,rigClass,rigFor,esc,leadId,dueOf,fmtET,holidays,isBiz,earliestDig,ticketExpiry,lastCallDay,pretty,ymd,parse};
+const API={GIS,gisHtml,geoCandidates,soilAt,sinkAt,floodAt,wetAt,envHtml,roadAt,roadHtml,geoAt,geoHtml,favAt,contamAt,contamHtml,utilAt,utilHtml,railAt,railHtml,miles,fgsDate,cmFt,RIG,rigClass,rigFor,esc,leadId,dueOf,fmtET,holidays,companyClosures,isBiz,earliestDig,ticketExpiry,lastCallDay,pretty,ymd,parse};
 if(typeof module!=='undefined')module.exports=API;else G.B411=API;
 })(this);
