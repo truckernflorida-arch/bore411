@@ -1,5 +1,14 @@
 # Bore411 changelog
 
+## 2027-01-02
+- Live check first (Jan 2, 2027, early morning ET): home, all sitemap URLs, leads.json, common.js, style.css, CNAME and sitemap.xml returned 200 and matched the repo. FDEP's live map service and public download directory still returned HTTP 500.
+- Fix: the Florida 811 dig-date calculator and the shared 811 calculations on bid, site and daily log pages now apply F.S. 556.102(1) to Christmas Eve and Christmas Day. Each falls on its own date, or the preceding Friday for Saturday and the following Monday for Sunday. Previously Thursday Dec 23, 2027 was incorrectly excluded; in 2027 both holidays are observed Friday Dec 24. The same correction applies whenever Christmas is a Saturday or a Monday (when Christmas is Monday, Christmas Eve is observed Monday Dec 25, not the preceding Friday).
+  - Sunshine 811 Holidays, checked Jan 2, 2027, also lists Monday Dec 27, 2027 as a company closure that still counts toward the full business days. The calculator counts that day, does not extend tickets expiring on it, and does not recommend it as a call day. A notice entered for that closure is treated as received the next business day.
+  - tools.html now cites both statutes and the 2027 calendar, shows the company closure, has a main landmark and announces changed results to screen readers. Updated README.md and sitemap.xml.
+  - Tested locally against the official 2027 holiday list, with old/new comparisons across 2026–2033, and in headless Chrome at 1280 px and 390 px.
+- No forms, CNAME or leads.json changed.
+- Still open: FGS repository wells during the FDEP outage; Formspree's free plan (50 submissions a month) needs a login to replace or upgrade; image recompression needs binary uploads; most older pages still lack a <main> landmark; rigs.html has no published rig transport weights yet (data being compiled).
+
 ## 2027-01-01
 - Live check first (Jan 1, 2027, ~3:28 AM ET): home and all 56 sitemap URLs returned 200 and matched the repo, as did leads.json, common.js and style.css. Headless Chrome on home, site, bid and DeSoto County pages showed no page errors, horizontal overflow or broken internal links. Both home Formspree forms were present. FDEP's live map service and public download directory returned HTTP 500; saved geology data continued to load.
 - New conduit.html "Electric & telecom conduit planner: material takeoff, FDOT pay length, bends & boxes", the electric/telecom conduit page previously listed as a possible follow-up, pairing with cablepull.html.
